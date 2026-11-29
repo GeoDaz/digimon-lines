@@ -80,14 +80,14 @@ const Header: React.FC = () => (
 						{...gameMenu(Pokeball, 'Pokémon')}
 						items={[
 							{ href: '/build/pokemon', content: 'Builder' },
-							{ href: '/pokemon/cards', content: 'Card lines' },
+							{ href: '/pokemon/cards', content: 'Card Line Builder' },
 							{ href: '/community/pokemon', content: 'Community' },
 						]}
 					/>
 					<DropdownMenu
 						{...gameMenu(Millennium, 'Yu-Gi-Oh!')}
 						items={[
-							{ href: '/yugioh/cards', content: 'Card lines' },
+							{ href: '/yugioh/cards', content: 'Card Line Builder' },
 							{ href: '/yugioh/randomizer', content: 'Deck Randomizer' },
 							{ href: '/build/yugioh', content: 'Steps Builder' },
 							{ href: '/community/yugioh', content: 'Community' },
