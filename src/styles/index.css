@@ -4463,26 +4463,31 @@ button.alysion-card-media:focus-visible img {
 	gap: 0.5rem;
 }
 
-.alysion-deck-grid {
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-}
-
 .alysion-deck-tile-covers {
-	display: flex;
-	padding: 0.25rem 0.5rem 0.5rem;
+	position: relative;
+	display: block;
+	aspect-ratio: 430 / 600;
 }
 
-.alysion-deck-tile-covers > * {
-	flex: 1 1 0;
-	min-width: 0;
-	box-shadow: 0 0.35rem 0.8rem rgba(0, 0, 0, 0.45);
+.alysion-deck-tile .alysion-deck-tile-covers > * {
+	position: absolute;
+	width: 74%;
+	box-shadow: 0 0.35rem 0.8rem rgba(0, 0, 0, 0.5);
 }
 
-.alysion-deck-tile-covers > :first-child:not(:only-child) {
-	transform: rotate(-4deg) translateX(6%);
+.alysion-deck-tile .alysion-deck-tile-covers > :only-child {
+	position: static;
+	width: 100%;
+	box-shadow: none;
+}
+
+.alysion-deck-tile .alysion-deck-tile-covers > :first-child:not(:only-child) {
+	top: 0;
+	left: 0;
+}
+
+.alysion-deck-tile .alysion-deck-tile-covers > :nth-child(2) {
+	right: 0;
+	bottom: 0;
 	z-index: 1;
-}
-
-.alysion-deck-tile-covers > :nth-child(2) {
-	transform: rotate(4deg) translateX(-6%);
 }
