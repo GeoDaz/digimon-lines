@@ -40,7 +40,7 @@ import {
 } from '@/functions/alysionDecks';
 
 const RESULTS = 60;
-const TYPES: Record<string, string> = { D: 'Digimon', E: 'Digi-Egg', T: 'Tamer', O: 'Option' };
+const TYPES: Record<string, string> = { D: 'Digimon', T: 'Tamer', O: 'Option' };
 
 const PageAlysionBuilder: React.FC = () => {
 	const router = useRouter();
@@ -66,6 +66,7 @@ const PageAlysionBuilder: React.FC = () => {
 
 	const [query, setQuery] = useState('');
 	const [type, setType] = useState('');
+	const [level, setLevel] = useState(0);
 	const [color, setColor] = useState('');
 	const [paste, setPaste] = useState('');
 	const [saving, setSaving] = useState(false);
@@ -117,14 +118,15 @@ const PageAlysionBuilder: React.FC = () => {
 	const shownColors = colors ?? suggestColors(cards);
 	const shownCover = cover && entries.some(([id]) => id === cover) ? cover : suggestCover(cards);
 
+	const levelApplies = !type || type === 'D';
 	const poolList = useMemo(() => (pool ? Array.from(pool.values()) : []), [pool]);
 	const results = useMemo(
 		() =>
-			searchDcgCards(poolList, query.trim(), null, pairs, Infinity)
-				.filter(card => !type || card.type === type)
+			searchDcgCards(poolList, query.trim(), levelApplies ? level || null : null, pairs, Infinity)
+				.filter(card => !type || card.type === type || (type === 'D' && card.type === 'E'))
 				.filter(card => !color || card.colors.includes(color))
 				.slice(0, RESULTS),
-		[poolList, query, type, color, pairs]
+		[poolList, query, type, level, levelApplies, color, pairs]
 	);
 
 	const countOf = (id: string) => entries.find(([entryId]) => entryId === id)?.[1] || 0;
@@ -411,7 +413,7 @@ const PageAlysionBuilder: React.FC = () => {
 
 			<section className="alysion-panel">
 				<h2 className="alysion-section-title">Add cards</h2>
-				<div className="alysion-builder-search">
+				<div className="alysion-builder-search with-level">
 					<InputGroup>
 						<Form.Control
 							type="search"
@@ -428,6 +430,18 @@ const PageAlysionBuilder: React.FC = () => {
 						{Object.entries(TYPES).map(([value, label]) => (
 							<option key={value} value={value}>
 								{label}
+							</option>
+						))}
+					</Form.Select>
+					<Form.Select
+						value={levelApplies ? level : 0}
+						disabled={!levelApplies}
+						onChange={e => setLevel(Number(e.target.value))}
+					>
+						<option value={0}>All levels</option>
+						{Object.entries(CARD_LEVELS).map(([value, label]) => (
+							<option key={value} value={value}>
+								Lv.{value} {label}
 							</option>
 						))}
 					</Form.Select>

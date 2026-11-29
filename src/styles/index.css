@@ -4202,7 +4202,7 @@ button.alysion-card-media:focus-visible img {
 
 .alysion-builder-search {
 	display: grid;
-	grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(140px, 1fr));
+	grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(130px, 1fr));
 	gap: 0.75rem;
 }
 
