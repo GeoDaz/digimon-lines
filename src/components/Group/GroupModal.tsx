@@ -77,7 +77,7 @@ const GroupModal: React.FC<Props> = ({ show, onClose, onSubmit }) => {
 				/>
 				{!!preview && (
 					<div className="mt-2 d-flex align-items-center gap-2">
-						{/* eslint-disable-next-line @next/next/no-img-element */}
+						{/* oxlint-disable-next-line nextjs/no-img-element */}
 						<img src={preview} alt="" className="rounded" height={80} />
 						<span>
 							Saved as <code>images/groups/{name || '…'}.jpg</code>

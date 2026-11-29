@@ -102,7 +102,7 @@ const SaveLineModal: React.FC<Props> = ({
 									>
 										{/* Image brute : hors du contexte de zoom
 										    et de licence de LineImage. */}
-										{/* eslint-disable-next-line @next/next/no-img-element */}
+										{/* oxlint-disable-next-line nextjs/no-img-element */}
 										<img
 											src={coverPath(name)}
 											alt={name}
