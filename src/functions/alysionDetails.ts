@@ -1,4 +1,7 @@
+import { DcgCardType } from '@/functions/dcgCards';
+
 export interface AlysionCardDetails {
+	type?: DcgCardType;
 	dp?: number;
 	cost?: number;
 	digivolve?: Array<[string | null, number | null, number]>;

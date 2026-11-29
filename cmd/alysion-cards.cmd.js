@@ -6,6 +6,7 @@ const TAKAOTAKU =
 const ALYSIONMETA = 'https://alysionmeta.com/api/cards';
 const DIGIMONCARDIO = 'https://digimoncard.io/api-public/search?n=';
 const TYPES = { D: 'Digimon', E: 'Digi-Egg', T: 'Tamer', O: 'Option' };
+const TYPE_CODES = { Digimon: 'D', 'Digi-Egg': 'E', Digiegg: 'E', Tamer: 'T', Option: 'O' };
 const CARDS = path.join(__dirname, '..', 'public', 'json', 'dcg', 'cards.json');
 const DEST = path.join(__dirname, '..', 'public', 'json', 'alysion', 'cards.json');
 const GAME8_LIST = 'https://game8.jp/digimonalysion/727885';
@@ -53,6 +54,7 @@ const fromTakaOtaku = card => ({
 });
 
 const fromAlysionMeta = card => ({
+	type: TYPE_CODES[card.category],
 	dp: number(card.dp),
 	form: value(card.stage),
 	attribute: value(card.attribute),
@@ -72,6 +74,7 @@ const fromDigimonCardIo = card => {
 	const mainIsInherited = main && INHERITED_PREFIX.test(main);
 	const cost = number(card.evolution_cost);
 	return {
+		type: TYPE_CODES[card.type],
 		dp: number(card.dp),
 		cost: number(card.play_cost),
 		digivolve:
@@ -129,6 +132,11 @@ const compact = entry =>
 		)
 	);
 
+const withType = (row, entry) => {
+	const { type, ...rest } = entry;
+	return compact({ ...rest, ...(type && type !== row[4] && { type }) });
+};
+
 const main = async () => {
 	const pool = JSON.parse(fs.readFileSync(CARDS, 'utf8')).filter(row => POOL_ID.test(row[0]));
 
@@ -155,7 +163,7 @@ const main = async () => {
 			missing.push(row);
 			continue;
 		}
-		details[id] = compact({
+		details[id] = withType(row, {
 			...(fromGame ? fromAlysionMeta(fromGame) : {}),
 			...(fromPaper ? compact(fromTakaOtaku(fromPaper)) : {}),
 		});
@@ -164,7 +172,7 @@ const main = async () => {
 	const unresolved = [];
 	for (const row of missing) {
 		const card = await findOnDigimonCardIo(row);
-		if (card) details[row[0]] = compact(fromDigimonCardIo(card));
+		if (card) details[row[0]] = withType(row, fromDigimonCardIo(card));
 		else unresolved.push(row[0]);
 		await wait(800);
 	}

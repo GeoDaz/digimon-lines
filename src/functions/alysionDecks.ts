@@ -9,6 +9,7 @@ import {
 	isAlysionCard,
 	toAlysionCard,
 } from '@/functions/alysionCards';
+import { AlysionCardDetails, loadAlysionDetails } from '@/functions/alysionDetails';
 import { Database } from '@/types/supabase';
 
 export type CommunityDeckRow = Database['public']['Tables']['alysion_decks']['Row'];
@@ -52,11 +53,16 @@ export const DECK_PAGE_SIZE = 24;
 let pool: Promise<Map<string, DcgCard>> | null = null;
 
 export const loadAlysionPool = (): Promise<Map<string, DcgCard>> =>
-	(pool ??= loadDcgCards()
+	(pool ??= Promise.all([loadDcgCards(), loadAlysionDetails().catch(() => ({}))])
 		.then(
-			cards =>
+			([cards, details]: [DcgCard[], Record<string, AlysionCardDetails>]) =>
 				new Map(
-					cards.filter(card => isAlysionCard(card.id)).map(card => [card.id, card])
+					cards
+						.filter(card => isAlysionCard(card.id))
+						.map(card => [
+							card.id,
+							details[card.id]?.type ? { ...card, type: details[card.id].type! } : card,
+						])
 				)
 		)
 		.catch(error => {

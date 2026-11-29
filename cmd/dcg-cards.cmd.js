@@ -32,12 +32,18 @@ const main = async () => {
 			];
 			if (version && version !== 'Normal') entry.push(version);
 			return entry;
-		})
-		.sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0], 'en', { numeric: true }));
+		});
+
+	const previous = fs.existsSync(DEST) ? JSON.parse(fs.readFileSync(DEST, 'utf8')) : [];
+	const kept = previous.filter(row => !seen.has(row[0]));
+	compact.push(...kept);
+	compact.sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0], 'en', { numeric: true }));
 
 	fs.mkdirSync(path.dirname(DEST), { recursive: true });
 	fs.writeFileSync(DEST, JSON.stringify(compact));
-	console.log(`${compact.length} cards -> ${path.relative(process.cwd(), DEST)}`);
+	console.log(
+		`${compact.length} cards (${kept.length} kept from the previous list) -> ${path.relative(process.cwd(), DEST)}`
+	);
 };
 
 main().catch(error => {

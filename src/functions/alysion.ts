@@ -49,9 +49,13 @@ const loadRaw = (): { updated: string; decks: RawDeck[] } =>
 const loadCards = (): Map<string, CardRow> =>
 	new Map((require('../../public/json/dcg/cards.json') as CardRow[]).map(row => [row[0], row]));
 
+const loadTypes = (): Record<string, { type?: DcgCardType }> =>
+	require('../../public/json/alysion/cards.json');
+
 const toCard = (cards: Map<string, CardRow>, entry: Entry): AlysionCard => {
 	const row = cards.get(entry[0]);
-	return toAlysionCard(entry, row && { name: row[1], level: row[2], type: row[4], colors: row[3] });
+	const type = loadTypes()[entry[0]]?.type || row?.[4];
+	return toAlysionCard(entry, row && type && { name: row[1], level: row[2], type, colors: row[3] });
 };
 
 export const getAlysionUpdated = () => loadRaw().updated;
