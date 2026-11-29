@@ -418,7 +418,7 @@ const PageAlysionBuilder: React.FC = () => {
 						<Form.Control
 							type="search"
 							value={query}
-							placeholder="Search a card name or number (BT1-084)"
+							placeholder="Search a card name, number (BT1-084) or trait"
 							onChange={e => setQuery(e.target.value)}
 						/>
 						<InputGroup.Text>

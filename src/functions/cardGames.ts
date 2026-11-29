@@ -112,7 +112,7 @@ export const DIGIMON_GAME: CardGame = {
 	leveledTypes: ['D'],
 	defaultLevels: DEFAULT_CARD_LEVELS,
 	cardId: /^[A-Z]{1,4}\d{0,2}-\d{1,3}(_P\d{1,2})?$/,
-	searchPlaceholder: 'Search a Digimon name or card number (BT1-010)',
+	searchPlaceholder: 'Search a Digimon name, card number (BT1-010) or trait',
 	cardTypes: { D: 'Digimon', T: 'Tamer', O: 'Option' },
 	colorLabel: 'Color',
 	loadCards: loadDigimonCards,
