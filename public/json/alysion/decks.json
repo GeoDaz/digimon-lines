@@ -86,40 +86,6 @@
 			"source": "https://game8.jp/digimonalysion/843732"
 		},
 		{
-			"slug": "purple-metalgarurumon-plutomon",
-			"name": "MetalGarurumon & Plutomon",
-			"colors": ["Purple"],
-			"tier": 2,
-			"style": "Midrange",
-			"summary": "A purple deck that uses its trash: Gabumon, Devimon and LadyDevimon fill it, then Plutomon and the purple MetalGarurumon come back stronger. Hell's Gate, Nail Bone and Death Claw handle the opposing board.",
-			"keyCards": ["P-027", "BT4-089", "BT4-112", "BT3-088"],
-			"covers": ["P-027", "BT4-089"],
-			"eggs": [["BT3-006", 4]],
-			"main": [
-				["BT2-070", 4], ["BT2-069", 4], ["BT2-067", 2], ["ST6-03", 4], ["BT2-074", 4],
-				["BT2-073", 4], ["ST6-08", 4], ["BT3-088", 4], ["BT3-085", 4], ["BT4-089", 3],
-				["P-027", 4], ["BT4-112", 4], ["ST6-16", 3], ["ST6-15", 2]
-			],
-			"source": "https://game8.jp/digimonalysion/843740"
-		},
-		{
-			"slug": "yellow-shinegreymon",
-			"name": "Yellow ShineGreymon",
-			"colors": ["Yellow"],
-			"tier": 2,
-			"style": "Midrange",
-			"summary": "Tai, Kari and T.K. support a GeoGreymon to RiseGreymon to ShineGreymon line, with Angewomon and Piddomon on the side. WarGreymon and Glorious Burst add late game power.",
-			"keyCards": ["BT2-041", "BT2-038", "BT1-087", "BT3-039"],
-			"eggs": [["BT2-003", 4], ["BT4-003", 1]],
-			"main": [
-				["BT2-033", 3], ["BT3-034", 3], ["BT3-033", 3], ["BT1-049", 2], ["BT2-035", 4],
-				["BT4-042", 4], ["BT1-051", 4], ["BT2-038", 4], ["BT3-039", 4], ["BT2-041", 4],
-				["BT4-048", 2], ["BT4-115", 2], ["BT4-094", 2], ["BT2-087", 3], ["BT1-087", 4],
-				["BT2-099", 2]
-			],
-			"source": "https://game8.jp/digimonalysion/833542"
-		},
-		{
 			"slug": "blue-green-imperialdramon",
 			"name": "Blue-Green Imperialdramon",
 			"colors": ["Blue", "Green"],
@@ -128,6 +94,16 @@
 			"summary": "A fast deck that can win early, with a strong late game around Imperialdramon: Dragon Mode. Game8's decklist is incomplete, so it is not shown here yet.",
 			"keyCards": ["BT3-031", "BT3-027"],
 			"source": "https://game8.jp/digimonalysion/843882"
+		},
+		{
+			"slug": "purple-metalgarurumon",
+			"name": "Purple MetalGarurumon",
+			"colors": ["Purple"],
+			"tier": 2,
+			"style": "Control",
+			"summary": "Revives Digimon from the trash, and MetalGarurumon lets you use expensive Options without paying their cost. Game8's decklist is incomplete, so it is not shown here yet.",
+			"keyCards": ["P-027", "BT4-087"],
+			"source": "https://game8.jp/digimonalysion/847688"
 		},
 		{
 			"slug": "black-diaboromon",
@@ -147,41 +123,54 @@
 			"source": "https://game8.jp/digimonalysion/836400"
 		},
 		{
-			"slug": "purple-metalgarurumon",
-			"name": "Purple MetalGarurumon",
+			"slug": "yellow-shinegreymon",
+			"name": "Yellow ShineGreymon",
+			"colors": ["Yellow"],
+			"tier": 2,
+			"style": "Midrange",
+			"summary": "Tai, Kari and T.K. support a GeoGreymon to RiseGreymon to ShineGreymon line, with Angewomon and Piddomon on the side. WarGreymon and Glorious Burst add late game power.",
+			"keyCards": ["BT2-041", "BT2-038", "BT1-087", "BT3-039"],
+			"eggs": [["BT2-003", 4], ["BT4-003", 1]],
+			"main": [
+				["BT2-033", 3], ["BT3-034", 3], ["BT3-033", 3], ["BT1-049", 2], ["BT2-035", 4],
+				["BT4-042", 4], ["BT1-051", 4], ["BT2-038", 4], ["BT3-039", 4], ["BT2-041", 4],
+				["BT4-048", 2], ["BT4-115", 2], ["BT4-094", 2], ["BT2-087", 3], ["BT1-087", 4],
+				["BT2-099", 2]
+			],
+			"source": "https://game8.jp/digimonalysion/833542"
+		},
+		{
+			"slug": "purple-metalgarurumon-plutomon",
+			"name": "MetalGarurumon & Plutomon",
 			"colors": ["Purple"],
 			"tier": 2,
-			"style": "Control",
-			"summary": "Revives Digimon from the trash, and MetalGarurumon lets you use expensive Options without paying their cost. Game8's decklist is incomplete, so it is not shown here yet.",
-			"keyCards": ["P-027", "BT4-087"],
-			"source": "https://game8.jp/digimonalysion/847688"
+			"style": "Midrange",
+			"summary": "A purple deck that uses its trash: Gabumon, Devimon and LadyDevimon fill it, then Plutomon and the purple MetalGarurumon come back stronger. Hell's Gate, Nail Bone and Death Claw handle the opposing board.",
+			"keyCards": ["P-027", "BT4-089", "BT4-112", "BT3-088"],
+			"covers": ["P-027", "BT4-089"],
+			"eggs": [["BT3-006", 4]],
+			"main": [
+				["BT2-070", 4], ["BT2-069", 4], ["BT2-067", 2], ["ST6-03", 4], ["BT2-074", 4],
+				["BT2-073", 4], ["ST6-08", 4], ["BT3-088", 4], ["BT3-085", 4], ["BT4-089", 3],
+				["P-027", 4], ["BT4-112", 4], ["ST6-16", 3], ["ST6-15", 2]
+			],
+			"source": "https://game8.jp/digimonalysion/843740"
 		},
 		{
-			"slug": "green-herculeskabuterimon",
-			"name": "Green HerculesKabuterimon",
-			"colors": ["Green"],
+			"slug": "blue-green-aggro",
+			"name": "Blue-Green Aggro",
+			"colors": ["Blue", "Green"],
 			"tier": 3,
 			"style": "Aggro",
-			"summary": "Cost reductions deploy the board quickly, then suspending effects and Piercing attacks control the opponent. Game8's decklist is incomplete, so it is not shown here yet.",
-			"keyCards": ["ST4-13", "BT1-089"],
-			"source": "https://game8.jp/digimonalysion/843726"
-		},
-		{
-			"slug": "green-leomon",
-			"name": "Green Leomon",
-			"colors": ["Green"],
-			"tier": 3,
-			"style": "Midrange",
-			"summary": "Shishiko Sakigake and the Liollmon, Leomon and GrapLeomon line power up into BanchoLeomon. Bancho's Pride and BanchoStingmon protect the board, and the Chaosmon cards provide the finishing blow.",
-			"keyCards": ["BD04-06", "BD04-08", "BT4-057", "BD04-09"],
-			"eggs": [["BD04-01", 4]],
+			"summary": "A Rookie rush that floods the board with cheap Digimon like Gabumon, Elecmon, Veemon and Liollmon, attacks every turn, and uses Puppetmon and Davis Motomiya to keep going. Hammer Spark and Needle Spray push the last points of damage.",
+			"keyCards": ["BT2-049", "BT3-021", "BT3-093", "ST2-13"],
+			"eggs": [["BT1-003", 4]],
 			"main": [
-				["ST4-04", 4], ["BD04-03", 4], ["BT3-046", 2], ["BT1-064", 3], ["BT4-055", 2],
-				["ST4-08", 2], ["BD04-04", 4], ["BT3-048", 2], ["BT4-057", 4], ["BD04-05", 2],
-				["BT3-054", 2], ["BT2-047", 1], ["BD04-06", 4], ["BT3-058", 3], ["BT4-090", 2],
-				["BT4-091", 1], ["BD04-08", 4], ["BD04-09", 3], ["BT3-103", 1]
+				["BT1-029", 3], ["BT1-028", 4], ["BT2-049", 4], ["BT3-044", 4], ["BT3-025", 4],
+				["BT3-021", 4], ["BT4-050", 4], ["BT4-036", 3], ["BT4-025", 2], ["BT4-007", 3],
+				["BT3-093", 3], ["BT4-102", 2], ["ST4-15", 2], ["ST2-13", 4], ["ST2-02", 4]
 			],
-			"source": "https://game8.jp/digimonalysion/843868"
+			"source": "https://game8.jp/digimonalysion/843739"
 		},
 		{
 			"slug": "blue-omnimon",
@@ -218,20 +207,31 @@
 			"source": "https://game8.jp/digimonalysion/841620"
 		},
 		{
-			"slug": "blue-green-aggro",
-			"name": "Blue-Green Aggro",
-			"colors": ["Blue", "Green"],
+			"slug": "green-leomon",
+			"name": "Green Leomon",
+			"colors": ["Green"],
+			"tier": 3,
+			"style": "Midrange",
+			"summary": "Shishiko Sakigake and the Liollmon, Leomon and GrapLeomon line power up into BanchoLeomon. Bancho's Pride and BanchoStingmon protect the board, and the Chaosmon cards provide the finishing blow.",
+			"keyCards": ["BD04-06", "BD04-08", "BT4-057", "BD04-09"],
+			"eggs": [["BD04-01", 4]],
+			"main": [
+				["ST4-04", 4], ["BD04-03", 4], ["BT3-046", 2], ["BT1-064", 3], ["BT4-055", 2],
+				["ST4-08", 2], ["BD04-04", 4], ["BT3-048", 2], ["BT4-057", 4], ["BD04-05", 2],
+				["BT3-054", 2], ["BT2-047", 1], ["BD04-06", 4], ["BT3-058", 3], ["BT4-090", 2],
+				["BT4-091", 1], ["BD04-08", 4], ["BD04-09", 3], ["BT3-103", 1]
+			],
+			"source": "https://game8.jp/digimonalysion/843868"
+		},
+		{
+			"slug": "green-herculeskabuterimon",
+			"name": "Green HerculesKabuterimon",
+			"colors": ["Green"],
 			"tier": 3,
 			"style": "Aggro",
-			"summary": "A Rookie rush that floods the board with cheap Digimon like Gabumon, Elecmon, Veemon and Liollmon, attacks every turn, and uses Puppetmon and Davis Motomiya to keep going. Hammer Spark and Needle Spray push the last points of damage.",
-			"keyCards": ["BT2-049", "BT4-050", "BT3-093", "ST2-13"],
-			"eggs": [["BT1-003", 4]],
-			"main": [
-				["BT1-029", 3], ["BT1-028", 4], ["BT2-049", 4], ["BT3-044", 4], ["BT3-025", 4],
-				["BT3-021", 4], ["BT4-050", 4], ["BT4-036", 3], ["BT4-025", 2], ["BT4-007", 3],
-				["BT3-093", 3], ["BT4-102", 2], ["ST4-15", 2], ["ST2-13", 4], ["ST2-02", 4]
-			],
-			"source": "https://game8.jp/digimonalysion/843739"
+			"summary": "Cost reductions deploy the board quickly, then suspending effects and Piercing attacks control the opponent. Game8's decklist is incomplete, so it is not shown here yet.",
+			"keyCards": ["ST4-13", "BT1-089"],
+			"source": "https://game8.jp/digimonalysion/843726"
 		},
 		{
 			"slug": "blue-ancientgarurumon",
