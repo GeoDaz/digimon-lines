@@ -9,7 +9,6 @@ import LinePoint from '@/components/Line/LinePoint';
 import LineShowcase from '@/components/Home/LineShowcase';
 import CardImage from '@/components/Cards/CardImage';
 import { cardImageUrl } from '@/functions/dcgCards';
-import { AlysionDeckSummary, getAlysionDeckSummaries } from '@/functions/alysion';
 import transformLine, { lineExcerpt, thumbsToNames } from '@/functions/line';
 import { digimonGames } from '@/consts/games';
 import { DISCORD_URL, DONATE_URL, SITE_URL } from '@/consts/env';
@@ -17,6 +16,7 @@ import { ORGANIZATION_ID, WEBSITE_ID } from '@/functions/seo';
 import { Line, LineThumb } from '@/types/Line';
 
 const FEATURED = 14;
+const ALYSION_CARDS = ['BD01-06', 'BD02-05', 'BD03-07', 'BD04-06'];
 
 const websiteJsonLd = {
 	'@context': 'https://schema.org',
@@ -60,7 +60,7 @@ interface Props {
 	gekkomon: Line;
 	featured: LineThumb[];
 	stats: Stats;
-	alysion: AlysionDeckSummary[];
+	alysion: Array<{ id: string; name: string }>;
 }
 
 const formatNumber = (value: number) => value.toLocaleString('en-US');
@@ -219,12 +219,12 @@ const PageHome: React.FC<Props> = ({ agumon, gekkomon, featured, stats, alysion 
 				</div>
 			</div>
 			<Link href="/alysion" className="home-feature-visual home-alysion-cards">
-				{alysion.map(deck => (
-					<span key={deck.slug} className="home-alysion-card" title={deck.name}>
+				{alysion.map(card => (
+					<span key={card.id} className="home-alysion-card" title={card.name}>
 						<CardImage
-							src={cardImageUrl(deck.cover)}
-							name={deck.coverName}
-							code={deck.cover}
+							src={cardImageUrl(card.id)}
+							name={card.name}
+							code={card.id}
 						/>
 					</span>
 				))}
@@ -317,9 +317,15 @@ export const getStaticProps: GetStaticProps = async () => {
 			agumon,
 			gekkomon,
 			featured: lines.slice(0, FEATURED),
-			alysion: getAlysionDeckSummaries()
-				.filter(deck => deck.tier === 1)
-				.slice(0, 4),
+			alysion: ALYSION_CARDS.map(id => ({
+				id,
+				name:
+					(
+						require('../../public/json/dcg/cards.json') as Array<
+							[string, string]
+						>
+					).find(row => row[0] === id)?.[1] || id,
+			})),
 			stats: {
 				lines: lines.length + fusions.length,
 				digimons: Object.keys(require('../../public/json/digimons/index.json'))
