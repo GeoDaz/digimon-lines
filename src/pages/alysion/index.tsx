@@ -104,10 +104,6 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 											<AlysionColors colors={deck.colors} />{' '}
 											{deck.style}
 										</span>
-										<span className="alysion-deck-tile-missing">
-											<Icon name="box-arrow-up-right" /> Decklist
-											soon, see Game8
-										</span>
 									</a>
 								) : (
 									<Link

@@ -4444,11 +4444,6 @@ button.alysion-card-media:focus-visible img {
 	color: #111;
 }
 
-.alysion-deck-tile-missing {
-	font-size: 0.8rem;
-	color: var(--bs-warning);
-}
-
 .alysion-draft-alert {
 	display: flex;
 	flex-wrap: wrap;
