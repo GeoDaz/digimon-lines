@@ -78,17 +78,35 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 						{decks
 							.filter(deck => deck.tier === tier)
 							.map(deck => (
-								<Link
-									key={deck.slug}
-									href={`/alysion/decks/${deck.slug}`}
-									className="alysion-deck-tile"
-								>
-									<CardImage src={cardImageUrl(deck.cover)} name={deck.coverName} code={deck.cover} />
-									<span className="alysion-deck-tile-name">{deck.name}</span>
-									<span className="alysion-deck-tile-meta">
-										<AlysionColors colors={deck.colors} /> {deck.style}
-									</span>
-								</Link>
+								deck.source ?
+									<a
+										key={deck.slug}
+										href={deck.source}
+										target="_blank"
+										rel="noopener noreferrer nofollow"
+										className="alysion-deck-tile"
+										title="Decklist not available yet: see the deck on Game8"
+									>
+										<CardImage src={cardImageUrl(deck.cover)} name={deck.coverName} code={deck.cover} />
+										<span className="alysion-deck-tile-name">{deck.name}</span>
+										<span className="alysion-deck-tile-meta">
+											<AlysionColors colors={deck.colors} /> {deck.style}
+										</span>
+										<span className="alysion-deck-tile-missing">
+											<Icon name="box-arrow-up-right" /> Decklist soon, see Game8
+										</span>
+									</a>
+								:	<Link
+										key={deck.slug}
+										href={`/alysion/decks/${deck.slug}`}
+										className="alysion-deck-tile"
+									>
+										<CardImage src={cardImageUrl(deck.cover)} name={deck.coverName} code={deck.cover} />
+										<span className="alysion-deck-tile-name">{deck.name}</span>
+										<span className="alysion-deck-tile-meta">
+											<AlysionColors colors={deck.colors} /> {deck.style}
+										</span>
+									</Link>
 							))}
 					</div>
 				</section>

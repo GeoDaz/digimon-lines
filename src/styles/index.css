@@ -4426,3 +4426,8 @@ button.alysion-card-media:focus-visible img {
 .alysion-color-badge.light {
 	color: #111;
 }
+
+.alysion-deck-tile-missing {
+	font-size: 0.8rem;
+	color: var(--bs-warning);
+}

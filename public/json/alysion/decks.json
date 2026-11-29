@@ -1,5 +1,5 @@
 {
-	"updated": "2026-11-27",
+	"updated": "2026-11-28",
 	"decks": [
 		{
 			"slug": "yellow-wargreymon",
@@ -72,35 +72,18 @@
 			"slug": "red-rubeusdramon",
 			"name": "Red Rubeusdramon",
 			"colors": ["Red"],
-			"tier": 2,
+			"tier": 1,
 			"style": "Aggro",
-			"summary": "A beatdown deck built from the Alysion red cards: Gemmon, Liskmon and Reptilimon climb quickly to Rubeusdramon while Kanata Hondo keeps the hand full. Omnimon and BlitzGreymon add extra reach to finish.",
-			"keyCards": ["BD01-06", "BD01-10", "BD01-05", "BT1-084"],
-			"eggs": [["SD01-01", 4]],
+			"summary": "Gemmon and Monodramon, which digivolves from the Digi-Egg for 0 memory, then DarkTyrannomon, which digivolves for only 1, keep your memory high and put pressure from the first turns. Liskmon and Reptilimon climb to Rubeusdramon, which deletes opposing Digimon while checking extra security cards, and Kanata Hondo raises the deletion limit of your ALYSION Digimon. RizeGreymon and Omnimon close the game.",
+			"keyCards": ["BD01-06", "SD01-06", "BD01-05", "BT1-019"],
+			"eggs": [["BD01-01", 4]],
 			"main": [
-				["BD01-02", 4], ["SD01-02", 4], ["ST1-03", 2], ["BT1-009", 3], ["BD01-03", 4],
-				["SD01-03", 2], ["ST1-06", 2], ["BT4-011", 2], ["BT1-019", 2], ["BD01-05", 4],
-				["SD01-04", 3], ["BD01-06", 4], ["SD01-05", 2], ["BT3-018", 2], ["BT1-084", 2],
-				["SD01-06", 2], ["BD01-10", 4], ["SD01-07", 2]
+				["SD01-06", 4], ["SD01-07", 2], ["SD01-02", 4], ["BT1-009", 4], ["BT4-009", 2],
+				["BD01-02", 4], ["BD01-03", 2], ["SD01-03", 3], ["BT4-011", 2], ["BT1-019", 4],
+				["BD01-05", 4], ["SD01-04", 3], ["BT4-017", 3], ["BD01-06", 3], ["SD01-05", 4],
+				["BT1-084", 2]
 			],
 			"source": "https://game8.jp/digimonalysion/839962"
-		},
-		{
-			"slug": "green-leomon",
-			"name": "Green Leomon",
-			"colors": ["Green"],
-			"tier": 2,
-			"style": "Midrange",
-			"summary": "Shishiko Sakigake and the Liollmon, Leomon and GrapLeomon line power up into BanchoLeomon. Bancho's Pride and BanchoStingmon protect the board, and the Chaosmon cards provide the finishing blow.",
-			"keyCards": ["BD04-06", "BD04-08", "BT4-057", "BD04-09"],
-			"eggs": [["BD04-01", 4]],
-			"main": [
-				["ST4-04", 4], ["BD04-03", 4], ["BT3-046", 2], ["BT1-064", 3], ["BT4-055", 2],
-				["ST4-08", 2], ["BD04-04", 4], ["BT3-048", 2], ["BT4-057", 4], ["BD04-05", 2],
-				["BT3-054", 2], ["BT2-047", 1], ["BD04-06", 4], ["BT3-058", 3], ["BT4-090", 2],
-				["BT4-091", 1], ["BD04-08", 4], ["BD04-09", 3], ["BT3-103", 1]
-			],
-			"source": "https://game8.jp/digimonalysion/843868"
 		},
 		{
 			"slug": "purple-metalgarurumon-plutomon",
@@ -119,6 +102,57 @@
 			"source": "https://game8.jp/digimonalysion/843740"
 		},
 		{
+			"slug": "yellow-shinegreymon",
+			"name": "Yellow ShineGreymon",
+			"colors": ["Yellow"],
+			"tier": 2,
+			"style": "Midrange",
+			"summary": "Tai, Kari and T.K. support a GeoGreymon to RiseGreymon to ShineGreymon line, with Angewomon and Piddomon on the side. WarGreymon and Glorious Burst add late game power.",
+			"keyCards": ["BT2-041", "BT2-038", "BT1-087", "BT3-039"],
+			"eggs": [["BT2-003", 4], ["BT4-003", 1]],
+			"main": [
+				["BT2-033", 3], ["BT3-034", 3], ["BT3-033", 3], ["BT1-049", 2], ["BT2-035", 4],
+				["BT4-042", 4], ["BT1-051", 4], ["BT2-038", 4], ["BT3-039", 4], ["BT2-041", 4],
+				["BT4-048", 2], ["BT4-115", 2], ["BT4-094", 2], ["BT2-087", 3], ["BT1-087", 4],
+				["BT2-099", 2]
+			],
+			"source": "https://game8.jp/digimonalysion/833542"
+		},
+		{
+			"slug": "black-diaboromon",
+			"name": "Black Diaboromon",
+			"colors": ["Black"],
+			"tier": 2,
+			"style": "Combo",
+			"summary": "Keramon and Kurisarimon lead to Infermon and Diaboromon, which floods the board with tokens. Spreading Despair and Izzy keep the engine running, Mugendramon and Millenniummon add a second threat.",
+			"keyCards": ["BT2-082", "P-016", "BD02-10", "BT2-062"],
+			"eggs": [["BT2-006", 4]],
+			"main": [
+				["P-013", 2], ["BT2-052", 3], ["BT2-053", 4], ["BT2-055", 4], ["BT2-056", 2],
+				["BT2-059", 4], ["BT3-067", 2], ["P-014", 4], ["BT2-062", 4], ["BD02-06", 2],
+				["BD03-05", 3], ["BT2-066", 2], ["BT2-082", 3], ["P-016", 3], ["BT2-083", 2],
+				["BT4-096", 2], ["BD02-10", 4]
+			],
+			"source": "https://game8.jp/digimonalysion/836400"
+		},
+		{
+			"slug": "green-leomon",
+			"name": "Green Leomon",
+			"colors": ["Green"],
+			"tier": 3,
+			"style": "Midrange",
+			"summary": "Shishiko Sakigake and the Liollmon, Leomon and GrapLeomon line power up into BanchoLeomon. Bancho's Pride and BanchoStingmon protect the board, and the Chaosmon cards provide the finishing blow.",
+			"keyCards": ["BD04-06", "BD04-08", "BT4-057", "BD04-09"],
+			"eggs": [["BD04-01", 4]],
+			"main": [
+				["ST4-04", 4], ["BD04-03", 4], ["BT3-046", 2], ["BT1-064", 3], ["BT4-055", 2],
+				["ST4-08", 2], ["BD04-04", 4], ["BT3-048", 2], ["BT4-057", 4], ["BD04-05", 2],
+				["BT3-054", 2], ["BT2-047", 1], ["BD04-06", 4], ["BT3-058", 3], ["BT4-090", 2],
+				["BT4-091", 1], ["BD04-08", 4], ["BD04-09", 3], ["BT3-103", 1]
+			],
+			"source": "https://game8.jp/digimonalysion/843868"
+		},
+		{
 			"slug": "blue-omnimon",
 			"name": "Blue Omnimon",
 			"colors": ["Blue"],
@@ -134,23 +168,6 @@
 				["ST2-13", 4], ["ST2-16", 2]
 			],
 			"source": "https://game8.jp/digimonalysion/833439"
-		},
-		{
-			"slug": "yellow-shinegreymon",
-			"name": "Yellow ShineGreymon",
-			"colors": ["Yellow"],
-			"tier": 3,
-			"style": "Midrange",
-			"summary": "Tai, Kari and T.K. support a GeoGreymon to RiseGreymon to ShineGreymon line, with Angewomon and Piddomon on the side. WarGreymon and Glorious Burst add late game power.",
-			"keyCards": ["BT2-041", "BT2-038", "BT1-087", "BT3-039"],
-			"eggs": [["BT2-003", 4], ["BT4-003", 1]],
-			"main": [
-				["BT2-033", 3], ["BT3-034", 3], ["BT3-033", 3], ["BT1-049", 2], ["BT2-035", 4],
-				["BT4-042", 4], ["BT1-051", 4], ["BT2-038", 4], ["BT3-039", 4], ["BT2-041", 4],
-				["BT4-048", 2], ["BT4-115", 2], ["BT4-094", 2], ["BT2-087", 3], ["BT1-087", 4],
-				["BT2-099", 2]
-			],
-			"source": "https://game8.jp/digimonalysion/833542"
 		},
 		{
 			"slug": "red-omnimon",
@@ -186,23 +203,6 @@
 			"source": "https://game8.jp/digimonalysion/843739"
 		},
 		{
-			"slug": "black-diaboromon",
-			"name": "Black Diaboromon",
-			"colors": ["Black"],
-			"tier": 4,
-			"style": "Combo",
-			"summary": "Keramon and Kurisarimon lead to Infermon and Diaboromon, which floods the board with tokens. Spreading Despair and Izzy keep the engine running, Mugendramon and Millenniummon add a second threat.",
-			"keyCards": ["BT2-082", "P-016", "BD02-10", "BT2-062"],
-			"eggs": [["BT2-006", 4]],
-			"main": [
-				["P-013", 2], ["BT2-052", 3], ["BT2-053", 4], ["BT2-055", 4], ["BT2-056", 2],
-				["BT2-059", 4], ["BT3-067", 2], ["P-014", 4], ["BT2-062", 4], ["BD02-06", 2],
-				["BD03-05", 3], ["BT2-066", 2], ["BT2-082", 3], ["P-016", 3], ["BT2-083", 2],
-				["BT4-096", 2], ["BD02-10", 4]
-			],
-			"source": "https://game8.jp/digimonalysion/836400"
-		},
-		{
 			"slug": "blue-ancientgarurumon",
 			"name": "Blue AncientGarurumon",
 			"colors": ["Blue"],
@@ -218,6 +218,36 @@
 				["BT2-096", 4]
 			],
 			"source": "https://game8.jp/digimonalysion/841619"
+		},
+		{
+			"slug": "blue-green-imperialdramon",
+			"name": "Blue-Green Imperialdramon",
+			"colors": ["Blue", "Green"],
+			"tier": 2,
+			"style": "Midrange",
+			"summary": "A fast deck that can win early, with a strong late game around Imperialdramon: Dragon Mode. Game8's decklist is incomplete, so it is not shown here yet.",
+			"keyCards": ["BT3-031"],
+			"source": "https://game8.jp/digimonalysion/843882"
+		},
+		{
+			"slug": "purple-metalgarurumon",
+			"name": "Purple MetalGarurumon",
+			"colors": ["Purple"],
+			"tier": 2,
+			"style": "Control",
+			"summary": "Revives Digimon from the trash, and MetalGarurumon lets you use expensive Options without paying their cost. Game8's decklist is incomplete, so it is not shown here yet.",
+			"keyCards": ["P-027"],
+			"source": "https://game8.jp/digimonalysion/847688"
+		},
+		{
+			"slug": "green-herculeskabuterimon",
+			"name": "Green HerculesKabuterimon",
+			"colors": ["Green"],
+			"tier": 3,
+			"style": "Aggro",
+			"summary": "Cost reductions deploy the board quickly, then suspending effects and Piercing attacks control the opponent. Game8's decklist is incomplete, so it is not shown here yet.",
+			"keyCards": ["ST4-13"],
+			"source": "https://game8.jp/digimonalysion/843726"
 		}
 	]
 }

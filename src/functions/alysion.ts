@@ -21,8 +21,8 @@ interface RawDeck {
 	style: string;
 	summary: string;
 	keyCards: string[];
-	eggs: Entry[];
-	main: Entry[];
+	eggs?: Entry[];
+	main?: Entry[];
 	source: string;
 }
 
@@ -34,9 +34,10 @@ export interface AlysionDeckSummary {
 	style: string;
 	cover: string;
 	coverName: string;
+	source: string | null;
 }
 
-export interface AlysionDeck extends Omit<AlysionDeckSummary, 'cover' | 'coverName'> {
+export interface AlysionDeck extends Omit<AlysionDeckSummary, 'cover' | 'coverName' | 'source'> {
 	summary: string;
 	keyCards: AlysionCard[];
 	cards: AlysionCard[];
@@ -65,11 +66,14 @@ export const getAlysionRestricted = (): AlysionCard[] => {
 	return ALYSION_RESTRICTED.map(id => toCard(cards, [id, 1]));
 };
 
-export const getAlysionSlugs = () => loadRaw().decks.map(deck => deck.slug);
+export const getAlysionSlugs = () =>
+	loadRaw()
+		.decks.filter(deck => deck.main?.length)
+		.map(deck => deck.slug);
 
 export const getAlysionDeckSummaries = (): AlysionDeckSummary[] => {
 	const cards = loadCards();
-	return loadRaw().decks.map(({ slug, name, colors, tier, style, keyCards }) => ({
+	return loadRaw().decks.map(({ slug, name, colors, tier, style, keyCards, main, source }) => ({
 		slug,
 		name,
 		colors,
@@ -77,14 +81,15 @@ export const getAlysionDeckSummaries = (): AlysionDeckSummary[] => {
 		style,
 		cover: keyCards[0],
 		coverName: cards.get(keyCards[0])?.[1] || name,
+		source: main?.length ? null : source,
 	}));
 };
 
 export const getAlysionDeck = (slug: string): AlysionDeck | null => {
 	const deck = loadRaw().decks.find(item => item.slug === slug);
-	if (!deck) return null;
+	if (!deck?.main?.length) return null;
 	const cards = loadCards();
-	const list = [...deck.eggs, ...deck.main].map(entry => toCard(cards, entry)).sort(compareCards);
+	const list = [...(deck.eggs || []), ...deck.main].map(entry => toCard(cards, entry)).sort(compareCards);
 	const { eggs: _eggs, main: _main, keyCards, ...rest } = deck;
 	return {
 		...rest,

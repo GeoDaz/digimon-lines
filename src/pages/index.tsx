@@ -313,7 +313,9 @@ export const getStaticProps: GetStaticProps = async () => {
 			agumon,
 			gekkomon,
 			featured: lines.slice(0, FEATURED),
-			alysion: getAlysionDeckSummaries().filter(deck => deck.tier === 1),
+			alysion: getAlysionDeckSummaries()
+				.filter(deck => deck.tier === 1)
+				.slice(0, 4),
 			stats: {
 				lines: lines.length + fusions.length,
 				digimons: Object.keys(require('../../public/json/digimons/index.json'))
