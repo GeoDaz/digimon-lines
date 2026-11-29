@@ -87,7 +87,16 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 										className="alysion-deck-tile"
 										title="Decklist not available yet: see the deck on Game8"
 									>
-										<CardImage src={cardImageUrl(deck.cover)} name={deck.coverName} code={deck.cover} />
+										<span className="alysion-deck-tile-covers">
+											{deck.covers.map(card => (
+												<CardImage
+													key={card.id}
+													src={cardImageUrl(card.id)}
+													name={card.name}
+													code={card.id}
+												/>
+											))}
+										</span>
 										<span className="alysion-deck-tile-name">{deck.name}</span>
 										<span className="alysion-deck-tile-meta">
 											<AlysionColors colors={deck.colors} /> {deck.style}
@@ -101,7 +110,16 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 										href={`/alysion/decks/${deck.slug}`}
 										className="alysion-deck-tile"
 									>
-										<CardImage src={cardImageUrl(deck.cover)} name={deck.coverName} code={deck.cover} />
+										<span className="alysion-deck-tile-covers">
+											{deck.covers.map(card => (
+												<CardImage
+													key={card.id}
+													src={cardImageUrl(card.id)}
+													name={card.name}
+													code={card.id}
+												/>
+											))}
+										</span>
 										<span className="alysion-deck-tile-name">{deck.name}</span>
 										<span className="alysion-deck-tile-meta">
 											<AlysionColors colors={deck.colors} /> {deck.style}

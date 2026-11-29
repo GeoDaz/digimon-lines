@@ -34,10 +34,12 @@ export interface AlysionDeckSummary {
 	style: string;
 	cover: string;
 	coverName: string;
+	covers: Array<{ id: string; name: string }>;
 	source: string | null;
 }
 
-export interface AlysionDeck extends Omit<AlysionDeckSummary, 'cover' | 'coverName' | 'source'> {
+export interface AlysionDeck
+	extends Omit<AlysionDeckSummary, 'cover' | 'coverName' | 'covers' | 'source'> {
 	summary: string;
 	keyCards: AlysionCard[];
 	cards: AlysionCard[];
@@ -81,6 +83,7 @@ export const getAlysionDeckSummaries = (): AlysionDeckSummary[] => {
 		style,
 		cover: keyCards[0],
 		coverName: cards.get(keyCards[0])?.[1] || name,
+		covers: keyCards.slice(0, 2).map(id => ({ id, name: cards.get(id)?.[1] || id })),
 		source: main?.length ? null : source,
 	}));
 };
