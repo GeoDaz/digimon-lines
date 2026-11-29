@@ -4,6 +4,7 @@ const path = require('path');
 const SOURCE =
 	'https://raw.githubusercontent.com/TakaOtaku/Digimon-Card-App/main/src/assets/cardlists/PreparedDigimonCardsENG.json';
 const DEST = path.join(__dirname, '..', 'public', 'json', 'dcg', 'cards.json');
+const ALYSION = path.join(__dirname, '..', 'public', 'json', 'alysion', 'cards.json');
 
 const TYPES = { Digimon: 'D', 'Digi-Egg': 'E', Tamer: 'T', Option: 'O', 'Digimon/Option': 'D' };
 
@@ -11,6 +12,22 @@ const level = value => {
 	const match = /Lv\.(\d+)/.exec(value || '');
 	return match ? Number(match[1]) : 0;
 };
+
+const cleanTraits = value =>
+	(value || '')
+		.split('/')
+		.map(trait => trait.trim())
+		.filter(trait => trait && trait !== '-')
+		.join('/');
+
+const row = (id, name, cardLevel, colors, type, version, traits) => {
+	const entry = [id, name, cardLevel, colors, type];
+	if (version || traits) entry.push(version || '');
+	if (traits) entry.push(traits);
+	return entry;
+};
+
+const readJson = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback);
 
 const main = async () => {
 	const response = await fetch(SOURCE);
@@ -23,19 +40,23 @@ const main = async () => {
 		.filter(card => !seen.has(card.id) && seen.add(card.id))
 		.map(card => {
 			const version = (card.version || '').trim();
-			const entry = [
+			return row(
 				card.id,
 				card.name.english.trim(),
 				level(card.cardLv),
 				(card.color || '').split('/').filter(Boolean),
 				TYPES[card.cardType],
-			];
-			if (version && version !== 'Normal') entry.push(version);
-			return entry;
+				version !== 'Normal' && version,
+				cleanTraits(card.type)
+			);
 		});
 
-	const previous = fs.existsSync(DEST) ? JSON.parse(fs.readFileSync(DEST, 'utf8')) : [];
-	const kept = previous.filter(row => !seen.has(row[0]));
+	const alysion = readJson(ALYSION, {});
+	const kept = readJson(DEST, [])
+		.filter(entry => !seen.has(entry[0]))
+		.map(([id, name, cardLevel, colors, type, version, traits]) =>
+			row(id, name, cardLevel, colors, type, version, traits || cleanTraits(alysion[id]?.traits))
+		);
 	compact.push(...kept);
 	compact.sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0], 'en', { numeric: true }));
 

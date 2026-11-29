@@ -1,6 +1,6 @@
 export type DcgCardType = 'D' | 'E' | 'T' | 'O';
 
-type DcgCardRow = [string, string, number, string[], DcgCardType, string?];
+type DcgCardRow = [string, string, number, string[], DcgCardType, string?, string?];
 
 export interface DcgCard {
 	id: string;
@@ -9,6 +9,7 @@ export interface DcgCard {
 	colors: string[];
 	type: DcgCardType;
 	version?: string;
+	traits?: string;
 }
 
 export const CARD_LEVELS: Record<number, string> = {
@@ -33,13 +34,14 @@ export const loadDcgCards = (): Promise<DcgCard[]> =>
 			return response.json() as Promise<DcgCardRow[]>;
 		})
 		.then(rows =>
-			rows.map(([id, name, level, colors, type, version]) => ({
+			rows.map(([id, name, level, colors, type, version, traits]) => ({
 				id,
 				name,
 				level,
 				colors,
 				type,
-				version,
+				version: version || undefined,
+				traits,
 			}))
 		)
 		.catch(error => {
@@ -103,7 +105,7 @@ export const searchDcgCards = (
 	const results: DcgCard[] = [];
 	for (const card of cards) {
 		if (level && card.level !== level) continue;
-		const haystack = normalize(`${card.name} ${card.id}`);
+		const haystack = normalize(`${card.name} ${card.id} ${card.traits ?? ''}`);
 		const compactName = compact(card.name);
 		if (
 			terms.every(term => haystack.includes(term)) ||
