@@ -38,8 +38,10 @@ export interface AlysionDeckSummary {
 	source: string | null;
 }
 
-export interface AlysionDeck
-	extends Omit<AlysionDeckSummary, 'cover' | 'coverName' | 'covers' | 'source'> {
+export interface AlysionDeck extends Omit<
+	AlysionDeckSummary,
+	'cover' | 'coverName' | 'covers' | 'source'
+> {
 	summary: string;
 	keyCards: AlysionCard[];
 	cards: AlysionCard[];
@@ -50,7 +52,12 @@ const loadRaw = (): { updated: string; decks: RawDeck[] } =>
 	require('../../public/json/alysion/decks.json');
 
 const loadCards = (): Map<string, CardRow> =>
-	new Map((require('../../public/json/dcg/cards.json') as CardRow[]).map(row => [row[0], row]));
+	new Map(
+		(require('../../public/json/dcg/cards.json') as CardRow[]).map(row => [
+			row[0],
+			row,
+		])
+	);
 
 const loadTypes = (): Record<string, { type?: DcgCardType }> =>
 	require('../../public/json/alysion/cards.json');
@@ -58,7 +65,10 @@ const loadTypes = (): Record<string, { type?: DcgCardType }> =>
 const toCard = (cards: Map<string, CardRow>, entry: Entry): AlysionCard => {
 	const row = cards.get(entry[0]);
 	const type = loadTypes()[entry[0]]?.type || row?.[4];
-	return toAlysionCard(entry, row && type && { name: row[1], level: row[2], type, colors: row[3] });
+	return toAlysionCard(
+		entry,
+		row && type && { name: row[1], level: row[2], type, colors: row[3] }
+	);
 };
 
 export const getAlysionUpdated = () => loadRaw().updated;
@@ -75,28 +85,36 @@ export const getAlysionSlugs = () =>
 
 export const getAlysionDeckSummaries = (): AlysionDeckSummary[] => {
 	const cards = loadCards();
-	return loadRaw().decks.map(({ slug, name, colors, tier, style, keyCards, main, source }) => ({
-		slug,
-		name,
-		colors,
-		tier,
-		style,
-		cover: keyCards[0],
-		coverName: cards.get(keyCards[0])?.[1] || name,
-		covers: keyCards.slice(0, 2).map(id => ({ id, name: cards.get(id)?.[1] || id })),
-		source: main?.length ? null : source,
-	}));
+	return loadRaw().decks.map(
+		({ slug, name, colors, tier, style, keyCards, main, source }) => ({
+			slug,
+			name,
+			colors,
+			tier,
+			style,
+			cover: keyCards[0],
+			coverName: cards.get(keyCards[0])?.[1] || name,
+			covers: keyCards
+				.slice(0, 2)
+				.map(id => ({ id, name: cards.get(id)?.[1] || id })),
+			source: main?.length ? null : source,
+		})
+	);
 };
 
 export const getAlysionDeck = (slug: string): AlysionDeck | null => {
 	const deck = loadRaw().decks.find(item => item.slug === slug);
 	if (!deck?.main?.length) return null;
 	const cards = loadCards();
-	const list = [...(deck.eggs || []), ...deck.main].map(entry => toCard(cards, entry)).sort(compareCards);
+	const list = [...(deck.eggs || []), ...deck.main]
+		.map(entry => toCard(cards, entry))
+		.sort(compareCards);
 	const { eggs: _eggs, main: _main, keyCards, ...rest } = deck;
 	return {
 		...rest,
-		keyCards: keyCards.map(id => list.find(card => card.id === id) || toCard(cards, [id, 0])),
+		keyCards: keyCards.map(
+			id => list.find(card => card.id === id) || toCard(cards, [id, 0])
+		),
 		cards: list,
 	};
 };

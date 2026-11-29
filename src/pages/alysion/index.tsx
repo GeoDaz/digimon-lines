@@ -77,8 +77,8 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 					<div className="alysion-deck-grid">
 						{decks
 							.filter(deck => deck.tier === tier)
-							.map(deck => (
-								deck.source ?
+							.map(deck =>
+								deck.source ? (
 									<a
 										key={deck.slug}
 										href={deck.source}
@@ -97,15 +97,20 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 												/>
 											))}
 										</span>
-										<span className="alysion-deck-tile-name">{deck.name}</span>
+										<span className="alysion-deck-tile-name">
+											{deck.name}
+										</span>
 										<span className="alysion-deck-tile-meta">
-											<AlysionColors colors={deck.colors} /> {deck.style}
+											<AlysionColors colors={deck.colors} />{' '}
+											{deck.style}
 										</span>
 										<span className="alysion-deck-tile-missing">
-											<Icon name="box-arrow-up-right" /> Decklist soon, see Game8
+											<Icon name="box-arrow-up-right" /> Decklist
+											soon, see Game8
 										</span>
 									</a>
-								:	<Link
+								) : (
+									<Link
 										key={deck.slug}
 										href={`/alysion/decks/${deck.slug}`}
 										className="alysion-deck-tile"
@@ -120,12 +125,16 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 												/>
 											))}
 										</span>
-										<span className="alysion-deck-tile-name">{deck.name}</span>
+										<span className="alysion-deck-tile-name">
+											{deck.name}
+										</span>
 										<span className="alysion-deck-tile-meta">
-											<AlysionColors colors={deck.colors} /> {deck.style}
+											<AlysionColors colors={deck.colors} />{' '}
+											{deck.style}
 										</span>
 									</Link>
-							))}
+								)
+							)}
 					</div>
 				</section>
 			))}
@@ -135,14 +144,18 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 				</Modal.Header>
 				<Modal.Body>
 					<p className="alysion-intro">
-						The official Alysion list limits these cards to one copy per deck. No card is
-						banned for now.
+						The official Alysion list limits these cards to one copy per deck.
+						No card is banned for now.
 					</p>
 					<div className="alysion-key-cards">
 						{restricted.map(card => (
 							<figure key={card.id} className="alysion-card">
 								<span className="alysion-card-media">
-									<CardImage src={cardImageUrl(card.id)} name={card.name} code={card.id} />
+									<CardImage
+										src={cardImageUrl(card.id)}
+										name={card.name}
+										code={card.id}
+									/>
 									<span className="alysion-card-count">×1</span>
 								</span>
 								<figcaption>
@@ -155,8 +168,8 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 				</Modal.Body>
 			</Modal>
 			<p className="alysion-credits">
-				Decklists gathered from community guides such as Game8. Digimon Card Game card
-				images © Bandai. Fan-made site, not affiliated with Bandai.
+				Decklists gathered from community guides such as Game8. Digimon Card Game
+				card images © Bandai. Fan-made site, not affiliated with Bandai.
 			</p>
 		</Layout>
 	);
