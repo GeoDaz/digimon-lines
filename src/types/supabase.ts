@@ -60,6 +60,7 @@ export type Database = {
           like_count: number
           losses: number
           slug: string
+          style: string | null
           title: string
           title_key: string | null
           updated_at: string
@@ -78,6 +79,7 @@ export type Database = {
           like_count?: number
           losses?: number
           slug: string
+          style?: string | null
           title: string
           title_key?: string | null
           updated_at?: string
@@ -96,6 +98,7 @@ export type Database = {
           like_count?: number
           losses?: number
           slug?: string
+          style?: string | null
           title?: string
           title_key?: string | null
           updated_at?: string

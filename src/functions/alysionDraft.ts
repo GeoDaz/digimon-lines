@@ -4,6 +4,7 @@ export interface DeckDraft {
 	entries: DeckEntry[];
 	title: string;
 	description: string;
+	style?: string;
 	colors: string[] | null;
 	cover: string | null;
 	wins: number;

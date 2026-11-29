@@ -90,6 +90,7 @@ const PageCommunityDeck: React.FC = () => {
 					<section className="alysion-panel">
 						<div className="alysion-deck-head">
 							<AlysionColors colors={deck.colors} />
+							{deck.style && <span>{deck.style}</span>}
 							{pseudo && (
 								<span>
 									by <Link href={`/profile/${pseudo}`}>{pseudo}</Link>
@@ -144,6 +145,7 @@ const PageCommunityDeck: React.FC = () => {
 									entries={readDeckEntries(deck.cards)}
 									colors={deck.colors}
 									cover={deck.cover}
+									style={deck.style}
 								/>
 								<CopyDecklistButton cards={cards} />
 							</div>

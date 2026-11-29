@@ -15,6 +15,7 @@ import { ALYSION_COLORS } from '@/functions/alysionCards';
 import {
 	CommunityDeck,
 	DECK_PAGE_SIZE,
+	DECK_STYLES,
 	DECK_SORTS,
 	DeckSortKey,
 	isDeckSort,
@@ -41,17 +42,23 @@ const DeckTile: React.FC<{ deck: CommunityDeck; mine: boolean }> = ({ deck, mine
 			<span className="alysion-deck-tile-name">{deck.title}</span>
 			<span className="alysion-deck-tile-meta">
 				<AlysionColors colors={deck.colors} />
-				{mine ? (
-					<span>{deck.is_public ? 'Public' : 'Private'}</span>
-				) : (
-					<span>by {deck.profiles?.pseudo}</span>
-				)}
+				{deck.style && <span>{deck.style}</span>}
 				<LikeHeart
 					count={like.count}
 					liked={like.liked}
 					className="ms-auto"
 					onClick={mine ? undefined : like.toggle}
 				/>
+			</span>
+			<span
+				className="alysion-deck-tile-author"
+				title={mine ? undefined : deck.profiles?.pseudo}
+			>
+				{mine
+					? deck.is_public
+						? 'Public'
+						: 'Private'
+					: `by ${deck.profiles?.pseudo}`}
 			</span>
 			<DeckRecord wins={deck.wins} losses={deck.losses} bestRank={deck.best_rank} />
 		</Link>
@@ -67,6 +74,7 @@ const PageAlysionCommunity: React.FC = () => {
 	const [query, setQuery] = useState('');
 	const [sort, setSort] = useState<DeckSortKey>('likes');
 	const [color, setColor] = useState('');
+	const [style, setStyle] = useState('');
 	const [decks, setDecks] = useState<CommunityDeck[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [failed, setFailed] = useState(false);
@@ -84,6 +92,7 @@ const PageAlysionCommunity: React.FC = () => {
 					search: query,
 					sort,
 					color,
+					style,
 					page: nextPage,
 					userId: mine ? user?.id : undefined,
 				});
@@ -107,7 +116,7 @@ const PageAlysionCommunity: React.FC = () => {
 				if (id === request.current) setLoading(false);
 			}
 		},
-		[query, sort, color, mine, user]
+		[query, sort, color, style, mine, user]
 	);
 
 	useEffect(() => {
@@ -159,7 +168,7 @@ const PageAlysionCommunity: React.FC = () => {
 					</Nav>
 				)}
 				<Form
-					className="alysion-builder-search"
+					className="alysion-builder-search with-level"
 					onSubmit={e => {
 						e.preventDefault();
 						setQuery(search);
@@ -191,6 +200,14 @@ const PageAlysionCommunity: React.FC = () => {
 					<Form.Select value={color} onChange={e => setColor(e.target.value)}>
 						<option value="">All colors</option>
 						{ALYSION_COLORS.map(value => (
+							<option key={value} value={value}>
+								{value}
+							</option>
+						))}
+					</Form.Select>
+					<Form.Select value={style} onChange={e => setStyle(e.target.value)}>
+						<option value="">All styles</option>
+						{DECK_STYLES.map(value => (
 							<option key={value} value={value}>
 								{value}
 							</option>

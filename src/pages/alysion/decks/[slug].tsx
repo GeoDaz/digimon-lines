@@ -89,6 +89,7 @@ const PageAlysionDeck: React.FC<Props> = ({ deck }) => (
 						entries={deck.cards.map(card => [card.id, card.count])}
 						colors={deck.colors}
 						cover={deck.keyCards[0]?.id || null}
+						style={deck.style}
 					/>
 					<CopyDecklistButton cards={deck.cards} />
 				</div>

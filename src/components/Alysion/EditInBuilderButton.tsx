@@ -11,6 +11,7 @@ interface Props {
 	entries: DeckEntry[];
 	colors: string[];
 	cover: string | null;
+	style?: string | null;
 }
 
 const EditInBuilderButton: React.FC<Props> = ({
@@ -19,6 +20,7 @@ const EditInBuilderButton: React.FC<Props> = ({
 	entries,
 	colors,
 	cover,
+	style,
 }) => {
 	const router = useRouter();
 
@@ -27,6 +29,7 @@ const EditInBuilderButton: React.FC<Props> = ({
 			entries,
 			title,
 			description: '',
+			style: style || '',
 			colors,
 			cover,
 			wins: 0,

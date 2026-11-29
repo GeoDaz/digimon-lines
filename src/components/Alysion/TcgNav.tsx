@@ -15,11 +15,7 @@ const TcgNav: React.FC = () => {
 	return (
 		<nav className="tcg-nav" aria-label="Digimon TCG">
 			{LINKS.filter(link => link.href !== pathname).map(link => (
-				<Link
-					key={link.href}
-					href={link.href}
-					className="btn btn-outline-light btn-sm"
-				>
+				<Link key={link.href} href={link.href} className="btn btn-outline-light">
 					<Icon name={link.icon} /> {link.label}
 				</Link>
 			))}

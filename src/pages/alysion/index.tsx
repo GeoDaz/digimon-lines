@@ -61,7 +61,11 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 				{formatDate(updated)}.
 			</p>
 			<div className="alysion-links">
-				<Button variant="outline-warning" onClick={() => setShowRestricted(true)}>
+				<Button
+					variant="outline-warning"
+					size="sm"
+					onClick={() => setShowRestricted(true)}
+				>
 					<Icon name="slash-circle" /> Restricted cards
 				</Button>
 			</div>

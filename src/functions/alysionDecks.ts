@@ -22,6 +22,7 @@ export interface CommunityDeck extends CommunityDeckRow {
 export interface DeckInput {
 	title: string;
 	description: string | null;
+	style: string | null;
 	colors: string[];
 	cover: string | null;
 	cards: DeckEntry[];
@@ -32,7 +33,7 @@ export interface DeckInput {
 }
 
 const SELECT_DECK =
-	'id, user_id, slug, title, description, colors, cover, cards, wins, losses, best_rank, ' +
+	'id, user_id, slug, title, description, style, colors, cover, cards, wins, losses, best_rank, ' +
 	'is_public, like_count, title_key, created_at, updated_at, ' +
 	'profiles!alysion_decks_user_id_fkey!inner(pseudo, avatar_url)';
 
@@ -49,6 +50,8 @@ export const isDeckSort = (value: unknown): value is DeckSortKey =>
 	typeof value === 'string' && value in DECK_SORTS;
 
 export const DECK_PAGE_SIZE = 24;
+
+export const DECK_STYLES = ['Aggro', 'Midrange', 'Control', 'Combo', 'Ramp'];
 
 let pool: Promise<Map<string, DcgCard>> | null = null;
 
@@ -113,12 +116,14 @@ export const listCommunityDecks = async ({
 	search = '',
 	sort = 'likes',
 	color = '',
+	style = '',
 	page = 0,
 	userId,
 }: {
 	search?: string;
 	sort?: DeckSortKey;
 	color?: string;
+	style?: string;
 	page?: number;
 	userId?: string;
 }): Promise<CommunityDeck[]> => {
@@ -131,6 +136,7 @@ export const listCommunityDecks = async ({
 	const key = search ? stringToKey(search) : '';
 	if (key) query = query.ilike('title_key', `%${key}%`);
 	if (color) query = query.contains('colors', [color]);
+	if (style) query = query.eq('style', style);
 	const from = page * DECK_PAGE_SIZE;
 	const { data, error } = await query.range(from, from + DECK_PAGE_SIZE - 1);
 	if (error) throw error;

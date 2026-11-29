@@ -32,6 +32,7 @@ import {
 	validateDeck,
 } from '@/functions/alysionCards';
 import {
+	DECK_STYLES,
 	deleteCommunityDeck,
 	fetchCommunityDeck,
 	loadAlysionPool,
@@ -66,6 +67,7 @@ const PageAlysionBuilder: React.FC = () => {
 	const [entries, setEntries] = useState<DeckEntry[]>([]);
 	const [title, setTitle] = useState('');
 	const [description, setDescription] = useState('');
+	const [style, setStyle] = useState('');
 	const [colors, setColors] = useState<string[] | null>(null);
 	const [cover, setCover] = useState<string | null>(null);
 	const [wins, setWins] = useState(0);
@@ -89,6 +91,7 @@ const PageAlysionBuilder: React.FC = () => {
 		setEntries(draft.entries);
 		setTitle(draft.title);
 		setDescription(draft.description);
+		setStyle(draft.style || '');
 		setColors(draft.colors);
 		setCover(draft.cover);
 		setWins(draft.wins);
@@ -138,6 +141,7 @@ const PageAlysionBuilder: React.FC = () => {
 					entries: readDeckEntries(deck.cards),
 					title: deck.title,
 					description: deck.description || '',
+					style: deck.style || '',
 					colors: deck.colors,
 					cover: deck.cover,
 					wins: deck.wins,
@@ -161,6 +165,7 @@ const PageAlysionBuilder: React.FC = () => {
 			entries,
 			title,
 			description,
+			style,
 			colors,
 			cover,
 			wins,
@@ -177,6 +182,7 @@ const PageAlysionBuilder: React.FC = () => {
 		entries,
 		title,
 		description,
+		style,
 		colors,
 		cover,
 		wins,
@@ -195,6 +201,7 @@ const PageAlysionBuilder: React.FC = () => {
 				entries: [],
 				title: '',
 				description: '',
+				style: '',
 				colors: null,
 				cover: null,
 				wins: 0,
@@ -293,6 +300,7 @@ const PageAlysionBuilder: React.FC = () => {
 				{
 					title: title.trim(),
 					description: description.trim() || null,
+					style: style || null,
 					colors: shownColors,
 					cover: shownCover,
 					cards: entries,
@@ -420,6 +428,20 @@ const PageAlysionBuilder: React.FC = () => {
 							placeholder="Blue Yukinamon control"
 							onChange={e => setTitle(e.target.value)}
 						/>
+					</Form.Group>
+					<Form.Group controlId="deck-style">
+						<Form.Label>Style</Form.Label>
+						<Form.Select
+							value={style}
+							onChange={e => setStyle(e.target.value)}
+						>
+							<option value="">Choose a style</option>
+							{DECK_STYLES.map(value => (
+								<option key={value} value={value}>
+									{value}
+								</option>
+							))}
+						</Form.Select>
 					</Form.Group>
 					<Form.Group>
 						<Form.Label>Colors</Form.Label>
