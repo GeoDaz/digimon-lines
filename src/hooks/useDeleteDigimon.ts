@@ -1,9 +1,7 @@
 import { useToast } from '@/context/toast';
 import { DigimonList } from './useSubmitDigimon';
 
-const useDeleteDigimon = (
-	setList: React.Dispatch<React.SetStateAction<DigimonList>>
-) => {
+const useDeleteDigimon = (setList: React.Dispatch<React.SetStateAction<DigimonList>>) => {
 	const { addToast } = useToast();
 
 	const deleteDigimon = async (level: string, name: string): Promise<boolean> => {

@@ -12,9 +12,9 @@ const ButtonRemove = ({ overlay, className, style, ...props }: Props) => (
 		variant="secondary"
 		className={makeClassName(overlay && 'position-absolute top-1', className)}
 		style={
-			overlay ?
-				{ zIndex: 3, right: 'calc(var(--bs-gutter-x) * .5)', ...style }
-			:	style
+			overlay
+				? { zIndex: 3, right: 'calc(var(--bs-gutter-x) * .5)', ...style }
+				: style
 		}
 		{...props}
 	>

@@ -34,10 +34,9 @@ const remapPointFrom = (
 		const td = targetShift(originOf([pointCenter[0] + f[0], pointCenter[1] + f[1]]));
 		return [f[0] + td[0] - deltaP[0], f[1] + td[1] - deltaP[1]];
 	};
-	const nextFrom =
-		Array.isArray(from[0]) ?
-			(from as number[][]).map(remap)
-		:	remap(from as number[]);
+	const nextFrom = Array.isArray(from[0])
+		? (from as number[][]).map(remap)
+		: remap(from as number[]);
 	return { ...point, from: nextFrom as LineFrom };
 };
 
@@ -50,7 +49,10 @@ const remapGridFrom = (columns: LineColumn[], shift: CellShift): LineColumn[] =>
 	columns.forEach((col, x) =>
 		col.forEach((point, y) => {
 			if (point && !Array.isArray(point)) {
-				cells.push({ center: centerOf(point as LinePoint, [x, y]), origin: [x, y] });
+				cells.push({
+					center: centerOf(point as LinePoint, [x, y]),
+					origin: [x, y],
+				});
 			}
 		})
 	);
@@ -65,13 +67,15 @@ const remapGridFrom = (columns: LineColumn[], shift: CellShift): LineColumn[] =>
 	);
 };
 
-const moveIndexShift = (from: number, to: number) => (pos: number): number => {
-	const index = Math.floor(pos);
-	if (index === from) return to - from;
-	if (from < to && index > from && index <= to) return -1;
-	if (to < from && index >= to && index < from) return 1;
-	return 0;
-};
+const moveIndexShift =
+	(from: number, to: number) =>
+	(pos: number): number => {
+		const index = Math.floor(pos);
+		if (index === from) return to - from;
+		if (from < to && index > from && index <= to) return -1;
+		if (to < from && index >= to && index < from) return 1;
+		return 0;
+	};
 
 const moveItem = <T>(items: T[], from: number, to: number): T[] => {
 	const next = items.slice();
@@ -80,7 +84,7 @@ const moveItem = <T>(items: T[], from: number, to: number): T[] => {
 	return next;
 };
 
-const insertedLevel =(levels: string[], at: number): string => {
+const insertedLevel = (levels: string[], at: number): string => {
 	if (at === 0) return '';
 	const index = defaultLevels.indexOf(levels[at - 1]);
 	if (index < 0) return '';
@@ -151,7 +155,7 @@ export const moveLineRow = (from: number, to: number) => ({
 	from,
 	to,
 });
-export const resizeLinePoint =(coord: number[], axis: Axis) => ({
+export const resizeLinePoint = (coord: number[], axis: Axis) => ({
 	type: RESIZE_LINE_POINT,
 	coord,
 	axis,
@@ -256,7 +260,12 @@ const lineReducer = (line: Line = defaultLine, action: Record<string, any>): Lin
 
 		case MOVE_LINE_COLUMN: {
 			const { from, to } = action;
-			if (from === to || !line.columns[from] || to < 0 || to >= line.columns.length) {
+			if (
+				from === to ||
+				!line.columns[from] ||
+				to < 0 ||
+				to >= line.columns.length
+			) {
 				return line;
 			}
 			const shift = moveIndexShift(from, to);
@@ -266,7 +275,13 @@ const lineReducer = (line: Line = defaultLine, action: Record<string, any>): Lin
 
 		case MOVE_LINE_ROW: {
 			const { from, to } = action;
-			if (from === to || from < 0 || to < 0 || from >= line.size || to >= line.size) {
+			if (
+				from === to ||
+				from < 0 ||
+				to < 0 ||
+				from >= line.size ||
+				to >= line.size
+			) {
 				return line;
 			}
 			const shift = moveIndexShift(from, to);
@@ -286,7 +301,9 @@ const lineReducer = (line: Line = defaultLine, action: Record<string, any>): Lin
 			const collapse = point[sizeAttr] == 2;
 			const delta = [0, 0];
 			delta[axisKey] = collapse ? -0.5 : 0.5;
-			columns = remapGridFrom(line.columns, pos => (samePos(pos, [x, y]) ? delta : [0, 0]));
+			columns = remapGridFrom(line.columns, pos =>
+				samePos(pos, [x, y]) ? delta : [0, 0]
+			);
 			columns[x][y] = {
 				...(columns[x][y] as LinePoint),
 				[sizeAttr]: collapse ? undefined : 2,

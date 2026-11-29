@@ -7,17 +7,17 @@ import Icon from '@/components/Icon';
  * peuvent l'étaler sans condition.
  */
 const devSignInItems = (devEmail: string, signInAsDev: () => Promise<void>) =>
-	devEmail ?
-		[
-			{
-				content: (
-					<>
-						<Icon name="bug" /> Dev: {devEmail.split('@')[0]}
-					</>
-				),
-				onClick: () => signInAsDev(),
-			},
-		]
-	:	[];
+	devEmail
+		? [
+				{
+					content: (
+						<>
+							<Icon name="bug" /> Dev: {devEmail.split('@')[0]}
+						</>
+					),
+					onClick: () => signInAsDev(),
+				},
+			]
+		: [];
 
 export default devSignInItems;

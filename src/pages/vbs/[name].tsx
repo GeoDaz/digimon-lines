@@ -41,8 +41,9 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 	const category =
 		VB_DEVICES.find(device => device.key === list[index]?.device)?.title || null;
 
-	const summary =
-		line ? buildLineSummary(line, params.name as string, line.title || list[index]?.title) : null;
+	const summary = line
+		? buildLineSummary(line, params.name as string, line.title || list[index]?.title)
+		: null;
 
 	return {
 		props: {

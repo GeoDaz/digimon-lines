@@ -15,5 +15,14 @@
 		"package.json",
 		"cloudflare-env.d.ts",
 		"next-env.d.ts"
+	],
+	"overrides": [
+		{
+			"files": ["*.yml", "*.yaml"],
+			"options": {
+				"useTabs": false,
+				"tabWidth": 2
+			}
+		}
 	]
 }

@@ -92,11 +92,11 @@ const PageSharedLine: React.FC<Props> = props => {
 								className="ms-3"
 								onClick={isOwn ? undefined : like.toggle}
 								title={
-									isOwn ?
-										`Your line — ${like.count} like${
-											like.count > 1 ? 's' : ''
-										}`
-									:	undefined
+									isOwn
+										? `Your line — ${like.count} like${
+												like.count > 1 ? 's' : ''
+											}`
+										: undefined
 								}
 							/>
 						</>
@@ -106,23 +106,27 @@ const PageSharedLine: React.FC<Props> = props => {
 			metatitle={`${title} by ${pseudo}`}
 			metadescription={'A Digimon evolution line'}
 			metaimg={
-				record?.cover ?
-					imgPathByLicence[licence.key](record.cover).replace(/^\/images\//, '')
-				:	`${licence.key}.png`
+				record?.cover
+					? imgPathByLicence[licence.key](record.cover).replace(
+							/^\/images\//,
+							''
+						)
+					: `${licence.key}.png`
 			}
 		>
-			{loading ?
+			{loading ? (
 				<Spinner animation="border" role="status" aria-label="Loading" />
-			: failed ?
+			) : failed ? (
 				<Alert variant="danger">
 					Something went wrong while loading this line. Please try again.
 				</Alert>
-			: !line ?
+			) : !line ? (
 				<Alert variant="warning">
 					This line does not exist, or it is private. If it belongs to you, sign
 					in to see it.
 				</Alert>
-			:	<LineViewer
+			) : (
+				<LineViewer
 					line={line}
 					downloadName={slug}
 					editName={slug}
@@ -135,7 +139,7 @@ const PageSharedLine: React.FC<Props> = props => {
 					levels={props.levels}
 					dubNames={props.dubNames}
 				/>
-			}
+			)}
 		</Layout>
 	);
 };

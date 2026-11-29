@@ -13,7 +13,13 @@ interface Props {
 	cover: string | null;
 }
 
-const EditInBuilderButton: React.FC<Props> = ({ title, origin, entries, colors, cover }) => {
+const EditInBuilderButton: React.FC<Props> = ({
+	title,
+	origin,
+	entries,
+	colors,
+	cover,
+}) => {
 	const router = useRouter();
 
 	const handleClick = () => {

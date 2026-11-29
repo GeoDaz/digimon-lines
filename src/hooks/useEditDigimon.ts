@@ -19,16 +19,15 @@ const useEditDigimon = () => {
 		// No originalName -> the digimon has no ranked entry yet: create it.
 		const isEdit = !!originalName;
 		const endpoint = isEdit ? '/api/update-digimon' : '/api/add-digimon';
-		const body =
-			isEdit ?
-				{
+		const body = isEdit
+			? {
 					level,
 					digimon: item,
 					originalName,
 					originalLevel: originalLevel || level,
 					baseItem,
 				}
-			:	{ level, digimon: item };
+			: { level, digimon: item };
 		try {
 			const response = await fetch(endpoint, {
 				method: 'POST',

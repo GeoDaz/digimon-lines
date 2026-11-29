@@ -117,11 +117,12 @@ const PageAdmin = () => {
 					<Icon name="search" />
 				</Button>
 			</Form>
-			{loading || authLoading ?
+			{loading || authLoading ? (
 				<Spinner animation="border" role="status" aria-label="Loading" />
-			: !profiles.length ?
+			) : !profiles.length ? (
 				<p className="text-muted">No account matches “{query}”.</p>
-			:	<>
+			) : (
+				<>
 					<p className="text-muted">
 						{profiles.length} account{profiles.length > 1 ? 's' : ''} ·{' '}
 						{totalLines} saved line{totalLines > 1 ? 's' : ''}. Raise a quota
@@ -169,10 +170,11 @@ const PageAdmin = () => {
 												<Icon
 													key={provider}
 													name={
-														provider === 'google' ? 'google'
-														: provider === 'discord' ?
-															'discord'
-														:	'envelope'
+														provider === 'google'
+															? 'google'
+															: provider === 'discord'
+																? 'discord'
+																: 'envelope'
 													}
 													title={provider}
 													className="me-2"
@@ -225,7 +227,7 @@ const PageAdmin = () => {
 						<Link href="/privacy">Privacy Policy</Link> discloses.
 					</p>
 				</>
-			}
+			)}
 		</Layout>
 	);
 };

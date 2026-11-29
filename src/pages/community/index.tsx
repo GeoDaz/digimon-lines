@@ -35,8 +35,9 @@ export const PageCommunity = ({
 }) => {
 	const params = useQueryParam(SEARCH, SORT);
 	const search = params[SEARCH] || '';
-	const sort: CommunitySortKey =
-		isCommunitySort(params[SORT]) ? params[SORT] : DEFAULT_SORT;
+	const sort: CommunitySortKey = isCommunitySort(params[SORT])
+		? params[SORT]
+		: DEFAULT_SORT;
 
 	const { enabled } = useAuth();
 	const { lines, loading, loadingMore, failed, hasMore, loadMore } = useCommunityLines(
@@ -145,26 +146,28 @@ export const PageCommunity = ({
 					))}
 				</Form.Select>
 			</div>
-			{loading ?
+			{loading ? (
 				<Spinner animation="border" role="status" aria-label="Loading" />
-			: failed ?
+			) : failed ? (
 				<Alert variant="danger">
 					Something went wrong while loading the lines. Please try again.
 				</Alert>
-			: !lines.length ?
+			) : !lines.length ? (
 				<p className="text-muted">
-					{search ?
+					{search ? (
 						<>
 							No line matches “{search}”. Try another {licence.name}, or a
 							word of the title.
 						</>
-					:	<>
+					) : (
+						<>
 							No line has been published yet.{' '}
 							<Link href={buildPath}>Be the first one</Link>&nbsp;!
 						</>
-					}
+					)}
 				</p>
-			:	<LicenseContext.Provider value={licence}>
+			) : (
+				<LicenseContext.Provider value={licence}>
 					<div className="line-wrapper">
 						<Row className="line-row">
 							{lines.map(line => (
@@ -185,7 +188,7 @@ export const PageCommunity = ({
 						</div>
 					)}
 				</LicenseContext.Provider>
-			}
+			)}
 		</Layout>
 	);
 };

@@ -14,10 +14,13 @@ const useReorderDigimon = (
 			const currentLevel = prev[level];
 			if (!currentLevel) return prev;
 
-			const reordered = order.reduce((acc, name) => {
-				if (currentLevel[name]) acc[name] = currentLevel[name];
-				return acc;
-			}, {} as DigimonList[string]);
+			const reordered = order.reduce(
+				(acc, name) => {
+					if (currentLevel[name]) acc[name] = currentLevel[name];
+					return acc;
+				},
+				{} as DigimonList[string]
+			);
 
 			// Preserve any digimon missing from the order.
 			for (const name of Object.keys(currentLevel)) {

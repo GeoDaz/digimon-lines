@@ -22,7 +22,7 @@ const useDownloadImg = (name: string | undefined) => {
 			if (!node) {
 				throw new Error('Element .frame non trouvé');
 			}
-			
+
 			await wait(500);
 			node.classList.add('captured');
 			await preLoadImages(node);
@@ -66,8 +66,7 @@ const preLoadImages = async (node: Element): Promise<void> => {
 			const src = img.src;
 			if (!src.startsWith('data:')) {
 				const isExternal =
-					src.startsWith('http') &&
-					!src.startsWith(window.location.origin);
+					src.startsWith('http') && !src.startsWith(window.location.origin);
 				if (!isExternal) {
 					try {
 						const response = await fetch(src);

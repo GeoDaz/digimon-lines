@@ -34,7 +34,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 			return acc;
 		}, []);
 
-		const previous = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf-8') : '';
+		const previous = fs.existsSync(indexPath)
+			? fs.readFileSync(indexPath, 'utf-8')
+			: '';
 		fs.writeFileSync(indexPath, formatJsonLike(names, previous), 'utf-8');
 
 		// Send back thumbs so the page can tell which groups actually exist.

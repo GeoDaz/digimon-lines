@@ -89,7 +89,7 @@ const GroupGridRow: React.FC<RowProps> = ({
 				</div>
 			</Col>
 			{points.map((point, i) =>
-				point ?
+				point ? (
 					<GroupPointCol
 						key={i}
 						point={point}
@@ -97,9 +97,11 @@ const GroupGridRow: React.FC<RowProps> = ({
 						dragging={draggingIndex === i}
 						{...(editable ? dragProps(i) : {})}
 					/>
-				:	<Col key={i}>
+				) : (
+					<Col key={i}>
 						<div className="line-point" />
 					</Col>
+				)
 			)}
 			{editable && (
 				<Col>

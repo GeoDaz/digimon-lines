@@ -78,18 +78,18 @@ const AuthMenu: React.FC<{ className?: string }> = ({ className }) => {
 						</>
 					),
 				},
-				...(profile?.is_admin ?
-					[
-						{
-							href: '/admin',
-							content: (
-								<>
-									<Icon name="shield-fill-check" /> Administration
-								</>
-							),
-						},
-					]
-				:	[]),
+				...(profile?.is_admin
+					? [
+							{
+								href: '/admin',
+								content: (
+									<>
+										<Icon name="shield-fill-check" /> Administration
+									</>
+								),
+							},
+						]
+					: []),
 				{
 					content: (
 						<>

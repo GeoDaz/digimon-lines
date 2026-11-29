@@ -52,7 +52,9 @@ export const startDraftFrom = (draft: DeckDraft): boolean => {
 	const current = readDraft(NEW_DRAFT);
 	if (
 		!isDraftEmpty(current) &&
-		!window.confirm('Replace the deck you are building in the deck builder with this one?')
+		!window.confirm(
+			'Replace the deck you are building in the deck builder with this one?'
+		)
 	) {
 		return false;
 	}

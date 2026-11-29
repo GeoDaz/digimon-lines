@@ -67,7 +67,7 @@ const LineSvg: React.FC<Props> = ({
 		right = xCentered
 			? '50%'
 			: strokeWidth +
-			  (xSize > 1 && xGap > 0.5 ? zoomedBaseWidth / 4 + strokeHalf : 0);
+				(xSize > 1 && xGap > 0.5 ? zoomedBaseWidth / 4 + strokeHalf : 0);
 	} else if (x == 0.5) {
 		translateX = `calc(50% - ${strokeHalf}px)`;
 	} else if (x == -0.5) {
@@ -79,13 +79,13 @@ const LineSvg: React.FC<Props> = ({
 		top = yCentered
 			? '50%'
 			: strokeWidth +
-			  (ySize > 1 && yGap > 0 ? zoomedBaseHeight / 4 + strokeHalf : 0);
+				(ySize > 1 && yGap > 0 ? zoomedBaseHeight / 4 + strokeHalf : 0);
 	} else if (y >= 1) {
 		translateY = '100%';
 		bottom = yCentered
 			? '50%'
 			: strokeWidth +
-			  (ySize > 1 && yGap > 0 ? zoomedBaseHeight / 4 + strokeHalf : 0);
+				(ySize > 1 && yGap > 0 ? zoomedBaseHeight / 4 + strokeHalf : 0);
 	} else if (y == 0.5) {
 		translateY = `calc(50% - ${strokeHalf}px)`;
 	} else if (y == -0.5) {

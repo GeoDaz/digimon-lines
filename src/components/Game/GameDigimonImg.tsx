@@ -7,7 +7,9 @@ interface Props {
 	digimon?: GameDigimon;
 }
 const GameDigimonImg: React.FC<Props> = ({ digimon }) => {
-	const src = digimon?.image ? `/images/digimon-thumbs/${digimon.image}.webp` : digimon?.icon;
+	const src = digimon?.image
+		? `/images/digimon-thumbs/${digimon.image}.webp`
+		: digimon?.icon;
 	if (!digimon || !src) return null;
 	return (
 		<Image

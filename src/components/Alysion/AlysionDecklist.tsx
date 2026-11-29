@@ -5,10 +5,10 @@ import AlysionCardModal from '@/components/Alysion/AlysionCardModal';
 import { cardImageUrl, CARD_LEVELS } from '@/functions/dcgCards';
 import { AlysionCard, CARD_SECTIONS, countCards } from '@/functions/alysionCards';
 
-export const AlysionDeckCard: React.FC<{ card: AlysionCard; children?: React.ReactNode }> = ({
-	card,
-	children,
-}) => {
+export const AlysionDeckCard: React.FC<{
+	card: AlysionCard;
+	children?: React.ReactNode;
+}> = ({ card, children }) => {
 	const [show, setShow] = useState(false);
 	return (
 		<figure className="alysion-card" title={`${card.id} ${card.name}`}>
@@ -19,18 +19,27 @@ export const AlysionDeckCard: React.FC<{ card: AlysionCard; children?: React.Rea
 				aria-label={`See the details of ${card.name}`}
 			>
 				<CardImage src={cardImageUrl(card.id)} name={card.name} code={card.id} />
-				{card.count > 0 && <span className="alysion-card-count">×{card.count}</span>}
+				{card.count > 0 && (
+					<span className="alysion-card-count">×{card.count}</span>
+				)}
 			</button>
 			<figcaption>
 				{card.name}
 				{card.restricted && (
-					<Badge bg="warning" text="dark" className="ms-1" title="Limited to one copy">
+					<Badge
+						bg="warning"
+						text="dark"
+						className="ms-1"
+						title="Limited to one copy"
+					>
 						Restricted
 					</Badge>
 				)}
 				<small>
 					{card.id}
-					{card.type === 'D' && CARD_LEVELS[card.level] && ` · ${CARD_LEVELS[card.level]}`}
+					{card.type === 'D' &&
+						CARD_LEVELS[card.level] &&
+						` · ${CARD_LEVELS[card.level]}`}
 				</small>
 			</figcaption>
 			{children}

@@ -27,10 +27,11 @@ const LinePointData: React.FC<{
 	// Hybrid « Variable », même quand la donnée ne le précise pas.
 	const attributes = getAttributeIcons(datum.attribute, datum.level);
 	const fields = getFieldIcons(datum.field);
-	const datumLevels =
-		Array.isArray(datum.level) ? datum.level
-		: datum.level ? [datum.level]
-		: [];
+	const datumLevels = Array.isArray(datum.level)
+		? datum.level
+		: datum.level
+			? [datum.level]
+			: [];
 	const mainLevel = level || datumLevels[0];
 	const otherLevels = datumLevels.filter(datumLevel => datumLevel !== mainLevel);
 	return (
@@ -39,11 +40,12 @@ const LinePointData: React.FC<{
 				<div>
 					<strong>Level&nbsp;:</strong> {mainLevel}{' '}
 					{otherLevels.length > 0 &&
-						(showOtherLevels ?
+						(showOtherLevels ? (
 							<small className="text-muted">
 								({otherLevels.join(', ')})
 							</small>
-						:	<Button
+						) : (
+							<Button
 								variant="secondary"
 								size="sm"
 								className="py-0 px-1 lh-1"
@@ -51,7 +53,8 @@ const LinePointData: React.FC<{
 								onClick={() => setShowOtherLevels(true)}
 							>
 								<Icon name="three-dots" />
-							</Button>)}
+							</Button>
+						))}
 				</div>
 			)}
 			{!!datum.type && (

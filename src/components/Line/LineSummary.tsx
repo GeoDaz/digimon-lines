@@ -10,14 +10,16 @@ interface Props {
 }
 
 const MemberName: React.FC<{ member: SummaryMember }> = ({ member }) =>
-	member.game ?
+	member.game ? (
 		<Link
 			href={`/games/${member.game.key}/${member.game.slug}`}
 			title={`${member.label} in ${member.game.title}`}
 		>
 			{member.label}
 		</Link>
-	:	<>{member.label}</>;
+	) : (
+		<>{member.label}</>
+	);
 
 const LineSummary: React.FC<Props> = ({ summary, heading, intro }) => (
 	<details className="line-summary">

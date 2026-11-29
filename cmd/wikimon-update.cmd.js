@@ -33,13 +33,7 @@ const path = require('path');
 const https = require('https');
 const { JSDOM } = require('jsdom');
 
-const INDEX_PATH = path.join(
-	process.cwd(),
-	'public',
-	'json',
-	'digimons',
-	'index.json'
-);
+const INDEX_PATH = path.join(process.cwd(), 'public', 'json', 'digimons', 'index.json');
 
 // Wikimon shows the japanese stage names, the index stores the dub ones.
 const LEVEL_MAP = {
@@ -94,7 +88,10 @@ const sortKeys = digimon =>
 		Object.entries(digimon).sort(([a], [b]) => {
 			const rankA = KEY_ORDER.indexOf(a);
 			const rankB = KEY_ORDER.indexOf(b);
-			return (rankA < 0 ? KEY_ORDER.length : rankA) - (rankB < 0 ? KEY_ORDER.length : rankB);
+			return (
+				(rankA < 0 ? KEY_ORDER.length : rankA) -
+				(rankB < 0 ? KEY_ORDER.length : rankB)
+			);
 		})
 	);
 
@@ -164,7 +161,8 @@ const fetchPage = (url, redirects = 0) =>
 				const { statusCode, headers } = res;
 				if (statusCode >= 300 && statusCode < 400 && headers.location) {
 					res.resume();
-					if (redirects >= 5) return reject(new Error(`Too many redirects: ${url}`));
+					if (redirects >= 5)
+						return reject(new Error(`Too many redirects: ${url}`));
 					const next = headers.location.startsWith('http')
 						? headers.location
 						: `https://wikimon.net${headers.location}`;

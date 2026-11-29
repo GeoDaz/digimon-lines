@@ -4,7 +4,8 @@ import { Regulations } from '@/consts/yugioh/limitations';
 import { Card } from '@/types/YugiohCard';
 import { mappedArchetype } from '@/consts/yugioh/archetypes';
 
-const strIncludeArrayValue = (str: string, array: string[]) => array.find(v => str.includes(v));
+const strIncludeArrayValue = (str: string, array: string[]) =>
+	array.find(v => str.includes(v));
 
 export const isExtraDeck = (card: Card) =>
 	card.type === 'Monster' &&

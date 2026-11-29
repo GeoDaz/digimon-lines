@@ -80,7 +80,9 @@ const LineLevels: React.FC<Props> = ({ line }) => {
 					)}
 					onClick={e => handleLevelClick(e, i)}
 					onDragOver={
-						handleAxisDragOver ? e => handleAxisDragOver(e, 'row', i) : undefined
+						handleAxisDragOver
+							? e => handleAxisDragOver(e, 'row', i)
+							: undefined
 					}
 					onDrop={handleAxisDrop ? e => handleAxisDrop(e, 'row', i) : undefined}
 				>
@@ -126,7 +128,7 @@ const LineLevels: React.FC<Props> = ({ line }) => {
 							)}
 						</>
 					)}
-					{editingIndex === i ?
+					{editingIndex === i ? (
 						<Form.Control
 							type="text"
 							value={level}
@@ -135,7 +137,9 @@ const LineLevels: React.FC<Props> = ({ line }) => {
 							autoFocus
 							onKeyDown={handleEnter}
 						/>
-					:	<span>{level}</span>}
+					) : (
+						<span>{level}</span>
+					)}
 				</div>
 			))}
 		</div>

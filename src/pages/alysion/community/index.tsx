@@ -26,18 +26,25 @@ const DeckTile: React.FC<{ deck: CommunityDeck; mine: boolean }> = ({ deck, mine
 	const like = useDeckLike(deck.id, deck.like_count, deck.liked);
 	return (
 		<Link href={`/alysion/community/${deck.id}`} className="alysion-deck-tile">
-			{deck.cover ?
-				<CardImage src={cardImageUrl(deck.cover)} name={deck.title} code={deck.cover} />
-			:	<span className="card-image-missing">
+			{deck.cover ? (
+				<CardImage
+					src={cardImageUrl(deck.cover)}
+					name={deck.title}
+					code={deck.cover}
+				/>
+			) : (
+				<span className="card-image-missing">
 					<b>{deck.title}</b>
 				</span>
-			}
+			)}
 			<span className="alysion-deck-tile-name">{deck.title}</span>
 			<span className="alysion-deck-tile-meta">
 				<AlysionColors colors={deck.colors} />
-				{mine ?
+				{mine ? (
 					<span>{deck.is_public ? 'Public' : 'Private'}</span>
-				:	<span>by {deck.profiles?.pseudo}</span>}
+				) : (
+					<span>by {deck.profiles?.pseudo}</span>
+				)}
 				<LikeHeart
 					count={like.count}
 					liked={like.liked}
@@ -80,7 +87,12 @@ const PageAlysionCommunity: React.FC = () => {
 					userId: mine ? user?.id : undefined,
 				});
 				if (user && !mine && rows.length) {
-					const liked = new Set(await listLikedDeckIds(user.id, rows.map(row => row.id)));
+					const liked = new Set(
+						await listLikedDeckIds(
+							user.id,
+							rows.map(row => row.id)
+						)
+					);
 					rows = rows.map(row => ({ ...row, liked: liked.has(row.id) }));
 				}
 				if (id !== request.current) return;
@@ -103,9 +115,13 @@ const PageAlysionCommunity: React.FC = () => {
 	}, [authLoading, router.isReady, load]);
 
 	const showTab = (value: boolean) =>
-		router.replace(value ? '/alysion/community?mine=1' : '/alysion/community', undefined, {
-			shallow: true,
-		});
+		router.replace(
+			value ? '/alysion/community?mine=1' : '/alysion/community',
+			undefined,
+			{
+				shallow: true,
+			}
+		);
 
 	return (
 		<Layout
@@ -116,8 +132,8 @@ const PageAlysionCommunity: React.FC = () => {
 		>
 			<div className="alysion-community-head">
 				<p className="alysion-intro mb-0">
-					Decks built and shared by players. Records are declared by their authors and
-					cannot be checked by the site.
+					Decks built and shared by players. Records are declared by their
+					authors and cannot be checked by the site.
 				</p>
 				<Link href="/alysion/builder" className="btn btn-primary">
 					<Icon name="plus-lg" /> Create a deck
@@ -126,7 +142,11 @@ const PageAlysionCommunity: React.FC = () => {
 
 			<section className="alysion-panel">
 				{user && (
-					<Nav variant="tabs" className="mb-3" activeKey={mine ? 'mine' : 'all'}>
+					<Nav
+						variant="tabs"
+						className="mb-3"
+						activeKey={mine ? 'mine' : 'all'}
+					>
 						<Nav.Item>
 							<Nav.Link eventKey="all" onClick={() => showTab(false)}>
 								Community
@@ -159,7 +179,9 @@ const PageAlysionCommunity: React.FC = () => {
 					</InputGroup>
 					<Form.Select
 						value={sort}
-						onChange={e => isDeckSort(e.target.value) && setSort(e.target.value)}
+						onChange={e =>
+							isDeckSort(e.target.value) && setSort(e.target.value)
+						}
 					>
 						{Object.entries(DECK_SORTS).map(([value, { label }]) => (
 							<option key={value} value={value}>
@@ -177,20 +199,31 @@ const PageAlysionCommunity: React.FC = () => {
 					</Form.Select>
 				</Form>
 
-				{failed || (!loading && !decks.length) ?
+				{failed || (!loading && !decks.length) ? (
 					<p className="text-secondary mt-3 mb-0">
 						{mine ? 'You have no deck yet.' : 'No deck for now.'}
 					</p>
-				:	<div className="alysion-deck-grid">
+				) : (
+					<div className="alysion-deck-grid">
 						{decks.map(deck => (
 							<DeckTile key={deck.id} deck={deck} mine={mine} />
 						))}
 					</div>
-				}
-				{loading && <Spinner animation="border" role="status" aria-label="Loading" className="mt-3" />}
+				)}
+				{loading && (
+					<Spinner
+						animation="border"
+						role="status"
+						aria-label="Loading"
+						className="mt-3"
+					/>
+				)}
 				{hasMore && !loading && (
 					<div className="text-center mt-3">
-						<Button variant="outline-secondary" onClick={() => load(page.current + 1)}>
+						<Button
+							variant="outline-secondary"
+							onClick={() => load(page.current + 1)}
+						>
 							Show more
 						</Button>
 					</div>

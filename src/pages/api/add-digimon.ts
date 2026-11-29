@@ -41,11 +41,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 		}
 
 		if (ranked[level][digimon.name]) {
-			return res
-				.status(409)
-				.json({
-					error: `Digimon "${digimon.name}" already exists in level "${level}"`,
-				});
+			return res.status(409).json({
+				error: `Digimon "${digimon.name}" already exists in level "${level}"`,
+			});
 		}
 
 		ranked[level][digimon.name] = digimon;

@@ -18,7 +18,8 @@ const CopyDecklistButton: React.FC<{ cards: AlysionCard[] }> = ({ cards }) => {
 
 	return (
 		<Button variant="outline-primary" onClick={handleCopy}>
-			<Icon name={copied ? 'check-lg' : 'clipboard'} /> {copied ? 'Copied' : 'Copy the list'}
+			<Icon name={copied ? 'check-lg' : 'clipboard'} />{' '}
+			{copied ? 'Copied' : 'Copy the list'}
 		</Button>
 	);
 };

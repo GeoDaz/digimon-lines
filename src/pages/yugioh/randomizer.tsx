@@ -39,11 +39,10 @@ const PageLines: React.FC<Props> = props => {
 		setLoading(true);
 		setFailed(false);
 		const next =
-			consistency === TOP_DECK ?
-				randomTopDeck(regulation)
-			:	randomizeDeck({ ...props, regulation, consistency });
-		next
-			.then(setDeck)
+			consistency === TOP_DECK
+				? randomTopDeck(regulation)
+				: randomizeDeck({ ...props, regulation, consistency });
+		next.then(setDeck)
 			.catch(() => setFailed(true))
 			.finally(() => setLoading(false));
 	};
@@ -105,7 +104,11 @@ const PageLines: React.FC<Props> = props => {
 					{source.url && (
 						<>
 							{' · '}
-							<a href={source.url} target="_blank" rel="noopener noreferrer nofollow">
+							<a
+								href={source.url}
+								target="_blank"
+								rel="noopener noreferrer nofollow"
+							>
 								See the original list
 							</a>
 						</>

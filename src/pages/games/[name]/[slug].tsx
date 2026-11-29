@@ -21,7 +21,13 @@ import {
 import { digimonGames } from '@/consts/games';
 import { SITE_URL } from '@/consts/env';
 import { makeClassName } from '@/functions';
-import { breadcrumbJsonLd, fitSentences, graphJsonLd, listUpTo, webPageJsonLd } from '@/functions/seo';
+import {
+	breadcrumbJsonLd,
+	fitSentences,
+	graphJsonLd,
+	listUpTo,
+	webPageJsonLd,
+} from '@/functions/seo';
 import { digimonLabel, getLineByDigimon } from '@/functions/lineSummary';
 import {
 	DigimonGame,
@@ -47,9 +53,9 @@ interface Props {
 }
 
 const listNames = (names: string[]) =>
-	names.length < 2 ?
-		names.join('')
-	:	`${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+	names.length < 2
+		? names.join('')
+		: `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
 const hiddenFacts = ['Name'];
 
@@ -75,12 +81,12 @@ const PageGameDigimon: React.FC<Props> = ({
 
 	const intro = [
 		`${digimon.name}${japaneseName ? ` (${japaneseName} in Japanese)` : ''} is a${/^[AEIOU]/i.test(profile) ? 'n' : ''} ${profile} Digimon in ${game.title} (#${digimon.number}).`,
-		digimon.from.length ?
-			`It digivolves from ${listNames(names(digimon.from))}.`
-		:	`It has no pre-evolution in ${game.shortTitle}.`,
-		digimon.to.length ?
-			`It can digivolve into ${listNames(names(digimon.to))}.`
-		:	`It has no further digivolution in ${game.shortTitle}.`,
+		digimon.from.length
+			? `It digivolves from ${listNames(names(digimon.from))}.`
+			: `It has no pre-evolution in ${game.shortTitle}.`,
+		digimon.to.length
+			? `It can digivolve into ${listNames(names(digimon.to))}.`
+			: `It has no further digivolution in ${game.shortTitle}.`,
 	].join(' ');
 
 	const metadescription = fitSentences([
@@ -102,7 +108,9 @@ const PageGameDigimon: React.FC<Props> = ({
 				...(japaneseName && { alternateName: japaneseName }),
 				description: `${profile} Digimon in ${game.title}`,
 			},
-			...(digimon.image && { primaryImageOfPage: `${SITE_URL}/images/digimon/${digimon.image}.jpg` }),
+			...(digimon.image && {
+				primaryImageOfPage: `${SITE_URL}/images/digimon/${digimon.image}.jpg`,
+			}),
 		})
 	);
 
@@ -113,7 +121,8 @@ const PageGameDigimon: React.FC<Props> = ({
 	].filter(tag => valid(tag.value));
 	const facts = (details?.facts || []).filter(
 		fact =>
-			!hiddenFacts.includes(fact.label) && !tags.some(tag => tag.label === fact.label),
+			!hiddenFacts.includes(fact.label) &&
+			!tags.some(tag => tag.label === fact.label)
 	);
 	const conditions = details?.conditions?.rows.length ? details.conditions : null;
 	const hasMatchup = !!details?.effectiveness?.length;
@@ -153,7 +162,12 @@ const PageGameDigimon: React.FC<Props> = ({
 					</div>
 					<h1>
 						{digimon.name}
-						{!!japaneseName && <small className="game-digimon-alias"> ({japaneseName})</small>}
+						{!!japaneseName && (
+							<small className="game-digimon-alias">
+								{' '}
+								({japaneseName})
+							</small>
+						)}
 					</h1>
 					{!!tags.length && (
 						<ul className="game-digimon-tags">
@@ -251,7 +265,12 @@ const PageGameDigimon: React.FC<Props> = ({
 					/>
 				)}
 				{details?.skills.map(table => (
-					<DetailsSkills key={table.title} table={table} heading="h2" className="wide" />
+					<DetailsSkills
+						key={table.title}
+						table={table}
+						heading="h2"
+						className="wide"
+					/>
 				))}
 				{(!!line || !!otherGames.length) && (
 					<DetailsCard title="See also" heading="h2" className="wide">
@@ -259,14 +278,16 @@ const PageGameDigimon: React.FC<Props> = ({
 							{!!line && (
 								<li>
 									<Link href={`/lines/${line.name}`}>
-										<Icon name="diagram-3" /> {line.label} evolution line
+										<Icon name="diagram-3" /> {line.label} evolution
+										line
 									</Link>
 								</li>
 							)}
 							{otherGames.map(other => (
 								<li key={other.key}>
 									<Link href={`/games/${other.key}/${digimon.slug}`}>
-										<Icon name="controller" /> {digimon.name} in {other.title}
+										<Icon name="controller" /> {digimon.name} in{' '}
+										{other.title}
 									</Link>
 								</li>
 							))}
@@ -304,7 +325,7 @@ const GamePager = ({
 			{ item: prev, label: 'Previous', icon: 'arrow-left', rel: 'prev' },
 			{ item: next, label: 'Next', icon: 'arrow-right', rel: 'next' },
 		].map(({ item, label, icon, rel }) =>
-			item ?
+			item ? (
 				<Link
 					key={rel}
 					href={href(item.slug)}
@@ -324,10 +345,12 @@ const GamePager = ({
 						</>
 					)}
 				</Link>
-			:	<span
+			) : (
+				<span
 					key={rel}
 					className={makeClassName('game-digimon-pager-link', rel, 'void')}
-				/>,
+				/>
+			)
 		)}
 	</nav>
 );
@@ -348,7 +371,7 @@ const RelationsColumn = ({
 			{title}
 			<span className="details-count">{slugs.length}</span>
 		</div>
-		{slugs.length ?
+		{slugs.length ? (
 			<ul className="game-relations">
 				{slugs.map(slug => (
 					<li key={slug}>
@@ -364,7 +387,9 @@ const RelationsColumn = ({
 					</li>
 				))}
 			</ul>
-		:	<p className="details-empty">None</p>}
+		) : (
+			<p className="details-empty">None</p>
+		)}
 	</div>
 );
 
@@ -384,7 +409,7 @@ const toRelated = ({
 
 export const getStaticPaths: GetStaticPaths = async () => ({
 	paths: Object.keys(digimonGames).flatMap(name =>
-		loadDigimons(name).map(digimon => ({ params: { name, slug: digimon.slug } })),
+		loadDigimons(name).map(digimon => ({ params: { name, slug: digimon.slug } }))
 	),
 	fallback: false,
 });
@@ -397,20 +422,22 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 	if (index < 0) return { notFound: true };
 	const digimon = digimons[index];
 	const details: GameDigimonsDetails = require(
-		`../../../../public/json/games/${game.key}/details.json`,
+		`../../../../public/json/games/${game.key}/details.json`
 	);
 	statScales[game.key] ??= getStatScale(details);
 	const bySlug = Object.fromEntries(digimons.map(item => [item.slug, item]));
 	const related = Object.fromEntries(
 		[...digimon.from, ...digimon.to, ...digimon.modes]
 			.filter(slug => bySlug[slug])
-			.map(slug => [slug, toRelated(bySlug[slug])]),
+			.map(slug => [slug, toRelated(bySlug[slug])])
 	);
 	const lines = getLineByDigimon();
 	const lineName =
 		lines[digimon.image || ''] || lines[digimon.slug.replace(/-/g, '_')] || null;
 	const line = lineName ? { name: lineName, label: digimonLabel(lineName) } : null;
-	const dubNames: { [name: string]: string } = require('../../../../public/json/dubnames.json');
+	const dubNames: {
+		[name: string]: string;
+	} = require('../../../../public/json/dubnames.json');
 	const japaneseKey = Object.keys(dubNames).find(
 		key => dubNames[key] === digimon.slug.replace(/-/g, '_')
 	);
@@ -419,7 +446,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 		.filter(
 			other =>
 				other.key !== game.key &&
-				loadDigimons(other.key).some(item => item.slug === digimon.slug),
+				loadDigimons(other.key).some(item => item.slug === digimon.slug)
 		)
 		.map(other => ({ key: other.key, title: other.title }));
 

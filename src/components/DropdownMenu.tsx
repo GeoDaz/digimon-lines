@@ -21,8 +21,10 @@ interface DropdownMenuHeaderProps extends Omit<DropdownHeaderProps, 'content'> {
 }
 
 // `children` vient de DropdownProps mais est fourni ici par `toggle` et `items`.
-interface DropdownMenuProps
-	extends Omit<DropdownProps, 'toggle' | 'header' | 'items' | 'children'> {
+interface DropdownMenuProps extends Omit<
+	DropdownProps,
+	'toggle' | 'header' | 'items' | 'children'
+> {
 	toggle: DropdownMenuToggleProps;
 	header?: DropdownMenuHeaderProps;
 	items: DropdownMenuItemProps[];
@@ -37,7 +39,9 @@ const DropdownMenu = ({ toggle, header, items, ...props }: DropdownMenuProps) =>
 			<Dropdown.Menu renderOnMount>
 				{headerContent != null && (
 					<>
-						<Dropdown.Header {...headerProps}>{headerContent}</Dropdown.Header>
+						<Dropdown.Header {...headerProps}>
+							{headerContent}
+						</Dropdown.Header>
 						<Dropdown.Divider className={headerProps.className} />
 					</>
 				)}

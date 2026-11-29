@@ -56,7 +56,9 @@ const cleanAuthParamsFromUrl = () => {
 };
 
 const keepSameUser = (next: User | null) => (prev: User | null) =>
-	prev && next && prev.id === next.id && prev.updated_at === next.updated_at ? prev : next;
+	prev && next && prev.id === next.id && prev.updated_at === next.updated_at
+		? prev
+		: next;
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 	const [user, setUser] = useState<User | null>(null);
@@ -104,11 +106,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 		setLoading(false);
 
 		if (!unsubscribe.current) {
-			const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-				if (!mounted.current) return;
-				setUser(keepSameUser(session?.user ?? null));
-				setLoading(false);
-			});
+			const { data: listener } = supabase.auth.onAuthStateChange(
+				(_event, session) => {
+					if (!mounted.current) return;
+					setUser(keepSameUser(session?.user ?? null));
+					setLoading(false);
+				}
+			);
 			unsubscribe.current = () => listener.subscription.unsubscribe();
 			// Le composant a pu être démonté pendant l'import dynamique.
 			if (!mounted.current) {
@@ -202,7 +206,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 			addToast(`Signed in as ${DEV_AUTH_EMAIL}`);
 		} catch (error: any) {
 			console.error('Dev sign in failed:', error);
-			addToast(`Dev sign in failed: ${error?.message ?? 'unknown error'}`, 'danger');
+			addToast(
+				`Dev sign in failed: ${error?.message ?? 'unknown error'}`,
+				'danger'
+			);
 		}
 	}, [addToast, ensureSession]);
 

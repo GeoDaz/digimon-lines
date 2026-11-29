@@ -38,7 +38,16 @@ const DEFAULT_FORWARD_KEY = 'to';
 const DEFAULT_BACKWARD_KEY = 'from';
 
 // Key order applied to every entry we rewrite, matching the DigimonItem type.
-const KEY_ORDER = ['name', 'variants', 'modes', 'x', 'armors', 'from', 'fusionFrom', 'to'];
+const KEY_ORDER = [
+	'name',
+	'variants',
+	'modes',
+	'x',
+	'armors',
+	'from',
+	'fusionFrom',
+	'to',
+];
 
 const relations = (item, key) => (Array.isArray(item[key]) ? item[key] : []);
 
@@ -239,7 +248,10 @@ const syncRelations = (ranked, name, previousItem) => {
 		const otherItem = index[other].item;
 		// A mode is left out: its opposite side can be a `modes` as well as a
 		// `from`, only the editor knows which one.
-		if (hasAnyRelation(otherItem, FORWARD_KEYS, name) && !hasBackwardRelation(item, other)) {
+		if (
+			hasAnyRelation(otherItem, FORWARD_KEYS, name) &&
+			!hasBackwardRelation(item, other)
+		) {
 			if (addRelation(item, DEFAULT_BACKWARD_KEY, other)) changed.add(name);
 		}
 		if (hasBackwardRelation(otherItem, name) && !hasForwardRelation(item, other)) {

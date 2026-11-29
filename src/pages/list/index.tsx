@@ -86,28 +86,28 @@ const PageList: React.FC<Props> = props => {
 			if (levelFilter && level !== levelFilter) return acc;
 
 			const nextLevel =
-				search || hasDataFilters ?
-					Object.entries(levels).reduce(
-						(acc, [key, value]) => {
-							if (
-								(!search || key.includes(search)) &&
-								(!hasDataFilters ||
-									matchDigimonFilters(
-										findDigimonData(
-											props.digimons || defaultObject,
-											key,
-											props.dubNames
-										),
-										dataFilters
-									))
-							) {
-								acc[key] = value;
-							}
-							return acc;
-						},
-						{} as { [key: string]: DigimonItem }
-					)
-				:	levels;
+				search || hasDataFilters
+					? Object.entries(levels).reduce(
+							(acc, [key, value]) => {
+								if (
+									(!search || key.includes(search)) &&
+									(!hasDataFilters ||
+										matchDigimonFilters(
+											findDigimonData(
+												props.digimons || defaultObject,
+												key,
+												props.dubNames
+											),
+											dataFilters
+										))
+								) {
+									acc[key] = value;
+								}
+								return acc;
+							},
+							{} as { [key: string]: DigimonItem }
+						)
+					: levels;
 
 			if (Object.keys(nextLevel).length > 0) {
 				acc[level] = nextLevel;
@@ -347,7 +347,7 @@ const PageList: React.FC<Props> = props => {
 						)}
 						<span className="filter-count">{totalCount}&nbsp;Digimon</span>
 					</div>
-					{totalCount ?
+					{totalCount ? (
 						<div className="table-responsive">
 							<table className="table evolution-table list-table">
 								<thead>
@@ -368,84 +368,113 @@ const PageList: React.FC<Props> = props => {
 								</thead>
 								{(() => {
 									let shown = 0;
-									return Object.entries(list).map(([level, digimons]) => {
-										if (shown >= visibleCount) return null;
-										const entries = Object.entries(digimons);
-										const slice = entries.slice(0, visibleCount - shown);
-										shown += slice.length;
-										return (
-											<tbody key={level}>
-												<tr>
-													<th
-														colSpan={columns.length + 1}
-														className="group-cell"
-													>
-														<h2
-															className="generation-heading"
-															id={stringToKey(level)}
+									return Object.entries(list).map(
+										([level, digimons]) => {
+											if (shown >= visibleCount) return null;
+											const entries = Object.entries(digimons);
+											const slice = entries.slice(
+												0,
+												visibleCount - shown
+											);
+											shown += slice.length;
+											return (
+												<tbody key={level}>
+													<tr>
+														<th
+															colSpan={columns.length + 1}
+															className="group-cell"
 														>
-															<span>{level}</span>
-															<span className="generation-count">
-																({entries.length})
-															</span>
-															<span className="generation-rule" />
-														</h2>
-													</th>
-												</tr>
-												{slice.map(([name, digimon]) => (
-													<ListRow
-														key={name}
-														digimon={digimon}
-														columns={columns}
-														active={
-															!!hash &&
-															(hash === name ||
-																hash === props.dubNames?.[name])
-														}
-														onEdit={
-															IS_DEV ?
-																() =>
-																	handleEditDigimon(
-																		level,
-																		digimon
-																	)
-															:	undefined
-														}
-														draggable={canReorder}
-														onDragStart={
-															canReorder ?
-																() => handleDragStart(level, name)
-															:	undefined
-														}
-														onDragEnd={
-															canReorder ? handleDragEnd : undefined
-														}
-														onDragOver={
-															canReorder ?
-																e => handleDragOver(e, level, name)
-															:	undefined
-														}
-														onDrop={
-															canReorder ?
-																() => handleDrop(level, name)
-															:	undefined
-														}
-														className={makeClassName(
-															canReorder && 'reorderable',
-															draggingName === name && 'dragging'
-														)}
-														style={
-															canReorder ? { cursor: 'grab' } : undefined
-														}
-													/>
-												))}
-											</tbody>
-										);
-									});
+															<h2
+																className="generation-heading"
+																id={stringToKey(level)}
+															>
+																<span>{level}</span>
+																<span className="generation-count">
+																	({entries.length})
+																</span>
+																<span className="generation-rule" />
+															</h2>
+														</th>
+													</tr>
+													{slice.map(([name, digimon]) => (
+														<ListRow
+															key={name}
+															digimon={digimon}
+															columns={columns}
+															active={
+																!!hash &&
+																(hash === name ||
+																	hash ===
+																		props.dubNames?.[
+																			name
+																		])
+															}
+															onEdit={
+																IS_DEV
+																	? () =>
+																			handleEditDigimon(
+																				level,
+																				digimon
+																			)
+																	: undefined
+															}
+															draggable={canReorder}
+															onDragStart={
+																canReorder
+																	? () =>
+																			handleDragStart(
+																				level,
+																				name
+																			)
+																	: undefined
+															}
+															onDragEnd={
+																canReorder
+																	? handleDragEnd
+																	: undefined
+															}
+															onDragOver={
+																canReorder
+																	? e =>
+																			handleDragOver(
+																				e,
+																				level,
+																				name
+																			)
+																	: undefined
+															}
+															onDrop={
+																canReorder
+																	? () =>
+																			handleDrop(
+																				level,
+																				name
+																			)
+																	: undefined
+															}
+															className={makeClassName(
+																canReorder &&
+																	'reorderable',
+																draggingName === name &&
+																	'dragging'
+															)}
+															style={
+																canReorder
+																	? { cursor: 'grab' }
+																	: undefined
+															}
+														/>
+													))}
+												</tbody>
+											);
+										}
+									);
 								})()}
 							</table>
 						</div>
-					:	<p>No Digimon found.</p>}
+					) : (
+						<p>No Digimon found.</p>
+					)}
 					{visibleCount < totalCount && (
 						<div ref={sentinelRef} className="text-center py-4">
 							<Spinner animation="border" />

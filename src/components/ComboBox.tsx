@@ -36,10 +36,9 @@ const ComboBox: React.FC<Props> = ({
 	}, [value]);
 
 	// All matching options, without any count limit.
-	const previews =
-		query ?
-			options.filter(option => option.toLowerCase().includes(query.toLowerCase()))
-		:	options;
+	const previews = query
+		? options.filter(option => option.toLowerCase().includes(query.toLowerCase()))
+		: options;
 
 	const select = (option: string) => {
 		onChange(option);
@@ -73,15 +72,15 @@ const ComboBox: React.FC<Props> = ({
 		} else if (previews.length > 0) {
 			if (e.key === 'ArrowDown') {
 				setSelection(
-					selection === null || selection === previews.length - 1 ?
-						0
-					:	selection + 1
+					selection === null || selection === previews.length - 1
+						? 0
+						: selection + 1
 				);
 			} else {
 				setSelection(
-					selection === null || selection === 0 ?
-						previews.length - 1
-					:	selection - 1
+					selection === null || selection === 0
+						? previews.length - 1
+						: selection - 1
 				);
 			}
 			setOpen(true);

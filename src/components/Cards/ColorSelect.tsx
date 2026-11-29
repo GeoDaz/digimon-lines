@@ -4,7 +4,11 @@ import { ColorPalette, resolveColor } from '@/functions/cardCanvas';
 
 const ColorDot: React.FC<{ color: string | null }> = ({ color }) => (
 	<span
-		className={color ? 'card-maker-color-dot' : 'card-maker-color-dot card-maker-color-dot-empty'}
+		className={
+			color
+				? 'card-maker-color-dot'
+				: 'card-maker-color-dot card-maker-color-dot-empty'
+		}
 		style={color ? { background: color } : undefined}
 	/>
 );
@@ -36,12 +40,20 @@ const ColorSelect: React.FC<Props> = ({
 	const named = options.filter(option => palette[option]);
 
 	const label =
-		custom && value ? value.toUpperCase()
-		: value && named.includes(value) ? value
-		: (emptyLabel ?? '-');
+		custom && value
+			? value.toUpperCase()
+			: value && named.includes(value)
+				? value
+				: (emptyLabel ?? '-');
 
 	return (
-		<Dropdown className={className ? `card-maker-color-field ${className}` : 'card-maker-color-field'}>
+		<Dropdown
+			className={
+				className
+					? `card-maker-color-field ${className}`
+					: 'card-maker-color-field'
+			}
+		>
 			<Dropdown.Toggle
 				as="button"
 				type="button"
@@ -53,7 +65,12 @@ const ColorSelect: React.FC<Props> = ({
 			</Dropdown.Toggle>
 			<Dropdown.Menu className="card-maker-color-menu">
 				{emptyLabel !== undefined && (
-					<Dropdown.Item as="button" type="button" active={!value} onClick={() => onChange(null)}>
+					<Dropdown.Item
+						as="button"
+						type="button"
+						active={!value}
+						onClick={() => onChange(null)}
+					>
 						<ColorDot color={null} />
 						{emptyLabel}
 					</Dropdown.Item>

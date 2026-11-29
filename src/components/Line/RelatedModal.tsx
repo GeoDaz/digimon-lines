@@ -46,7 +46,7 @@ const RelatedModal: React.FC<Props> = ({ show, onClose, onSubmit, initial }) => 
 						name: form.name,
 						...(form.for ? { for: form.for } : {}),
 						...(form.from ? { from: form.from } : {}),
-				  }
+					}
 				: form.name;
 		onSubmit(relation);
 		close();

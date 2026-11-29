@@ -59,5 +59,11 @@
 		"react/no-string-refs": "error",
 		"react/require-render-return": "error"
 	},
-	"ignorePatterns": [".open-next/**", ".wrangler/**", ".netlify/**", ".claude/**", "next-env.d.ts"]
+	"ignorePatterns": [
+		".open-next/**",
+		".wrangler/**",
+		".netlify/**",
+		".claude/**",
+		"next-env.d.ts"
+	]
 }

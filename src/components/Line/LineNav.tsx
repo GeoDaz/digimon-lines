@@ -13,9 +13,9 @@ interface Props {
 }
 
 const targetProps = (target: string | VbThumb) =>
-	typeof target === 'string' ?
-		{ name: target }
-	:	{ name: target.digimon, line: target.name, label: target.title };
+	typeof target === 'string'
+		? { name: target }
+		: { name: target.digimon, line: target.name, label: target.title };
 
 /** Links to the previous and the next entry of the index list. */
 const LineNav: React.FC<Props> = ({ prev, next, type = LINE }) => {

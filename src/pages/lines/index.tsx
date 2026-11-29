@@ -264,10 +264,9 @@ export const getStaticProps: GetStaticProps = async () => {
 		);
 
 		// Only shipped in dev : it feeds the news edition autocompletion.
-		const digimonSearch =
-			IS_DEV ?
-				getDubbedSearchList(getDirPaths('images/digimon'), getDubNames())
-			:	null;
+		const digimonSearch = IS_DEV
+			? getDubbedSearchList(getDirPaths('images/digimon'), getDubNames())
+			: null;
 
 		return {
 			props: { news, lines, fusions, appmons, searchList, digimonSearch },

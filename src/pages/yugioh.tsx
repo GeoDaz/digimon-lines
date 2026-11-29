@@ -44,14 +44,17 @@ const PageYugioh: React.FC = () => (
 				</h1>
 				<p className="home-lead">
 					The Digimon Lines builder works with Yu-Gi-Oh! too: place your cards
-					from the deck to the hand, the field and the graveyard, link each step,
-					then export or share your combo.
+					from the deck to the hand, the field and the graveyard, link each
+					step, then export or share your combo.
 				</p>
 				<div className="home-actions">
 					<Link href="/build/yugioh" className="btn btn-primary btn-lg">
 						Open the Yu-Gi-Oh! builder <Icon name="arrow-right" />
 					</Link>
-					<Link href="/community/yugioh" className="btn btn-outline-light btn-lg">
+					<Link
+						href="/community/yugioh"
+						className="btn btn-outline-light btn-lg"
+					>
 						<Icon name="people-fill" /> Community lines
 					</Link>
 				</div>
@@ -101,8 +104,8 @@ const PageYugioh: React.FC = () => (
 				</p>
 				<h2 className="home-feature-title">Need a new deck idea?</h2>
 				<p>
-					Get a random deck built from the most played cards, pick the format and
-					how consistent it should be, then export it.
+					Get a random deck built from the most played cards, pick the format
+					and how consistent it should be, then export it.
 				</p>
 				<ul className="home-checks">
 					<li>

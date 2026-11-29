@@ -64,20 +64,27 @@ const PageCommunityDeck: React.FC = () => {
 	return (
 		<Layout
 			title={deck?.title || 'Community deck'}
-			metatitle={deck ? `${deck.title} - Digimon Alysion deck` : 'Digimon Alysion community deck'}
+			metatitle={
+				deck
+					? `${deck.title} - Digimon Alysion deck`
+					: 'Digimon Alysion community deck'
+			}
 			metadescription="A Digimon Alysion deck shared by the community."
 			metaimg="alysion.jpg"
 		>
-			{loading ?
+			{loading ? (
 				<Spinner animation="border" role="status" aria-label="Loading" />
-			: failed ?
-				<Alert variant="danger">The deck could not be loaded. Please try again.</Alert>
-			: !deck ?
+			) : failed ? (
+				<Alert variant="danger">
+					The deck could not be loaded. Please try again.
+				</Alert>
+			) : !deck ? (
 				<Alert variant="warning">
 					This deck does not exist, or it is private.{' '}
 					<Link href="/alysion/community">See the community decks</Link>.
 				</Alert>
-			:	<>
+			) : (
+				<>
 					<section className="alysion-panel">
 						<div className="alysion-deck-head">
 							<AlysionColors colors={deck.colors} />
@@ -86,7 +93,9 @@ const PageCommunityDeck: React.FC = () => {
 									by <Link href={`/profile/${pseudo}`}>{pseudo}</Link>
 								</span>
 							)}
-							{!deck.is_public && <span className="badge bg-secondary">Private</span>}
+							{!deck.is_public && (
+								<span className="badge bg-secondary">Private</span>
+							)}
 							{deck.is_public && (
 								<LikeHeart
 									count={like.count}
@@ -105,20 +114,31 @@ const PageCommunityDeck: React.FC = () => {
 								</Link>
 							</span>
 						</div>
-						<DeckRecord wins={deck.wins} losses={deck.losses} bestRank={deck.best_rank} />
-						{deck.description && <p className="alysion-summary mt-2">{deck.description}</p>}
+						<DeckRecord
+							wins={deck.wins}
+							losses={deck.losses}
+							bestRank={deck.best_rank}
+						/>
+						{deck.description && (
+							<p className="alysion-summary mt-2">{deck.description}</p>
+						)}
 					</section>
 
 					<section className="alysion-panel">
 						<div className="alysion-decklist-head">
 							<h2 className="alysion-section-title">
 								Decklist{' '}
-								<small>{countCards(cards.filter(card => card.type !== 'E'))} cards</small>
+								<small>
+									{countCards(cards.filter(card => card.type !== 'E'))}{' '}
+									cards
+								</small>
 							</h2>
 							<div className="alysion-decklist-actions">
 								<EditInBuilderButton
 									title={deck.title}
-									origin={pseudo ? `${deck.title} by ${pseudo}` : deck.title}
+									origin={
+										pseudo ? `${deck.title} by ${pseudo}` : deck.title
+									}
 									entries={readDeckEntries(deck.cards)}
 									colors={deck.colors}
 									cover={deck.cover}
@@ -129,7 +149,7 @@ const PageCommunityDeck: React.FC = () => {
 						<AlysionDecklist cards={cards} />
 					</section>
 				</>
-			}
+			)}
 		</Layout>
 	);
 };

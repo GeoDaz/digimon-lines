@@ -3,7 +3,11 @@ import { useAuth } from '@/context/auth';
 import { useToast } from '@/context/toast';
 import { listLikedDeckIds, setDeckLike } from '@/functions/alysionDecks';
 
-const useDeckLike = (deckId?: string, initialCount: number = 0, initialLiked?: boolean) => {
+const useDeckLike = (
+	deckId?: string,
+	initialCount: number = 0,
+	initialLiked?: boolean
+) => {
 	const { user } = useAuth();
 	const { addToast } = useToast();
 	const [count, setCount] = useState(initialCount);

@@ -42,7 +42,8 @@ const get = async query => {
 const clean = card => {
 	const entry = {};
 	for (const field of FIELDS) {
-		if (field !== 'alternateArt' && card[field] !== undefined) entry[field] = card[field];
+		if (field !== 'alternateArt' && card[field] !== undefined)
+			entry[field] = card[field];
 	}
 	entry.monsterType ??= [];
 	entry.deckTypes ??= [];
@@ -52,16 +53,21 @@ const clean = card => {
 const main = async () => {
 	const top = {};
 	for (let page = 1; Object.keys(top).length < TOP; page++) {
-		const cards = await get(`cardSort=popRank&aggregate=search&limit=${PAGE}&page=${page}`);
+		const cards = await get(
+			`cardSort=popRank&aggregate=search&limit=${PAGE}&page=${page}`
+		);
 		for (const card of cards) {
-			if (!card.alternateArt && Object.keys(top).length < TOP) top[card._id] = clean(card);
+			if (!card.alternateArt && Object.keys(top).length < TOP)
+				top[card._id] = clean(card);
 		}
 		if (cards.length < PAGE) break;
 		await wait(1000);
 	}
 
 	fs.writeFileSync(DEST, JSON.stringify(top));
-	console.log(`${Object.keys(top).length} cards -> ${path.relative(process.cwd(), DEST)}`);
+	console.log(
+		`${Object.keys(top).length} cards -> ${path.relative(process.cwd(), DEST)}`
+	);
 };
 
 main().catch(error => {

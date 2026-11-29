@@ -24,9 +24,9 @@ const UploadImage: React.FC<{
 			reader.readAsDataURL(file);
 			reader.onload = () =>
 				resolve(
-					reader.result && typeof reader.result === 'object' ?
-						reader.result.toString()
-					:	reader.result
+					reader.result && typeof reader.result === 'object'
+						? reader.result.toString()
+						: reader.result
 				);
 			reader.onerror = error => reject(error);
 		});

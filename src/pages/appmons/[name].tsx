@@ -50,9 +50,13 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 	if (line) {
 		line = { ...line, related: resolveRelated(line.related) || null } as Line;
 	}
-	const summary = line ? buildLineSummary(line, params.name as string, line.title) : null;
+	const summary = line
+		? buildLineSummary(line, params.name as string, line.title)
+		: null;
 
-	return { props: { ssr: { name: params.name, line, prev, next, summary }, type: APPMON } };
+	return {
+		props: { ssr: { name: params.name, line, prev, next, summary }, type: APPMON },
+	};
 };
 
 export default PageAppmon;

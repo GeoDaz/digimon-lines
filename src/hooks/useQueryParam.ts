@@ -7,13 +7,16 @@ const useQueryParam = (...args: string[]): Record<string, string> => {
 	if (params) {
 		urlParams = new URLSearchParams(params);
 	}
-	return args.reduce((acc, key) => {
-		const param = query[key] || (urlParams && urlParams.get(key));
-		if (param) {
-			acc[key] = Array.isArray(param) ? param.join() : param;
-		}
-		return acc;
-	}, {} as Record<string, string>);
+	return args.reduce(
+		(acc, key) => {
+			const param = query[key] || (urlParams && urlParams.get(key));
+			if (param) {
+				acc[key] = Array.isArray(param) ? param.join() : param;
+			}
+			return acc;
+		},
+		{} as Record<string, string>
+	);
 };
 
 export const addQueryParam = (key: string, value: string) => {

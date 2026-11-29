@@ -87,13 +87,15 @@ const PageGroup: React.FC<Props> = ({ ssr = {} }) => {
 				/>
 			</div>
 			<SearchContext.Provider value={ssr.digimonSearch}>
-				{group ?
+				{group ? (
 					<GroupMain
 						group={group}
 						editable={editable}
 						onChange={main => saveGroup({ ...group, main })}
 					/>
-				:	<p>Group not found</p>}
+				) : (
+					<p>Group not found</p>
+				)}
 				<GroupRelated
 					related={group?.related}
 					editable={editable}
@@ -166,12 +168,14 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 		);
 		const group = source && !IS_DEV ? resolveGroup(source) : source;
 		const grid = group?.grid ? transformLine(group.grid) : undefined;
-		const gridProps = grid ? { group: { ...group, grid }, ...getGridProps(grid) } : {};
+		const gridProps = grid
+			? { group: { ...group, grid }, ...getGridProps(grid) }
+			: {};
 
 		// Only shipped in dev : it feeds the related edition autocompletion.
-		const digimonSearch =
-			IS_DEV ? getDubbedSearchList(getDirPaths('images/digimon'), getDubNames())
-			:	null;
+		const digimonSearch = IS_DEV
+			? getDubbedSearchList(getDirPaths('images/digimon'), getDubNames())
+			: null;
 
 		// prettier-ignore
 		return { props: { ssr: { name: params.name, group, prev, next, digimonSearch, ...gridProps } } };

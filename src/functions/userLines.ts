@@ -106,10 +106,7 @@ export const findUserLineBySlug = async (
  */
 export const updatePseudo = async (userId: string, pseudo: string): Promise<void> => {
 	const supabase = await getSupabase();
-	const { error } = await supabase
-		.from('profiles')
-		.update({ pseudo })
-		.eq('id', userId);
+	const { error } = await supabase.from('profiles').update({ pseudo }).eq('id', userId);
 
 	if (error) throw error;
 };

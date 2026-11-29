@@ -27,9 +27,9 @@ const useDownloadCode = (line: Line, setLine?: (line: Line) => void, type?: stri
 				const data = await response.json();
 				if (response.ok) {
 					addToast(
-						data.created ?
-							`Line "${data.dir}/${data.name}" created successfully`
-						:	`Line "${data.dir}/${data.name}" updated successfully`
+						data.created
+							? `Line "${data.dir}/${data.name}" created successfully`
+							: `Line "${data.dir}/${data.name}" updated successfully`
 					);
 				} else {
 					addToast(data.error || 'Failed to save line', 'danger');

@@ -111,20 +111,21 @@ const RelatedLines: React.FC<Props> = ({ related, editable = false, onChange }) 
 								line={relation.name}
 								type={type}
 							>
-								{!!relation.from ?
+								{!!relation.from ? (
 									<LineImage
 										className="line-skin" /* from */
 										name={relation.from}
 										loadable={false}
 									/>
-								:	!!relation.for && (
+								) : (
+									!!relation.for && (
 										<LineImage
 											className="line-skin"
 											name={relation.name}
 											loadable={false}
 										/>
 									)
-								}
+								)}
 							</LinePoint>
 						</Col>
 					);

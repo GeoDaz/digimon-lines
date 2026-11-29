@@ -50,7 +50,9 @@ const useSaveLineFlow = ({ line, name, setName, licence }: Params) => {
 	const covers = useMemo(() => {
 		const keys = line.columns
 			.flat()
-			.filter(point => point && !point.image && !NO_COVER_NAMES.includes(point.name))
+			.filter(
+				point => point && !point.image && !NO_COVER_NAMES.includes(point.name)
+			)
 			.map(point => coverKey(point!.name, licence))
 			.filter(Boolean) as string[];
 		return keys.filter((key, i) => keys.indexOf(key) === i);

@@ -31,7 +31,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 			'groups',
 			`${sanitizedName}.json`
 		);
-		const previous = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : '';
+		const previous = fs.existsSync(filePath)
+			? fs.readFileSync(filePath, 'utf-8')
+			: '';
 
 		fs.writeFileSync(filePath, formatJsonLike(group, previous), 'utf-8');
 

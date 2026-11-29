@@ -84,10 +84,9 @@ const pages = [
 		json(`appmons/${name}.json`),
 	]),
 	['/alysion', json('alysion/decks.json')],
-	...readJson('alysion/decks.json').decks.filter(deck => deck.main?.length).map(deck => [
-		`/alysion/decks/${deck.slug}`,
-		json('alysion/decks.json'),
-	]),
+	...readJson('alysion/decks.json')
+		.decks.filter(deck => deck.main?.length)
+		.map(deck => [`/alysion/decks/${deck.slug}`, json('alysion/decks.json')]),
 	['/privacy'],
 	['/terms'],
 ];

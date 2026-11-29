@@ -25,9 +25,18 @@ export const DECK_SIZE = 50;
 export const MAX_EGGS = 5;
 export const MAX_COPIES = 4;
 
-export const ALYSION_COLORS = ['Red', 'Blue', 'Yellow', 'Green', 'Black', 'Purple', 'White'];
+export const ALYSION_COLORS = [
+	'Red',
+	'Blue',
+	'Yellow',
+	'Green',
+	'Black',
+	'Purple',
+	'White',
+];
 
-const POOL_ID = /^(BT[1-4]-\d{3}|ST[1-6]-\d{2}|P-0(0[1-9]|1\d|2[0-7])|BD0[1-4]-\d{2}|SD0[12]-\d{2})$/;
+const POOL_ID =
+	/^(BT[1-4]-\d{3}|ST[1-6]-\d{2}|P-0(0[1-9]|1\d|2[0-7])|BD0[1-4]-\d{2}|SD0[12]-\d{2})$/;
 
 export const isAlysionCard = (id: string) => POOL_ID.test(id);
 
@@ -78,8 +87,10 @@ export const validateDeck = (cards: AlysionCard[]): string[] => {
 	const errors: string[] = [];
 	const eggs = countCards(cards.filter(card => card.type === 'E'));
 	const main = countCards(cards.filter(card => card.type !== 'E'));
-	if (main !== DECK_SIZE) errors.push(`The main deck has ${main} cards instead of ${DECK_SIZE}.`);
-	if (eggs > MAX_EGGS) errors.push(`The Digi-Egg deck has ${eggs} cards, ${MAX_EGGS} maximum.`);
+	if (main !== DECK_SIZE)
+		errors.push(`The main deck has ${main} cards instead of ${DECK_SIZE}.`);
+	if (eggs > MAX_EGGS)
+		errors.push(`The Digi-Egg deck has ${eggs} cards, ${MAX_EGGS} maximum.`);
 	for (const card of cards) {
 		const max = card.restricted ? 1 : MAX_COPIES;
 		if (card.count > max) {
@@ -95,7 +106,8 @@ export const suggestColors = (cards: AlysionCard[]): string[] => {
 	const copies: Record<string, number> = {};
 	for (const card of cards) {
 		if (card.type === 'E') continue;
-		for (const color of card.colors || []) copies[color] = (copies[color] || 0) + card.count;
+		for (const color of card.colors || [])
+			copies[color] = (copies[color] || 0) + card.count;
 	}
 	const sorted = Object.entries(copies).sort((a, b) => b[1] - a[1]);
 	const top = sorted[0]?.[1] || 0;
@@ -113,7 +125,9 @@ export const suggestCover = (cards: AlysionCard[]): string | null => {
 
 const DECKLIST_LINE = /^\s*(\d{1,2})\s*x?\s+([A-Za-z]{1,4}\d{0,2}-\d{1,3})\b/;
 
-export const parseDecklist = (text: string): { entries: DeckEntry[]; invalid: string[] } => {
+export const parseDecklist = (
+	text: string
+): { entries: DeckEntry[]; invalid: string[] } => {
 	const counts = new Map<string, number>();
 	const invalid: string[] = [];
 	for (const line of text.split(/\r?\n/)) {

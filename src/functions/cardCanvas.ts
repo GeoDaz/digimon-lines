@@ -16,11 +16,17 @@ const FALLBACK_COLOR = '#d9dce4';
 export const isColorValue = (value: unknown, palette: ColorPalette): value is string =>
 	typeof value === 'string' && (!!palette[value] || HEX_COLOR.test(value));
 
-export const resolveColor = (value: string | null | undefined, palette: ColorPalette): string | null =>
-	!value ? null
-	: palette[value] ? palette[value]
-	: HEX_COLOR.test(value) ? value.toLowerCase()
-	: null;
+export const resolveColor = (
+	value: string | null | undefined,
+	palette: ColorPalette
+): string | null =>
+	!value
+		? null
+		: palette[value]
+			? palette[value]
+			: HEX_COLOR.test(value)
+				? value.toLowerCase()
+				: null;
 
 const MAX_CARD_WIDTH = 640;
 const MIN_CARD_WIDTH = 400;
@@ -40,11 +46,16 @@ export const cardLayout = (count: number, availableWidth: number) => {
 		Math.max(availableWidth, span(MIN_COLUMNS, MIN_CARD_WIDTH) + PADDING * 2)
 	);
 	const inner = canvasWidth - PADDING * 2;
-	const columns = Math.min(total, Math.max(1, Math.floor((inner + GAP) / (MIN_CARD_WIDTH + GAP))));
+	const columns = Math.min(
+		total,
+		Math.max(1, Math.floor((inner + GAP) / (MIN_CARD_WIDTH + GAP)))
+	);
 	const width = Math.min(MAX_CARD_WIDTH, (inner - GAP * (columns - 1)) / columns);
 	const height = width * CARD_RATIO;
 	const rows = Math.ceil(total / columns);
-	const canvasHeight = Math.round(rows * height + GAP * (rows - 1) + VERTICAL_MARGIN * 2);
+	const canvasHeight = Math.round(
+		rows * height + GAP * (rows - 1) + VERTICAL_MARGIN * 2
+	);
 	const left = (canvasWidth - span(columns, width)) / 2;
 	return {
 		canvasWidth,
@@ -75,7 +86,11 @@ const mix = (hex: string, target: string, amount: number) => {
 	const a = hexToRgb(hex);
 	const b = hexToRgb(target);
 	return `#${a
-		.map((v, i) => Math.round(v + (b[i] - v) * amount).toString(16).padStart(2, '0'))
+		.map((v, i) =>
+			Math.round(v + (b[i] - v) * amount)
+				.toString(16)
+				.padStart(2, '0')
+		)
 		.join('')}`;
 };
 
@@ -100,7 +115,10 @@ const drawGradient = (
 	const gradient = ctx.createLinearGradient(0, 0, width, 0);
 	const stops = colors.length > 1 ? colors : [colors[0], colors[0]];
 	stops.forEach((color, i) => {
-		gradient.addColorStop(i / (stops.length - 1), mix(color, '#ffffff', lightening(color)));
+		gradient.addColorStop(
+			i / (stops.length - 1),
+			mix(color, '#ffffff', lightening(color))
+		);
 	});
 	ctx.fillStyle = gradient;
 	ctx.fillRect(0, 0, width, height);
@@ -158,12 +176,16 @@ const drawPattern = (
 	if (pattern === 'none') return;
 	const next = random(seed);
 	const base = pattern === 'bubbles' ? 26 : 34;
-	const count = Math.max(Math.round(base / 2), Math.round((base * width * height) / REFERENCE_AREA));
+	const count = Math.max(
+		Math.round(base / 2),
+		Math.round((base * width * height) / REFERENCE_AREA)
+	);
 	ctx.save();
 	for (let i = 0; i < count; i++) {
 		const x = next() * width;
 		const y = next() * height;
-		const color = colors[Math.min(colors.length - 1, Math.floor((x / width) * colors.length))];
+		const color =
+			colors[Math.min(colors.length - 1, Math.floor((x / width) * colors.length))];
 		const size = 18 + next() * (pattern === 'bubbles' ? 70 : 42);
 		const alpha = 0.25 + next() * 0.35;
 		if (pattern === 'hexagons') {

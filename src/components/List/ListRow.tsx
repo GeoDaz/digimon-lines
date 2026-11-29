@@ -122,7 +122,7 @@ const RelationsCell: React.FC<{
 				!groups.length && 'void'
 			)}
 		>
-			{groups.length ?
+			{groups.length ? (
 				groups.map((group, i) => (
 					<React.Fragment key={i}>
 						{group.label && (
@@ -137,7 +137,9 @@ const RelationsCell: React.FC<{
 						</div>
 					</React.Fragment>
 				))
-			:	<span className="cell-empty">&mdash;</span>}
+			) : (
+				<span className="cell-empty">&mdash;</span>
+			)}
 		</td>
 	);
 };

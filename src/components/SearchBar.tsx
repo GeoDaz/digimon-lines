@@ -47,15 +47,19 @@ const SearchBar: React.FC<Props> = ({
 		} else if (previews.length > 0) {
 			if (e.key == 'ArrowDown') {
 				setSelection(
-					selection === null ? 0
-					: selection == previews.length - 1 ? null
-					: selection + 1
+					selection === null
+						? 0
+						: selection == previews.length - 1
+							? null
+							: selection + 1
 				);
 			} else if (e.key == 'ArrowUp') {
 				setSelection(
-					selection === null ? previews.length - 1
-					: selection === 0 ? null
-					: selection - 1
+					selection === null
+						? previews.length - 1
+						: selection === 0
+							? null
+							: selection - 1
 				);
 			}
 		}
