@@ -10,18 +10,19 @@ import Digivice from '@/svgs/digivice';
 import Pokeball from '@/svgs/pokeball';
 import Millennium from '@/svgs/millennium';
 import Slime from '@/svgs/slime';
+import Cards from '@/svgs/cards';
 
 const gameMenu = (Svg: React.FC<React.SVGProps<SVGSVGElement>>, label: string) => ({
 	className: 'nav-link',
 	toggle: {
 		content: (
 			<>
-				<Svg className="svg-icon d-md-none" role="img" aria-label={label} />
-				<span className="d-none d-md-inline">{label}</span>
+				<Svg className="svg-icon d-xl-none" role="img" aria-label={label} />
+				<span className="d-none d-xl-inline">{label}</span>
 			</>
 		),
 	},
-	header: { content: label, className: 'd-md-none' },
+	header: { content: label, className: 'd-xl-none' },
 });
 
 const Header: React.FC = () => (
@@ -44,14 +45,20 @@ const Header: React.FC = () => (
 						{...gameMenu(Digivice, 'Digimon')}
 						items={[
 							{ href: '/build', content: 'Builder' },
-							{ href: '/alysion', content: 'Alysion Meta' },
-							{ href: '/cards', content: 'Card lines' },
 							{ href: '/community', content: 'Community Lines' },
 							{ href: '/games/dsts', content: 'Games' },
 							{ href: '/lines', content: 'Families Lines' },
 							{ href: '/groups', content: 'Groups' },
 							{ href: '/list', content: 'Digimon List' },
 							{ href: '/vbs', content: 'Virtual Pets' },
+						]}
+					/>
+					<DropdownMenu
+						{...gameMenu(Cards, 'Digimon TCG')}
+						items={[
+							{ href: '/alysion', content: 'Alysion Meta' },
+							{ href: '/cards', content: 'Card Line Builder' },
+							{ href: '/alysion/community', content: 'Community Decks' },
 						]}
 					/>
 					<DropdownMenu
