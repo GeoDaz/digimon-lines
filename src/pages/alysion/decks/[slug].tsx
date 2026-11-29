@@ -7,6 +7,7 @@ import Icon from '@/components/Icon';
 import AlysionColors from '@/components/Alysion/AlysionColors';
 import AlysionDecklist, { AlysionDeckCard } from '@/components/Alysion/AlysionDecklist';
 import CopyDecklistButton from '@/components/Alysion/CopyDecklistButton';
+import EditInBuilderButton from '@/components/Alysion/EditInBuilderButton';
 import { cardImageUrl } from '@/functions/dcgCards';
 import { countCards } from '@/functions/alysionCards';
 import { AlysionDeck, getAlysionDeck, getAlysionSlugs, TIER_LABELS } from '@/functions/alysion';
@@ -68,7 +69,16 @@ const PageAlysionDeck: React.FC<Props> = ({ deck }) => (
 				<h2 className="alysion-section-title">
 					Decklist <small>{countCards(deck.cards.filter(card => card.type !== 'E'))} cards</small>
 				</h2>
-				<CopyDecklistButton cards={deck.cards} />
+				<div className="alysion-decklist-actions">
+					<EditInBuilderButton
+						title={deck.name}
+						origin={deck.name}
+						entries={deck.cards.map(card => [card.id, card.count])}
+						colors={deck.colors}
+						cover={deck.keyCards[0]?.id || null}
+					/>
+					<CopyDecklistButton cards={deck.cards} />
+				</div>
 			</div>
 			<AlysionDecklist cards={deck.cards} />
 		</section>

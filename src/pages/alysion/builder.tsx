@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Alert, Button, Form, InputGroup, Spinner } from 'react-bootstrap';
 import Layout from '@/components/Layout';
@@ -38,6 +38,14 @@ import {
 	resolveDeckCards,
 	saveCommunityDeck,
 } from '@/functions/alysionDecks';
+import {
+	clearDraft,
+	DeckDraft,
+	isDraftEmpty,
+	NEW_DRAFT,
+	readDraft,
+	writeDraft,
+} from '@/functions/alysionDraft';
 
 const RESULTS = 60;
 const TYPES: Record<string, string> = { D: 'Digimon', T: 'Tamer', O: 'Option' };
@@ -70,6 +78,38 @@ const PageAlysionBuilder: React.FC = () => {
 	const [color, setColor] = useState('');
 	const [paste, setPaste] = useState('');
 	const [saving, setSaving] = useState(false);
+	const [draftReady, setDraftReady] = useState(false);
+	const [restored, setRestored] = useState<DeckDraft | null>(null);
+	const [origin, setOrigin] = useState<string | undefined>(undefined);
+	const savedDeck = useRef<DeckDraft | null>(null);
+	const draftId = deckId || NEW_DRAFT;
+
+	const applyDraft = (draft: DeckDraft) => {
+		setEntries(draft.entries);
+		setTitle(draft.title);
+		setDescription(draft.description);
+		setColors(draft.colors);
+		setCover(draft.cover);
+		setWins(draft.wins);
+		setLosses(draft.losses);
+		setBestRank(draft.bestRank);
+		setIsPublic(draft.isPublic);
+		setOrigin(draft.origin);
+	};
+
+	const sameAsSaved = (draft: DeckDraft) =>
+		!!savedDeck.current &&
+		JSON.stringify({ ...draft, origin: undefined }) ===
+			JSON.stringify({ ...savedDeck.current, origin: undefined });
+
+	const restoreDraft = (id: string) => {
+		const draft = readDraft(id);
+		if (draft && !isDraftEmpty(draft) && !sameAsSaved(draft)) {
+			applyDraft(draft);
+			setRestored(draft);
+		}
+		setDraftReady(true);
+	};
 
 	useEffect(() => {
 		loadAlysionPool()
@@ -77,6 +117,10 @@ const PageAlysionBuilder: React.FC = () => {
 			.catch(() => setPoolFailed(true));
 		loadNamePairs().then(setPairs);
 	}, []);
+
+	useEffect(() => {
+		if (router.isReady && !deckId) restoreDraft(NEW_DRAFT);
+	}, [router.isReady, deckId]);
 
 	useEffect(() => {
 		if (!router.isReady || !deckId || authLoading) return;
@@ -89,15 +133,19 @@ const PageAlysionBuilder: React.FC = () => {
 					setNotFound(true);
 					return;
 				}
-				setEntries(readDeckEntries(deck.cards));
-				setTitle(deck.title);
-				setDescription(deck.description || '');
-				setColors(deck.colors);
-				setCover(deck.cover);
-				setWins(deck.wins);
-				setLosses(deck.losses);
-				setBestRank(deck.best_rank || '');
-				setIsPublic(deck.is_public);
+				savedDeck.current = {
+					entries: readDeckEntries(deck.cards),
+					title: deck.title,
+					description: deck.description || '',
+					colors: deck.colors,
+					cover: deck.cover,
+					wins: deck.wins,
+					losses: deck.losses,
+					bestRank: deck.best_rank || '',
+					isPublic: deck.is_public,
+				};
+				applyDraft(savedDeck.current);
+				restoreDraft(deckId);
 			})
 			.catch(() => active && setNotFound(true))
 			.finally(() => active && setLoadingDeck(false));
@@ -105,6 +153,55 @@ const PageAlysionBuilder: React.FC = () => {
 			active = false;
 		};
 	}, [router.isReady, deckId, authLoading, user]);
+
+	useEffect(() => {
+		if (!draftReady) return;
+		const draft = {
+			entries,
+			title,
+			description,
+			colors,
+			cover,
+			wins,
+			losses,
+			bestRank,
+			isPublic,
+			origin,
+		};
+		if (sameAsSaved(draft)) clearDraft(draftId);
+		else writeDraft(draftId, draft);
+	}, [
+		draftReady,
+		draftId,
+		entries,
+		title,
+		description,
+		colors,
+		cover,
+		wins,
+		losses,
+		bestRank,
+		isPublic,
+		origin,
+	]);
+
+	const discardDraft = () => {
+		clearDraft(draftId);
+		setRestored(null);
+		if (savedDeck.current) applyDraft(savedDeck.current);
+		else
+			applyDraft({
+				entries: [],
+				title: '',
+				description: '',
+				colors: null,
+				cover: null,
+				wins: 0,
+				losses: 0,
+				bestRank: '',
+				isPublic: true,
+			});
+	};
 
 	const cards = useMemo(
 		() => (pool ? resolveDeckCards(entries, pool) : []),
@@ -193,6 +290,8 @@ const PageAlysionBuilder: React.FC = () => {
 				},
 				deckId
 			);
+			setDraftReady(false);
+			clearDraft(draftId);
 			addToast('Deck saved', 'success');
 			router.push(`/alysion/community/${id}`);
 		} catch (error) {
@@ -210,6 +309,8 @@ const PageAlysionBuilder: React.FC = () => {
 		if (!deckId || !window.confirm('Delete this deck? This cannot be undone.')) return;
 		try {
 			await deleteCommunityDeck(deckId);
+			setDraftReady(false);
+			clearDraft(deckId);
 			addToast('Deck deleted', 'success');
 			router.push('/alysion/community?mine=1');
 		} catch (error) {
@@ -274,6 +375,19 @@ const PageAlysionBuilder: React.FC = () => {
 						<Alert variant="danger">The card list could not be loaded.</Alert>
 					:	<Spinner animation="border" role="status" aria-label="Loading" />}
 				</div>
+			)}
+
+			{restored && (
+				<Alert variant="info" className="alysion-draft-alert">
+					<span>
+						{restored.origin ?
+							`Copy of ${restored.origin} loaded. Edit it, then save it to keep it.`
+						:	'Your unsaved changes were restored.'}
+					</span>
+					<Button size="sm" variant="outline-light" onClick={discardDraft}>
+						{restored.origin ? 'Start from scratch' : 'Discard them'}
+					</Button>
+				</Alert>
 			)}
 
 			<section className="alysion-panel">

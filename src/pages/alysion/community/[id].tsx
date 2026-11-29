@@ -8,6 +8,7 @@ import LikeHeart from '@/components/Account/LikeHeart';
 import AlysionColors from '@/components/Alysion/AlysionColors';
 import AlysionDecklist from '@/components/Alysion/AlysionDecklist';
 import CopyDecklistButton from '@/components/Alysion/CopyDecklistButton';
+import EditInBuilderButton from '@/components/Alysion/EditInBuilderButton';
 import DeckRecord from '@/components/Alysion/DeckRecord';
 import { useAuth } from '@/context/auth';
 import { DcgCard } from '@/functions/dcgCards';
@@ -114,7 +115,16 @@ const PageCommunityDeck: React.FC = () => {
 								Decklist{' '}
 								<small>{countCards(cards.filter(card => card.type !== 'E'))} cards</small>
 							</h2>
-							<CopyDecklistButton cards={cards} />
+							<div className="alysion-decklist-actions">
+								<EditInBuilderButton
+									title={deck.title}
+									origin={pseudo ? `${deck.title} by ${pseudo}` : deck.title}
+									entries={readDeckEntries(deck.cards)}
+									colors={deck.colors}
+									cover={deck.cover}
+								/>
+								<CopyDecklistButton cards={cards} />
+							</div>
 						</div>
 						<AlysionDecklist cards={cards} />
 					</section>
