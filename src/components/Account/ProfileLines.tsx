@@ -72,10 +72,7 @@ const ProfileLines: React.FC<Props> = ({ pseudo }) => {
 	const coverOf = (line: UserLineWithAuthor): string | undefined =>
 		line.cover || lineToArray(line.data as unknown as Line)[0];
 
-	const title =
-		isOwner ? 'My lines'
-		: pseudo ? `Lines by ${pseudo}`
-		: 'Lines';
+	const title = isOwner ? 'My lines' : pseudo ? `Lines by ${pseudo}` : 'Lines';
 
 	return (
 		<Layout
@@ -92,19 +89,22 @@ const ProfileLines: React.FC<Props> = ({ pseudo }) => {
 					{lines.length} / {quota} lines.{' '}
 				</p>
 			)}
-			{loading ?
+			{loading ? (
 				<Spinner animation="border" role="status" aria-label="Loading" />
-			: !lines.length ?
+			) : !lines.length ? (
 				<p>
-					{isOwner ?
+					{isOwner ? (
 						<>
 							You have not saved any line yet.{' '}
 							<Link href="/build">Build your first one</Link>, then use{' '}
 							<b>Save</b>.
 						</>
-					:	<>{pseudo} has not published any line yet.</>}
+					) : (
+						<>{pseudo} has not published any line yet.</>
+					)}
 				</p>
-			:	<div className="line-wrapper">
+			) : (
+				<div className="line-wrapper">
 					<Row className="line-row">
 						{lines.map(line => {
 							const cover = coverOf(line);
@@ -132,26 +132,25 @@ const ProfileLines: React.FC<Props> = ({ pseudo }) => {
 									<LicenseContext.Provider
 										value={getLicence(line.licence)}
 									>
-										{
-											cover ?
-												<LinePoint
-													name={cover}
-													href={`/profile/${pseudo}/${line.slug}`}
-													label={line.title || line.slug}
-													available
-												>
-													{caption}
-												</LinePoint>
-												// Ligne sans aucun point : pas d'image à montrer.
-											:	<Link
-													href={`/profile/${pseudo}/${line.slug}`}
-													title={line.title || line.slug}
-													className="line-point pictured available"
-												>
-													{caption}
-												</Link>
-
-										}
+										{cover ? (
+											<LinePoint
+												name={cover}
+												href={`/profile/${pseudo}/${line.slug}`}
+												label={line.title || line.slug}
+												available
+											>
+												{caption}
+											</LinePoint>
+										) : (
+											// Ligne sans aucun point : pas d'image à montrer.
+											<Link
+												href={`/profile/${pseudo}/${line.slug}`}
+												title={line.title || line.slug}
+												className="line-point pictured available"
+											>
+												{caption}
+											</Link>
+										)}
 									</LicenseContext.Provider>
 									{isOwner && (
 										<div className="profile-line-actions">
@@ -159,9 +158,9 @@ const ProfileLines: React.FC<Props> = ({ pseudo }) => {
 												size="sm"
 												variant={'primary'}
 												title={
-													line.is_public ?
-														'Published — click to make it private'
-													:	'Private — click to publish it'
+													line.is_public
+														? 'Published — click to make it private'
+														: 'Private — click to publish it'
 												}
 												onClick={() =>
 													toggleVisibility(
@@ -230,7 +229,7 @@ const ProfileLines: React.FC<Props> = ({ pseudo }) => {
 						)}
 					</Row>
 				</div>
-			}
+			)}
 		</Layout>
 	);
 };

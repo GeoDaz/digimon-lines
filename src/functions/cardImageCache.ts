@@ -37,11 +37,14 @@ const fetchFirst = async (urls: string[]): Promise<CachedImage | null> => {
 			const response = await fetch(url, {
 				headers: {
 					Accept: 'image/webp,image/png,image/jpeg',
-					'User-Agent': 'DigimonLinesImageProxy/1.0 (+https://digimon-lines.com)',
+					'User-Agent':
+						'DigimonLinesImageProxy/1.0 (+https://digimon-lines.com)',
 				},
 			});
 			if (!response.ok) continue;
-			const contentType = (response.headers.get('content-type') || '').split(';')[0].trim();
+			const contentType = (response.headers.get('content-type') || '')
+				.split(';')[0]
+				.trim();
 			if (!IMAGE_TYPES.includes(contentType)) continue;
 			const body = await response.arrayBuffer();
 			if (!body.byteLength || body.byteLength > MAX_BYTES) continue;
@@ -72,7 +75,9 @@ const loadImage = async (bucket: Bucket | null, { key, urls }: ImageSource) => {
 			};
 		}
 	}
-	const image = await fetchFirst(typeof urls === 'function' ? await urls().catch(() => []) : urls);
+	const image = await fetchFirst(
+		typeof urls === 'function' ? await urls().catch(() => []) : urls
+	);
 	if (image && bucket) {
 		await bucket
 			.put(key, image.body, { httpMetadata: { contentType: image.contentType } })

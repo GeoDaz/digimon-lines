@@ -54,8 +54,9 @@ const LinePointSettings: React.FC<Props> = ({
 			if (point?.image) {
 				URL.revokeObjectURL(point.image);
 			}
-			const nextPoint: LinePoint =
-				point ? { ...point, name: search } : { name: search, from: null };
+			const nextPoint: LinePoint = point
+				? { ...point, name: search }
+				: { name: search, from: null };
 			handleUpdate(setLinePoint, coord, nextPoint);
 			handleClose();
 		}
@@ -253,9 +254,9 @@ const LinePointSettings: React.FC<Props> = ({
 									>
 										<Icon
 											name={
-												showSkinFields ? 'chevron-down' : (
-													'chevron-right'
-												)
+												showSkinFields
+													? 'chevron-down'
+													: 'chevron-right'
 											}
 										/>{' '}
 										Add a skin (max {MAX_SKINS})

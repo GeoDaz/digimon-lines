@@ -12,24 +12,29 @@ interface ApiCard {
 	alternateArt?: boolean;
 }
 
-const imageUrl = (id: string, size: string) => `https://s3.duellinksmeta.com/cards/${id}_${size}.webp`;
+const imageUrl = (id: string, size: string) =>
+	`https://s3.duellinksmeta.com/cards/${id}_${size}.webp`;
 
 const findCards = async (query: string): Promise<ApiCard[]> => {
-	const response = await fetch(`${API}?${query}&fields=_id,name,alternateArt&limit=20`, {
-		headers: { 'User-Agent': 'DigimonLinesImageProxy/1.0 (+https://digimon-lines.com)' },
-	});
+	const response = await fetch(
+		`${API}?${query}&fields=_id,name,alternateArt&limit=20`,
+		{
+			headers: {
+				'User-Agent': 'DigimonLinesImageProxy/1.0 (+https://digimon-lines.com)',
+			},
+		}
+	);
 	return response.ok ? response.json() : [];
 };
 
 const resolveName = async (name: string): Promise<string[]> => {
 	const lower = name.toLowerCase();
 	const exact = await findCards(`name=${encodeURIComponent(name)}`);
-	const candidates =
-		exact.length ? exact : (
-			(await findCards(`search=${encodeURIComponent(name)}`)).filter(
+	const candidates = exact.length
+		? exact
+		: (await findCards(`search=${encodeURIComponent(name)}`)).filter(
 				card => card.name.toLowerCase() === lower
-			)
-		);
+			);
 	const card = candidates.find(item => !item.alternateArt) || candidates[0];
 	return card && CARD_ID.test(card._id) ? [imageUrl(card._id, 'w260')] : [];
 };

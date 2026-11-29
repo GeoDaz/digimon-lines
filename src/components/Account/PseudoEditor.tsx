@@ -50,9 +50,9 @@ const PseudoEditor: React.FC<Props> = ({ pseudo }) => {
 			addToast(
 				// 23505 : violation d'unicité, le seul cas que l'utilisateur peut
 				// corriger lui-même.
-				error?.code === '23505' ?
-					`“${trimmed}” is already taken, pick another one`
-				:	'Failed to change your pseudonym',
+				error?.code === '23505'
+					? `“${trimmed}” is already taken, pick another one`
+					: 'Failed to change your pseudonym',
 				'danger'
 			);
 		} finally {

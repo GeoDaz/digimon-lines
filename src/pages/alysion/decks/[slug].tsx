@@ -10,7 +10,12 @@ import CopyDecklistButton from '@/components/Alysion/CopyDecklistButton';
 import EditInBuilderButton from '@/components/Alysion/EditInBuilderButton';
 import { cardImageUrl } from '@/functions/dcgCards';
 import { countCards } from '@/functions/alysionCards';
-import { AlysionDeck, getAlysionDeck, getAlysionSlugs, TIER_LABELS } from '@/functions/alysion';
+import {
+	AlysionDeck,
+	getAlysionDeck,
+	getAlysionSlugs,
+	TIER_LABELS,
+} from '@/functions/alysion';
 
 interface Props {
 	deck: AlysionDeck;
@@ -43,7 +48,10 @@ const PageAlysionDeck: React.FC<Props> = ({ deck }) => (
 	>
 		<section className="alysion-panel">
 			<div className="alysion-deck-head">
-				<Badge bg="secondary" className={`alysion-tier-badge alysion-tier-${deck.tier}`}>
+				<Badge
+					bg="secondary"
+					className={`alysion-tier-badge alysion-tier-${deck.tier}`}
+				>
 					{TIER_LABELS[deck.tier]}
 				</Badge>
 				<AlysionColors colors={deck.colors} />
@@ -67,7 +75,10 @@ const PageAlysionDeck: React.FC<Props> = ({ deck }) => (
 		<section className="alysion-panel">
 			<div className="alysion-decklist-head">
 				<h2 className="alysion-section-title">
-					Decklist <small>{countCards(deck.cards.filter(card => card.type !== 'E'))} cards</small>
+					Decklist{' '}
+					<small>
+						{countCards(deck.cards.filter(card => card.type !== 'E'))} cards
+					</small>
 				</h2>
 				<div className="alysion-decklist-actions">
 					<EditInBuilderButton
@@ -88,7 +99,8 @@ const PageAlysionDeck: React.FC<Props> = ({ deck }) => (
 			<a href={deck.source} target="_blank" rel="noopener noreferrer nofollow">
 				{sourceLabel(deck.source)}
 			</a>
-			. Digimon Card Game card images © Bandai. Fan-made site, not affiliated with Bandai.
+			. Digimon Card Game card images © Bandai. Fan-made site, not affiliated with
+			Bandai.
 		</p>
 	</Layout>
 );

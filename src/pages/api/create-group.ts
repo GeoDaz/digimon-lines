@@ -39,7 +39,13 @@ const writeGroupImage = async (name: string, image: string) => {
 	}
 	const buffer = await pipeline.jpeg({ quality: QUALITY, mozjpeg: true }).toBuffer();
 
-	const imagePath = path.join(process.cwd(), 'public', 'images', 'groups', `${name}.jpg`);
+	const imagePath = path.join(
+		process.cwd(),
+		'public',
+		'images',
+		'groups',
+		`${name}.jpg`
+	);
 	const replaced = fs.existsSync(imagePath);
 	fs.writeFileSync(imagePath, buffer);
 
@@ -103,9 +109,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			success: true,
 			name: sanitizedName,
 			created,
-			image: !image ? null
-			: replaced ? 'replaced'
-			: 'saved',
+			image: !image ? null : replaced ? 'replaced' : 'saved',
 		});
 	} catch (error) {
 		console.error('Error creating group:', error);

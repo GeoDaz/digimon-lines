@@ -107,7 +107,9 @@ const digimonName = title => {
 		.toLowerCase()
 		.replace(/_20(06|10)$/, '_2');
 	const candidates = [name, name.replace(/_x$/, 'x')];
-	const found = candidates.find(imageExists) || candidates.find(candidate => DUB_NAMES[candidate]);
+	const found =
+		candidates.find(imageExists) ||
+		candidates.find(candidate => DUB_NAMES[candidate]);
 	if (!found) return name;
 	return imageExists(found) ? found : DUB_NAMES[found];
 };
@@ -133,7 +135,9 @@ const parseChart = anchor => {
 		.filter(column => LEVELS.some(level => column.classList.contains(level)))
 		.map(column =>
 			Array.from(column.children)
-				.filter(row => row.classList.contains('row') && row.querySelector('.digimon'))
+				.filter(
+					row => row.classList.contains('row') && row.querySelector('.digimon')
+				)
 				.map(row => {
 					const digimon = row.querySelector('.digimon');
 					const parents = [];
@@ -163,14 +167,24 @@ const parseChart = anchor => {
 						colors,
 						color: lineOut ? lineColor(lineOut) : undefined,
 						outColor: lineOut ? rawColor(lineOut) : undefined,
-						reqColors: Array.from(row.querySelectorAll('[class*="_Req_line"]')).map(rawColor),
+						reqColors: Array.from(
+							row.querySelectorAll('[class*="_Req_line"]')
+						).map(rawColor),
 					};
 				})
 		);
 	return { title, levels };
 };
 
-const LEVEL_NAMES = ['baby I', 'baby II', 'rookie', 'champion', 'ultimate', 'mega', 'mega+'];
+const LEVEL_NAMES = [
+	'baby I',
+	'baby II',
+	'rookie',
+	'champion',
+	'ultimate',
+	'mega',
+	'mega+',
+];
 
 const rowOf = level => level + Math.floor(level / 2);
 const isDouble = level => level % 2 === 1;
@@ -229,7 +243,10 @@ const toLine = ({ title, levels }) => {
 };
 
 const stringify = value =>
-	JSON.stringify(value, null, '\t').replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g, '[$1, $2]') + '\n';
+	JSON.stringify(value, null, '\t').replace(
+		/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g,
+		'[$1, $2]'
+	) + '\n';
 
 const main = () => {
 	const index = [];
@@ -241,7 +258,8 @@ const main = () => {
 			let name = slugify(chart.title);
 			if (index.some(vb => vb.name === name)) name += '_' + DEVICE_SUFFIXES[device];
 			const file = path.join(OUTPUT_DIR, `${name}.json`);
-			if (FORCE || !fs.existsSync(file)) fs.writeFileSync(file, stringify(toLine(chart)));
+			if (FORCE || !fs.existsSync(file))
+				fs.writeFileSync(file, stringify(toLine(chart)));
 			index.push({
 				name,
 				title: chart.title,

@@ -8,9 +8,7 @@ export interface ItemIcon {
 }
 
 const toList = (value: string | string[] | undefined): string[] =>
-	Array.isArray(value) ? value
-	: value ? [value]
-	: [];
+	Array.isArray(value) ? value : value ? [value] : [];
 
 // Nom de fichier d'une valeur : « Dragon's Roar » -> dragons_roar.
 const toSlug = (value: string): string =>

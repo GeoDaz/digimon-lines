@@ -51,7 +51,8 @@ export const setDragGhost = (
 		const y = direction === 'row' ? 0 : i * (size + GAP);
 		ctx.save();
 		ctx.beginPath();
-		if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, size, size, size * 0.1);
+		if (typeof ctx.roundRect === 'function')
+			ctx.roundRect(x, y, size, size, size * 0.1);
 		else ctx.rect(x, y, size, size);
 		ctx.clip();
 		if (img.classList.contains('mirror')) {

@@ -27,8 +27,9 @@ export const getStatScale = (all: GameDigimonsDetails): StatScale => {
 	for (const details of Object.values(all)) {
 		details.stats?.rows.forEach(row =>
 			row.values.forEach(value => {
-				if (value != null) scale[row.stat] = Math.max(scale[row.stat] || 0, value);
-			}),
+				if (value != null)
+					scale[row.stat] = Math.max(scale[row.stat] || 0, value);
+			})
 		);
 	}
 	return scale;
@@ -128,7 +129,9 @@ export const DetailsStats: React.FC<{
 				{stats.rows.map((row, i) => {
 					const value = values[i];
 					const ratio =
-						value == null ? 0 : Math.min(1, value / max(row.stat, row.values));
+						value == null
+							? 0
+							: Math.min(1, value / max(row.stat, row.values));
 					return (
 						<li key={row.stat}>
 							<span className="details-stat-name">{row.stat}</span>
@@ -166,7 +169,7 @@ export const DetailsResistances: React.FC<{
 		.filter(entry => resistanceKind(entry.value) === 'weak')
 		.sort((a, b) => (b.value as number) - (a.value as number));
 	const hasResists = entries.some(entry =>
-		['resist', 'immune'].includes(resistanceKind(entry.value)),
+		['resist', 'immune'].includes(resistanceKind(entry.value))
 	);
 	const visible = (entry: Resistance) => {
 		const kind = resistanceKind(entry.value);
@@ -201,29 +204,38 @@ export const DetailsResistances: React.FC<{
 		>
 			<div className="details-weakness">
 				<span>Weak to</span>
-				{weaknesses.length ?
+				{weaknesses.length ? (
 					weaknesses.map(entry => (
 						<span key={entry.name} className="details-chip weak">
 							{entry.name} <b>{resistanceLabel(entry.value)}</b>
 						</span>
 					))
-				:	<span className="details-chip">Nothing</span>}
+				) : (
+					<span className="details-chip">Nothing</span>
+				)}
 			</div>
 			{tables.map(table => {
 				const shown = table.entries.filter(visible);
 				return (
 					<div key={table.title} className="details-resistance-group">
-						{tables.length > 1 && <div className="details-subheading">{table.title}</div>}
-						{shown.length ?
+						{tables.length > 1 && (
+							<div className="details-subheading">{table.title}</div>
+						)}
+						{shown.length ? (
 							<ul className="details-resistances">
 								{shown.map(entry => (
-									<li key={entry.name} className={resistanceKind(entry.value)}>
+									<li
+										key={entry.name}
+										className={resistanceKind(entry.value)}
+									>
 										<span>{entry.name}</span>
 										<b>{resistanceLabel(entry.value)}</b>
 									</li>
 								))}
 							</ul>
-						:	<p className="details-empty">None</p>}
+						) : (
+							<p className="details-empty">None</p>
+						)}
 					</div>
 				);
 			})}
@@ -247,9 +259,11 @@ export const DetailsEffectiveness: React.FC<{
 								key={value}
 								className={makeClassName(
 									'details-chip',
-									/weak/i.test(entry.label) ? 'weak'
-									: /strong/i.test(entry.label) ? 'strong'
-									: undefined,
+									/weak/i.test(entry.label)
+										? 'weak'
+										: /strong/i.test(entry.label)
+											? 'strong'
+											: undefined
 								)}
 							>
 								{value}
@@ -287,7 +301,7 @@ export const DetailsConditions: React.FC<{ table: GenericTable }> = ({ table }) 
 							<span>{table.columns[j]}</span>
 							<b>{cell}</b>
 						</li>
-					),
+					)
 				)}
 			</ul>
 		))}
@@ -331,7 +345,7 @@ export const DetailsSkills: React.FC<{
 									<span
 										className={makeClassName(
 											'details-element',
-											elementClass(row[elementIndex]),
+											elementClass(row[elementIndex])
 										)}
 									>
 										{row[elementIndex]}
@@ -386,7 +400,10 @@ const GameDigimonDetailsGrid: React.FC<Props> = ({ details, scale, heading = 'h5
 			/>
 		)}
 		{!!details.effectiveness?.length && (
-			<DetailsEffectiveness effectiveness={details.effectiveness} heading={heading} />
+			<DetailsEffectiveness
+				effectiveness={details.effectiveness}
+				heading={heading}
+			/>
 		)}
 		{!!details.supportSkills?.length && (
 			<DetailsSupport
@@ -401,7 +418,12 @@ const GameDigimonDetailsGrid: React.FC<Props> = ({ details, scale, heading = 'h5
 			</DetailsCard>
 		)}
 		{details.skills.map(table => (
-			<DetailsSkills key={table.title} table={table} heading={heading} className="wide" />
+			<DetailsSkills
+				key={table.title}
+				table={table}
+				heading={heading}
+				className="wide"
+			/>
 		))}
 	</div>
 );

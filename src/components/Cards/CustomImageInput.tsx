@@ -16,7 +16,11 @@ const shrinkImage = (src: string, maxWidth: number, maxHeight: number) =>
 	new Promise<string>((resolve, reject) => {
 		const image = new Image();
 		image.onload = () => {
-			const scale = Math.min(1, maxWidth / image.naturalWidth, maxHeight / image.naturalHeight);
+			const scale = Math.min(
+				1,
+				maxWidth / image.naturalWidth,
+				maxHeight / image.naturalHeight
+			);
 			const canvas = document.createElement('canvas');
 			canvas.width = Math.round(image.naturalWidth * scale);
 			canvas.height = Math.round(image.naturalHeight * scale);
@@ -65,7 +69,11 @@ const CustomImageInput: React.FC<Props> = ({
 	};
 
 	return (
-		<div className={className ? `card-picker-custom ${className}` : 'card-picker-custom'}>
+		<div
+			className={
+				className ? `card-picker-custom ${className}` : 'card-picker-custom'
+			}
+		>
 			<InputMono
 				name={`${id}-url`}
 				onSubmit={handleUrl}
@@ -73,7 +81,11 @@ const CustomImageInput: React.FC<Props> = ({
 				className="flex-grow-1"
 				variant="outline-primary"
 			/>
-			<UploadImage handleUpload={handleUpload} id={`${id}-upload`} className="mb-3" />
+			<UploadImage
+				handleUpload={handleUpload}
+				id={`${id}-upload`}
+				className="mb-3"
+			/>
 		</div>
 	);
 };

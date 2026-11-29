@@ -6,7 +6,13 @@ const SOURCE =
 const DEST = path.join(__dirname, '..', 'public', 'json', 'dcg', 'cards.json');
 const ALYSION = path.join(__dirname, '..', 'public', 'json', 'alysion', 'cards.json');
 
-const TYPES = { Digimon: 'D', 'Digi-Egg': 'E', Tamer: 'T', Option: 'O', 'Digimon/Option': 'D' };
+const TYPES = {
+	Digimon: 'D',
+	'Digi-Egg': 'E',
+	Tamer: 'T',
+	Option: 'O',
+	'Digimon/Option': 'D',
+};
 
 const level = value => {
 	const match = /Lv\.(\d+)/.exec(value || '');
@@ -27,7 +33,8 @@ const row = (id, name, cardLevel, colors, type, version, traits) => {
 	return entry;
 };
 
-const readJson = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback);
+const readJson = (file, fallback) =>
+	fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
 
 const main = async () => {
 	const response = await fetch(SOURCE);
@@ -55,10 +62,21 @@ const main = async () => {
 	const kept = readJson(DEST, [])
 		.filter(entry => !seen.has(entry[0]))
 		.map(([id, name, cardLevel, colors, type, version, traits]) =>
-			row(id, name, cardLevel, colors, type, version, traits || cleanTraits(alysion[id]?.traits))
+			row(
+				id,
+				name,
+				cardLevel,
+				colors,
+				type,
+				version,
+				traits || cleanTraits(alysion[id]?.traits)
+			)
 		);
 	compact.push(...kept);
-	compact.sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0], 'en', { numeric: true }));
+	compact.sort(
+		(a, b) =>
+			a[1].localeCompare(b[1]) || a[0].localeCompare(b[0], 'en', { numeric: true })
+	);
 
 	fs.mkdirSync(path.dirname(DEST), { recursive: true });
 	fs.writeFileSync(DEST, JSON.stringify(compact));

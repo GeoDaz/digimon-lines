@@ -61,7 +61,9 @@ export const loadAlysionPool = (): Promise<Map<string, DcgCard>> =>
 						.filter(card => isAlysionCard(card.id))
 						.map(card => [
 							card.id,
-							details[card.id]?.type ? { ...card, type: details[card.id].type! } : card,
+							details[card.id]?.type
+								? { ...card, type: details[card.id].type! }
+								: card,
 						])
 				)
 		)
@@ -77,18 +79,20 @@ export const resolveDeckCards = (
 	entries: DeckEntry[],
 	cards: Map<string, DcgCard>
 ): AlysionCard[] =>
-	entries.map(entry => toAlysionCard(entry, cardInfo(cards.get(entry[0])))).sort(compareCards);
+	entries
+		.map(entry => toAlysionCard(entry, cardInfo(cards.get(entry[0]))))
+		.sort(compareCards);
 
 export const readDeckEntries = (value: unknown): DeckEntry[] =>
-	Array.isArray(value) ?
-		value.filter(
-			(entry): entry is DeckEntry =>
-				Array.isArray(entry) &&
-				typeof entry[0] === 'string' &&
-				typeof entry[1] === 'number' &&
-				entry[1] > 0
-		)
-	:	[];
+	Array.isArray(value)
+		? value.filter(
+				(entry): entry is DeckEntry =>
+					Array.isArray(entry) &&
+					typeof entry[0] === 'string' &&
+					typeof entry[1] === 'number' &&
+					entry[1] > 0
+			)
+		: [];
 
 export const winRate = (wins: number, losses: number) =>
 	wins + losses ? Math.round((wins / (wins + losses)) * 100) : null;
@@ -170,7 +174,10 @@ export const deleteCommunityDeck = async (id: string): Promise<void> => {
 	if (error) throw error;
 };
 
-export const listLikedDeckIds = async (userId: string, deckIds: string[]): Promise<string[]> => {
+export const listLikedDeckIds = async (
+	userId: string,
+	deckIds: string[]
+): Promise<string[]> => {
 	if (!deckIds.length) return [];
 	const supabase = await getSupabase();
 	const { data, error } = await supabase
@@ -184,10 +191,11 @@ export const listLikedDeckIds = async (userId: string, deckIds: string[]): Promi
 
 export const setDeckLike = async (deckId: string, userId: string, liked: boolean) => {
 	const supabase = await getSupabase();
-	const { error } =
-		liked ?
-			await supabase.from('alysion_deck_likes').insert({ deck_id: deckId, user_id: userId })
-		:	await supabase
+	const { error } = liked
+		? await supabase
+				.from('alysion_deck_likes')
+				.insert({ deck_id: deckId, user_id: userId })
+		: await supabase
 				.from('alysion_deck_likes')
 				.delete()
 				.eq('deck_id', deckId)

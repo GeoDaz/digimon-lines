@@ -24,10 +24,9 @@ const thumbPath = file => path.join(DEST, path.basename(file).replace(JPEG, '.we
 (async () => {
 	fs.mkdirSync(DEST, { recursive: true });
 
-	const sources =
-		PARTIAL ?
-			FILES.filter(file => fs.existsSync(file))
-		:	fs
+	const sources = PARTIAL
+		? FILES.filter(file => fs.existsSync(file))
+		: fs
 				.readdirSync(SRC)
 				.filter(file => JPEG.test(file))
 				.map(file => path.join(SRC, file));
@@ -57,19 +56,25 @@ const thumbPath = file => path.join(DEST, path.basename(file).replace(JPEG, '.we
 				.webp({ quality: QUALITY, effort: 6 })
 				.toBuffer();
 			fs.writeFileSync(destPath, buf);
-			fs.utimesSync(destPath, new Date(), new Date(Math.max(Date.now(), srcStat.mtimeMs)));
+			fs.utimesSync(
+				destPath,
+				new Date(),
+				new Date(Math.max(Date.now(), srcStat.mtimeMs))
+			);
 			generated++;
-			if (PARTIAL) console.log(path.relative(process.cwd(), destPath).split(path.sep).join('/'));
+			if (PARTIAL)
+				console.log(
+					path.relative(process.cwd(), destPath).split(path.sep).join('/')
+				);
 		} catch (e) {
 			errored++;
 			console.error(`Erreur : ${path.basename(srcPath)} (${e.message})`);
 		}
 	}
 
-	const removable =
-		PARTIAL ?
-			FILES.filter(file => !fs.existsSync(file)).map(thumbPath)
-		:	fs
+	const removable = PARTIAL
+		? FILES.filter(file => !fs.existsSync(file)).map(thumbPath)
+		: fs
 				.readdirSync(DEST)
 				.filter(
 					file => !sources.some(src => path.basename(thumbPath(src)) === file)
@@ -79,7 +84,8 @@ const thumbPath = file => path.join(DEST, path.basename(file).replace(JPEG, '.we
 		if (!fs.existsSync(file)) continue;
 		fs.unlinkSync(file);
 		removed++;
-		if (PARTIAL) console.log(path.relative(process.cwd(), file).split(path.sep).join('/'));
+		if (PARTIAL)
+			console.log(path.relative(process.cwd(), file).split(path.sep).join('/'));
 	}
 
 	if (PARTIAL) {
@@ -95,5 +101,7 @@ const thumbPath = file => path.join(DEST, path.basename(file).replace(JPEG, '.we
 	console.log(`Déjà à jour : ${upToDate}`);
 	console.log(`Orphelines supprimées : ${removed}`);
 	console.log(`Erreurs : ${errored}`);
-	console.log(`Poids total des miniatures : ${fmtMB(total)} (${sources.length - errored} fichiers)`);
+	console.log(
+		`Poids total des miniatures : ${fmtMB(total)} (${sources.length - errored} fichiers)`
+	);
 })();

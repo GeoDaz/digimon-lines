@@ -27,9 +27,9 @@ const eevee: Line = {
 			from: [[EEVEE_COLUMN + 0.5 - x, -1]],
 			color: [color],
 		};
-		return x == EEVEE_COLUMN ?
-				[{ name: 'Eevee', xSize: 2, from: null }, evolution]
-			:	[null, evolution];
+		return x == EEVEE_COLUMN
+			? [{ name: 'Eevee', xSize: 2, from: null }, evolution]
+			: [null, evolution];
 	}),
 };
 

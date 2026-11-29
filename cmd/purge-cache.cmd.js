@@ -125,9 +125,7 @@ const api = async (endpoint, init) => {
 	});
 	const body = await res.json().catch(() => ({}));
 	if (!res.ok || !body.success) {
-		const detail = (body.errors || [])
-			.map(e => `${e.code} ${e.message}`)
-			.join(' / ');
+		const detail = (body.errors || []).map(e => `${e.code} ${e.message}`).join(' / ');
 		throw new Error(detail || `HTTP ${res.status}`);
 	}
 	return body.result;

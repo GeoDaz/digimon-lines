@@ -65,11 +65,11 @@ const SaveLineModal: React.FC<Props> = ({
 			>
 				<Modal.Header closeButton>
 					<Modal.Title>
-						{askVisibility ?
-							'Save your line'
-						: mode === 'public' ?
-							'Publish your line'
-						:	'Save to your account'}
+						{askVisibility
+							? 'Save your line'
+							: mode === 'public'
+								? 'Publish your line'
+								: 'Save to your account'}
 					</Modal.Title>
 				</Modal.Header>
 				<Modal.Body>
@@ -119,7 +119,7 @@ const SaveLineModal: React.FC<Props> = ({
 					<Button variant="link" onClick={onClose} disabled={saving}>
 						Cancel
 					</Button>
-					{askVisibility ?
+					{askVisibility ? (
 						<>
 							<Button
 								variant="outline-primary"
@@ -136,18 +136,21 @@ const SaveLineModal: React.FC<Props> = ({
 								<Icon name="globe" /> Publish
 							</Button>
 						</>
-					:	<Button
+					) : (
+						<Button
 							type="submit"
 							variant="primary"
 							disabled={!trimmed || saving}
 						>
-							{mode === 'public' ?
+							{mode === 'public' ? (
 								<>
 									<Icon name="globe" /> Publish
 								</>
-							:	<>Save to my account</>}
+							) : (
+								<>Save to my account</>
+							)}
 						</Button>
-					}
+					)}
 				</Modal.Footer>
 			</Form>
 		</Modal>

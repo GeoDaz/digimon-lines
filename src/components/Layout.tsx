@@ -32,10 +32,11 @@ const Layout: React.FC<Props> = ({
 	const trueMetaTitle = metatitle ? `${metatitle} | Digimon Lines` : 'Digimon Lines';
 	const url = `${SITE_URL}${router.asPath.split(/[?#]/)[0]}`;
 	const indexable = !noIndex;
-	const metaImageUrl =
-		/^https?:\/\//.test(metaimg) ? metaimg
-		: metaimg.startsWith('/') ? `${SITE_URL}${metaimg}`
-		: `${SITE_URL}/images/${metaimg}`;
+	const metaImageUrl = /^https?:\/\//.test(metaimg)
+		? metaimg
+		: metaimg.startsWith('/')
+			? `${SITE_URL}${metaimg}`
+			: `${SITE_URL}/images/${metaimg}`;
 	return (
 		<>
 			<Head>

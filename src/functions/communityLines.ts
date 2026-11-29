@@ -105,10 +105,9 @@ export const setLineLike = async (
 	liked: boolean
 ): Promise<void> => {
 	const supabase = await getSupabase();
-	const { error } =
-		liked ?
-			await supabase.from('line_likes').insert({ line_id: lineId, user_id: userId })
-		:	await supabase
+	const { error } = liked
+		? await supabase.from('line_likes').insert({ line_id: lineId, user_id: userId })
+		: await supabase
 				.from('line_likes')
 				.delete()
 				.eq('line_id', lineId)

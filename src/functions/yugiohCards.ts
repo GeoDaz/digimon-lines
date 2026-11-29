@@ -33,7 +33,11 @@ const normalize = (value: string) =>
 		.replace(/[\u0300-\u036f]/g, '')
 		.toLowerCase();
 
-export const searchYugiohCards = (cards: GameCard[], query: string, limit = 60): GameCard[] => {
+export const searchYugiohCards = (
+	cards: GameCard[],
+	query: string,
+	limit = 60
+): GameCard[] => {
 	const terms = normalize(query).split(/\s+/).filter(Boolean);
 	const results: GameCard[] = [];
 	for (const card of cards) {

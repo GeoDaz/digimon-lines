@@ -18,7 +18,9 @@ const defaultLine: Line = {
 export const getStaticProps: GetStaticProps = async () => {
 	const context = licences.yugioh;
 	const file = path.join(process.cwd(), 'public', 'json', 'ygo', 'cards.json');
-	const rows: Array<[string, string, string, 1?]> = JSON.parse(fs.readFileSync(file, 'utf-8'));
+	const rows: Array<[string, string, string, 1?]> = JSON.parse(
+		fs.readFileSync(file, 'utf-8')
+	);
 	const names = Array.from(new Set(rows.filter(row => !row[3]).map(row => row[1])));
 	const search: Search = {
 		mapped: names.reduce((acc, name) => {

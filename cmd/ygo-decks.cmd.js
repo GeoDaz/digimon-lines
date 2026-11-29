@@ -26,7 +26,9 @@ const DEST = path.join(__dirname, '..', 'public', 'json', 'ygo', 'top-decks.json
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const get = async url => {
-	const response = await fetch(url, { headers: { 'User-Agent': 'DigimonLinesCardList/1.0' } });
+	const response = await fetch(url, {
+		headers: { 'User-Agent': 'DigimonLinesCardList/1.0' },
+	});
 	if (!response.ok) throw new Error(`${url}: ${response.status}`);
 	return response.json();
 };
@@ -34,7 +36,9 @@ const get = async url => {
 const loadCards = async () => {
 	const cards = [];
 	for (let page = 1; ; page++) {
-		const list = await get(`${MDM}/cards?limit=${PAGE}&page=${page}&fields=${FIELDS.join(',')}`);
+		const list = await get(
+			`${MDM}/cards?limit=${PAGE}&page=${page}&fields=${FIELDS.join(',')}`
+		);
 		cards.push(...list);
 		if (list.length < PAGE) return cards;
 		await wait(1000);
@@ -44,7 +48,8 @@ const loadCards = async () => {
 const clean = card => {
 	const entry = {};
 	for (const field of FIELDS) {
-		if (field !== 'alternateArt' && card[field] !== undefined) entry[field] = card[field];
+		if (field !== 'alternateArt' && card[field] !== undefined)
+			entry[field] = card[field];
 	}
 	entry.monsterType ??= [];
 	entry.deckTypes = [];
@@ -96,7 +101,9 @@ const main = async () => {
 		paperDecks[key] = [];
 		for (let offset = 0; offset < DECKS; offset += 20) {
 			paperDecks[key].push(
-				...(await get(`${YGOPRODECK}?format=${encodeURIComponent(format)}&limit=20&offset=${offset}`))
+				...(await get(
+					`${YGOPRODECK}?format=${encodeURIComponent(format)}&limit=20&offset=${offset}`
+				))
 			);
 			await wait(500);
 		}
@@ -105,13 +112,20 @@ const main = async () => {
 	const unknown = new Set(
 		Object.values(paperDecks)
 			.flat()
-			.flatMap(deck => [...JSON.parse(deck.main_deck || '[]'), ...JSON.parse(deck.extra_deck || '[]')])
+			.flatMap(deck => [
+				...JSON.parse(deck.main_deck || '[]'),
+				...JSON.parse(deck.extra_deck || '[]'),
+			])
 			.map(Number)
 			.filter(code => !byPasscode.has(code))
 	);
 	if (unknown.size) {
-		const byName = new Map(all.filter(card => !card.alternateArt).map(card => [card.name, card]));
-		const { data = [] } = await get(`${CARDINFO}?id=${[...unknown].join(',')}`).catch(() => ({}));
+		const byName = new Map(
+			all.filter(card => !card.alternateArt).map(card => [card.name, card])
+		);
+		const { data = [] } = await get(`${CARDINFO}?id=${[...unknown].join(',')}`).catch(
+			() => ({})
+		);
 		for (const info of data) {
 			const card = byName.get(info.name);
 			if (!card) continue;
@@ -129,7 +143,9 @@ const main = async () => {
 			.map(deck => ({
 				name: deck.deck_name,
 				author: deck.tournamentPlayerName || deck.username,
-				event: [deck.tournamentName, deck.tournamentPlacement].filter(Boolean).join(' - '),
+				event: [deck.tournamentName, deck.tournamentPlacement]
+					.filter(Boolean)
+					.join(' - '),
 				url: `https://ygoprodeck.com/deck/${deck.pretty_url}`,
 				main: fromPasscodes(deck.main_deck, missing),
 				extra: fromPasscodes(deck.extra_deck, missing),

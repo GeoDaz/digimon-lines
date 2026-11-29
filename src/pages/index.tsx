@@ -192,8 +192,8 @@ const PageHome: React.FC<Props> = ({ agumon, gekkomon, featured, stats, alysion 
 				</p>
 				<h2 className="home-feature-title">Find the best Alysion decks</h2>
 				<p>
-					New to the Digimon Card Game app? See which decks are strong right now and
-					copy a full decklist to build your own.
+					New to the Digimon Card Game app? See which decks are strong right now
+					and copy a full decklist to build your own.
 				</p>
 				<ul className="home-checks">
 					<li>
@@ -221,7 +221,11 @@ const PageHome: React.FC<Props> = ({ agumon, gekkomon, featured, stats, alysion 
 			<Link href="/alysion" className="home-feature-visual home-alysion-cards">
 				{alysion.map(deck => (
 					<span key={deck.slug} className="home-alysion-card" title={deck.name}>
-						<CardImage src={cardImageUrl(deck.cover)} name={deck.coverName} code={deck.cover} />
+						<CardImage
+							src={cardImageUrl(deck.cover)}
+							name={deck.coverName}
+							code={deck.cover}
+						/>
 					</span>
 				))}
 			</Link>

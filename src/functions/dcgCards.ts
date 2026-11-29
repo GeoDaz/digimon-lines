@@ -65,7 +65,9 @@ export const loadNamePairs = (): Promise<NamePairs> =>
 	(namePairs ??= fetch('/json/dubnames.json')
 		.then(response => (response.ok ? response.json() : {}))
 		.then((names: Record<string, string>) =>
-			Object.entries(names).map(([name, dub]) => [compact(name), compact(dub)] as [string, string])
+			Object.entries(names).map(
+				([name, dub]) => [compact(name), compact(dub)] as [string, string]
+			)
 		)
 		.catch(() => {
 			namePairs = null;

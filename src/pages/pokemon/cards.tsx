@@ -11,13 +11,13 @@ const PagePokemonCards: React.FC = () => (
 		metadescription="Line up Pokémon Trading Card Game cards on a colorful background, from a single evolution line to a whole deck, then download the picture to share it."
 	>
 		<p className="card-maker-intro">
-			Pick your cards, choose a background, then download the picture. Click a slot to
-			search a card by name or by card number.
+			Pick your cards, choose a background, then download the picture. Click a slot
+			to search a card by name or by card number.
 		</p>
 		<CardLineMaker game={POKEMON_GAME} />
 		<p className="card-maker-credits">
-			Pokémon Trading Card Game card images © The Pokémon Company / Nintendo / Creatures /
-			GAME FREAK, provided through{' '}
+			Pokémon Trading Card Game card images © The Pokémon Company / Nintendo /
+			Creatures / GAME FREAK, provided through{' '}
 			<a href="https://tcgdex.dev" target="_blank" rel="noreferrer">
 				TCGdex
 			</a>

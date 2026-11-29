@@ -31,8 +31,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 		const { level, originalName, digimon, baseItem } =
 			req.body as UpdateDigimonRequest;
 		// The digimon has no id, so the client sends its previous level to move it.
-		const originalLevel =
-			(req.body as UpdateDigimonRequest).originalLevel || level;
+		const originalLevel = (req.body as UpdateDigimonRequest).originalLevel || level;
 
 		if (!level || !digimon || !digimon.name || !originalName) {
 			return res
@@ -51,9 +50,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 		const ranked = JSON.parse(fileContent);
 
 		if (!ranked[originalLevel]) {
-			return res
-				.status(404)
-				.json({ error: `Level "${originalLevel}" not found` });
+			return res.status(404).json({ error: `Level "${originalLevel}" not found` });
 		}
 
 		if (!ranked[originalLevel][originalName]) {
@@ -65,11 +62,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 		const movingLevel = originalLevel !== level;
 		const renaming = originalName !== digimon.name;
 
-		if (
-			(movingLevel || renaming) &&
-			ranked[level] &&
-			ranked[level][digimon.name]
-		) {
+		if ((movingLevel || renaming) && ranked[level] && ranked[level][digimon.name]) {
 			return res.status(409).json({
 				error: `Digimon "${digimon.name}" already exists in level "${level}"`,
 			});
@@ -82,11 +75,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 
 		// The client may have edited a copy the mirroring has completed since:
 		// keep the relations it doesn't know about instead of dropping them.
-		const item = mergeItemRelations(
-			previousItem,
-			digimon,
-			baseItem
-		) as DigimonItem;
+		const item = mergeItemRelations(previousItem, digimon, baseItem) as DigimonItem;
 
 		if (movingLevel || renaming) {
 			delete ranked[originalLevel][originalName];

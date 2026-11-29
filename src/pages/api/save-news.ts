@@ -36,15 +36,16 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 		const sanitized = news.reduce((acc: Array<string | NewsItem>, item: any) => {
 			const name = sanitizeName(typeof item == 'string' ? item : item?.name);
 			if (!name) return acc;
-			const grid =
-				Array.isArray(item?.grid) ?
-					item.grid.map(sanitizeName).filter(Boolean)
-				:	[];
+			const grid = Array.isArray(item?.grid)
+				? item.grid.map(sanitizeName).filter(Boolean)
+				: [];
 			acc.push(grid.length ? { name, grid } : name);
 			return acc;
 		}, []);
 
-		const previous = fs.existsSync(newsPath) ? fs.readFileSync(newsPath, 'utf-8') : '';
+		const previous = fs.existsSync(newsPath)
+			? fs.readFileSync(newsPath, 'utf-8')
+			: '';
 		fs.writeFileSync(newsPath, formatJsonLike(sanitized, previous), 'utf-8');
 
 		// Send back thumbs so the page can tell which lines actually exist.

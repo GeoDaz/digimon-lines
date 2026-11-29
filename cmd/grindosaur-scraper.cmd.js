@@ -28,7 +28,10 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const clean = text => (text || '').replace(/\s+/g, ' ').trim();
 
 const fetchPage = async url => {
-	const cacheFile = path.join(CACHE_DIR, url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '_') + '.html');
+	const cacheFile = path.join(
+		CACHE_DIR,
+		url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '_') + '.html'
+	);
 	if (fs.existsSync(cacheFile)) return fs.readFileSync(cacheFile, 'utf-8');
 	for (let attempt = 1; attempt <= 3; attempt++) {
 		const html = execFileSync(
@@ -47,7 +50,10 @@ const fetchPage = async url => {
 			{ encoding: 'utf-8', maxBuffer: 50 * 1024 * 1024 }
 		);
 		await sleep(DELAY);
-		if (html.includes('<main') && !html.includes('Attention Required! | Cloudflare')) {
+		if (
+			html.includes('<main') &&
+			!html.includes('Attention Required! | Cloudflare')
+		) {
 			fs.mkdirSync(CACHE_DIR, { recursive: true });
 			fs.writeFileSync(cacheFile, html);
 			return html;
@@ -84,7 +90,9 @@ const genericTable = (table, skipColumns = []) => {
 	const kept = keep.filter(i => i !== false);
 	return {
 		columns: kept.map(i => columns[i]),
-		rows: tableRows(table).map(cells => kept.map(i => (cells[i] ? cellText(cells[i]) : ''))),
+		rows: tableRows(table).map(cells =>
+			kept.map(i => (cells[i] ? cellText(cells[i]) : ''))
+		),
 	};
 };
 
@@ -133,14 +141,19 @@ const parseStats = table => {
 	const columns = tableColumns(table).slice(1);
 	const rows = tableRows(table);
 	const hasMid = rows.some(cells => clean(cells[3]?.textContent));
-	const levels = hasMid ? ['Lv. 1', ...columns] : ['Lv. 1', columns[columns.length - 1]];
+	const levels = hasMid
+		? ['Lv. 1', ...columns]
+		: ['Lv. 1', columns[columns.length - 1]];
 	return {
 		levels,
 		rows: rows.map(cells => {
 			const values = [cells[1], cells[3], cells[4]]
 				.filter((cell, i) => hasMid || i !== 1)
 				.map(cell => {
-					const value = parseInt(clean(cell?.textContent).replace(/[^0-9-]/g, ''), 10);
+					const value = parseInt(
+						clean(cell?.textContent).replace(/[^0-9-]/g, ''),
+						10
+					);
 					return isNaN(value) ? null : value;
 				});
 			return { stat: clean(cells[0].textContent), values };
@@ -181,7 +194,10 @@ const parseDetails = html => {
 	const description = Array.from(main.querySelectorAll('h2')).find(
 		h2 => clean(h2.textContent) === 'In-game description'
 	);
-	if (description) details.description = clean(description.parentElement.querySelector('p')?.textContent);
+	if (description)
+		details.description = clean(
+			description.parentElement.querySelector('p')?.textContent
+		);
 
 	sections(main).forEach(({ h2, h3, table }) => {
 		const caption = clean(table.querySelector('caption')?.textContent);
@@ -190,7 +206,9 @@ const parseDetails = html => {
 		} else if (/Resistances$/.test(h2) && /Resistances$/.test(h3)) {
 			details.resistances.push({ title: h3, entries: parseResistances(table) });
 		} else if (/Type Effectiveness$/.test(h2)) {
-			details.effectiveness = parseTwoColumns(table).filter(row => row.label !== 'Type effectiveness chart');
+			details.effectiveness = parseTwoColumns(table).filter(
+				row => row.label !== 'Type effectiveness chart'
+			);
 		} else if (/Support Skill$/.test(h2)) {
 			details.supportSkills = tableRows(table).map(cells => ({
 				name: cellText(cells[0]),
@@ -215,7 +233,9 @@ const parseDetails = html => {
 				(groups[type] ??= []).push(row.filter((cell, i) => i !== typeIndex));
 			});
 			const columns = moves.columns.filter((column, i) => i !== typeIndex);
-			Object.entries(groups).forEach(([title, rows]) => details.skills.push({ title, columns, rows }));
+			Object.entries(groups).forEach(([title, rows]) =>
+				details.skills.push({ title, columns, rows })
+			);
 		}
 	});
 	dom.window.close();
@@ -227,14 +247,18 @@ const parseList = html => {
 	const table = Array.from(dom.window.document.querySelectorAll('main table')).find(
 		table => clean(table.querySelector('th')?.textContent) === 'No. #'
 	);
-	const columns = Array.from(table.querySelector('tr').querySelectorAll('th')).map(th => clean(th.textContent));
+	const columns = Array.from(table.querySelector('tr').querySelectorAll('th')).map(th =>
+		clean(th.textContent)
+	);
 	const list = Array.from(table.querySelectorAll('tbody tr'))
 		.map(tr => {
 			const cells = Array.from(tr.querySelectorAll('td'));
 			const link = tr.querySelector('a[href*="/digimon/"]');
 			if (!link || !/^\d+$/.test(clean(cells[0]?.textContent))) return null;
 			const row = {};
-			columns.forEach((column, i) => (row[column] = cells[i] ? cellText(cells[i]) : ''));
+			columns.forEach(
+				(column, i) => (row[column] = cells[i] ? cellText(cells[i]) : '')
+			);
 			return {
 				slug: slugOf(link.getAttribute('href')),
 				number: clean(cells[0].textContent),
@@ -249,7 +273,9 @@ const parseList = html => {
 };
 
 const imageKeys = () => {
-	const keys = new Set(fs.readdirSync(IMAGES_DIR).map(file => file.replace(/\.jpg$/, '')));
+	const keys = new Set(
+		fs.readdirSync(IMAGES_DIR).map(file => file.replace(/\.jpg$/, ''))
+	);
 	const dubNames = require('../public/json/dubnames.json');
 	const aliases = {};
 	Object.entries(dubNames).forEach(([japanese, dub]) => {
@@ -272,7 +298,16 @@ const LEVEL_NUMBERS = {
 	Ultra: 7,
 };
 
-const LEVEL_WORDS = ['in', 'tr', 'training', 'rookie', 'champion', 'ultimate', 'mega', 'ultra'];
+const LEVEL_WORDS = [
+	'in',
+	'tr',
+	'training',
+	'rookie',
+	'champion',
+	'ultimate',
+	'mega',
+	'ultra',
+];
 
 const MODE_ABBREVIATIONS = {
 	bm: ['burst_mode'],
@@ -331,14 +366,19 @@ const expandTokens = tokens => {
 		const options = [token, ...(MODE_ABBREVIATIONS[token] || [])];
 		if (/^black.+/.test(token)) options.push(`black_${token.slice(5)}`);
 		variants = variants.flatMap(variant =>
-			options.map(option => [...variant.slice(0, i), option, ...variant.slice(i + 1)])
+			options.map(option => [
+				...variant.slice(0, i),
+				option,
+				...variant.slice(i + 1),
+			])
 		);
 	});
 	return variants.map(variant => variant.join('_'));
 };
 
 const findImage = (name, slug, generation, { keys, aliases }) => {
-	if (IMAGE_OVERRIDES[slug] && keys.has(IMAGE_OVERRIDES[slug])) return IMAGE_OVERRIDES[slug];
+	if (IMAGE_OVERRIDES[slug] && keys.has(IMAGE_OVERRIDES[slug]))
+		return IMAGE_OVERRIDES[slug];
 	const words = name
 		.toLowerCase()
 		.replace(/x antibody/g, 'x_antibody')
@@ -380,13 +420,26 @@ const splitModes = (from, to, modes = []) => {
 };
 
 const LIST_FIELDS = {
-	dsts: { generation: 'Generation', attribute: 'Attribute', type: 'Type', personality: 'Base Perso.' },
-	dscs: { generation: 'Stage', attribute: 'Type', type: 'Attribute', memory: 'Memory Usage' },
+	dsts: {
+		generation: 'Generation',
+		attribute: 'Attribute',
+		type: 'Type',
+		personality: 'Base Perso.',
+	},
+	dscs: {
+		generation: 'Stage',
+		attribute: 'Type',
+		type: 'Attribute',
+		memory: 'Memory Usage',
+	},
 };
 
 const scrapeGame = async game => {
 	const slug = GAMES[game];
-	if (!slug) throw new Error(`Unknown game ${game}, expected one of ${Object.keys(GAMES).join(', ')}`);
+	if (!slug)
+		throw new Error(
+			`Unknown game ${game}, expected one of ${Object.keys(GAMES).join(', ')}`
+		);
 	const list = parseList(await fetchPage(`${BASE_URL}/${slug}/digimon`));
 	console.log(`${game}: ${list.length} digimon`);
 	const images = imageKeys();
@@ -401,7 +454,12 @@ const scrapeGame = async game => {
 		Object.entries(fields).forEach(([key, column]) => {
 			if (entry.row[column]) digimon[key] = entry.row[column];
 		});
-		const image = findImage(entry.name, entry.slug, entry.row[fields.generation], images);
+		const image = findImage(
+			entry.name,
+			entry.slug,
+			entry.row[fields.generation],
+			images
+		);
 		if (image) digimon.image = image;
 		else {
 			digimon.icon = entry.icon;
@@ -413,8 +471,14 @@ const scrapeGame = async game => {
 		if ((i + 1) % 25 === 0) console.log(`${game}: ${i + 1}/${list.length}`);
 	}
 	fs.mkdirSync(path.join(OUTPUT_DIR, game), { recursive: true });
-	fs.writeFileSync(path.join(OUTPUT_DIR, game, 'digimons.json'), JSON.stringify(digimons, null, '\t'));
-	fs.writeFileSync(path.join(OUTPUT_DIR, game, 'details.json'), JSON.stringify(details));
+	fs.writeFileSync(
+		path.join(OUTPUT_DIR, game, 'digimons.json'),
+		JSON.stringify(digimons, null, '\t')
+	);
+	fs.writeFileSync(
+		path.join(OUTPUT_DIR, game, 'details.json'),
+		JSON.stringify(details)
+	);
 	console.log(`${game}: done, ${missingImages.length} without local image`);
 	if (missingImages.length) console.log(missingImages.join(', '));
 };
@@ -423,17 +487,26 @@ const remapImages = game => {
 	const file = path.join(OUTPUT_DIR, game, 'digimons.json');
 	const images = imageKeys();
 	const missingImages = [];
-	const digimons = JSON.parse(fs.readFileSync(file, 'utf-8')).map(({ image, icon, ...digimon }) => {
-		const found = findImage(digimon.name, digimon.slug, digimon.generation, images);
-		const fallback = icon || `https://www.grindosaur.com/img/games/${GAMES[game]}/icons/${digimon.slug}-icon.png`;
-		if (!found) missingImages.push(digimon.name);
-		const { from, to, modes, ...rest } = digimon;
-		return {
-			...rest,
-			...(found ? { image: found } : { icon: fallback }),
-			...splitModes(from, to, modes),
-		};
-	});
+	const digimons = JSON.parse(fs.readFileSync(file, 'utf-8')).map(
+		({ image, icon, ...digimon }) => {
+			const found = findImage(
+				digimon.name,
+				digimon.slug,
+				digimon.generation,
+				images
+			);
+			const fallback =
+				icon ||
+				`https://www.grindosaur.com/img/games/${GAMES[game]}/icons/${digimon.slug}-icon.png`;
+			if (!found) missingImages.push(digimon.name);
+			const { from, to, modes, ...rest } = digimon;
+			return {
+				...rest,
+				...(found ? { image: found } : { icon: fallback }),
+				...splitModes(from, to, modes),
+			};
+		}
+	);
 	fs.writeFileSync(file, JSON.stringify(digimons, null, '	'));
 	console.log(`${game}: images remapped, ${missingImages.length} without local image`);
 	if (missingImages.length) console.log(missingImages.join(', '));
@@ -452,7 +525,10 @@ const FACT_SWAPS = {
 };
 
 const normalizeDetails = (game, details, digimon) => {
-	const facts = details.facts.map(fact => ({ ...fact, label: FACT_RENAMES[game][fact.label] || fact.label }));
+	const facts = details.facts.map(fact => ({
+		...fact,
+		label: FACT_RENAMES[game][fact.label] || fact.label,
+	}));
 	FACT_SWAPS[game].forEach(([first, second, field]) => {
 		const a = facts.findIndex(fact => fact.label === first);
 		const b = facts.findIndex(fact => fact.label === second);
@@ -465,9 +541,16 @@ const normalizeDetails = (game, details, digimon) => {
 const normalizeDetailsFile = game => {
 	const file = path.join(OUTPUT_DIR, game, 'details.json');
 	const details = JSON.parse(fs.readFileSync(file, 'utf-8'));
-	const digimons = JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, game, 'digimons.json'), 'utf-8'));
+	const digimons = JSON.parse(
+		fs.readFileSync(path.join(OUTPUT_DIR, game, 'digimons.json'), 'utf-8')
+	);
 	digimons.forEach(digimon => {
-		if (details[digimon.slug]) details[digimon.slug] = normalizeDetails(game, details[digimon.slug], digimon);
+		if (details[digimon.slug])
+			details[digimon.slug] = normalizeDetails(
+				game,
+				details[digimon.slug],
+				digimon
+			);
 	});
 	fs.writeFileSync(file, JSON.stringify(details));
 	console.log(`${game}: details normalized`);
@@ -479,13 +562,22 @@ const ICON_FIELDS = {
 };
 
 const downloadAttributeIcons = async game => {
-	const digimons = JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, game, 'digimons.json'), 'utf-8'));
+	const digimons = JSON.parse(
+		fs.readFileSync(path.join(OUTPUT_DIR, game, 'digimons.json'), 'utf-8')
+	);
 	const dir = path.join(ATTRIBUTES_DIR, game, 'attributes');
 	fs.mkdirSync(dir, { recursive: true });
 	const values = [
-		...new Set(ICON_FIELDS[game].flatMap(field => digimons.map(digimon => digimon[field])).filter(Boolean)),
+		...new Set(
+			ICON_FIELDS[game]
+				.flatMap(field => digimons.map(digimon => digimon[field]))
+				.filter(Boolean)
+		),
 	];
-	const sources = [GAMES[game], ...Object.values(GAMES).filter(slug => slug !== GAMES[game])];
+	const sources = [
+		GAMES[game],
+		...Object.values(GAMES).filter(slug => slug !== GAMES[game]),
+	];
 	for (const value of values) {
 		const key = attributeKey(value);
 		const file = path.join(dir, `${key}.png`);

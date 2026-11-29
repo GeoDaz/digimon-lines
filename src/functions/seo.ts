@@ -12,12 +12,14 @@ export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : 
 
 export const breadcrumbJsonLd = (crumbs: Crumb[]) => ({
 	'@type': 'BreadcrumbList',
-	itemListElement: [{ name: 'Digimon Lines', path: '/' }, ...crumbs].map((crumb, i) => ({
-		'@type': 'ListItem',
-		position: i + 1,
-		name: crumb.name,
-		item: absoluteUrl(crumb.path),
-	})),
+	itemListElement: [{ name: 'Digimon Lines', path: '/' }, ...crumbs].map(
+		(crumb, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			name: crumb.name,
+			item: absoluteUrl(crumb.path),
+		})
+	),
 });
 
 export const webPageJsonLd = (
@@ -53,9 +55,9 @@ export const graphJsonLd = (...nodes: object[]) => ({
 });
 
 export const listNames = (names: string[]) =>
-	names.length < 2 ?
-		names.join('')
-	:	`${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+	names.length < 2
+		? names.join('')
+		: `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
 export const fitText = (text: string, max = 160) =>
 	text.length <= max ? text : `${text.slice(0, max - 1).replace(/[\s,;:]+\S*$/, '')}…`;
@@ -66,12 +68,17 @@ export const withList = (prefix: string, names: string[], suffix: string, max = 
 		max
 	);
 
-export const fitSentences = (sentences: Array<string | false | null | undefined>, max = 160) =>
+export const fitSentences = (
+	sentences: Array<string | false | null | undefined>,
+	max = 160
+) =>
 	(sentences.filter(Boolean) as string[]).reduce(
 		(text, sentence) =>
-			!text ? fitText(sentence, max)
-			: `${text} ${sentence}`.length <= max ? `${text} ${sentence}`
-			: text,
+			!text
+				? fitText(sentence, max)
+				: `${text} ${sentence}`.length <= max
+					? `${text} ${sentence}`
+					: text,
 		''
 	);
 

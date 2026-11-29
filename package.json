@@ -21,6 +21,7 @@
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.20.14",
     "jsdom": "^22.1.0",
+    "oxfmt": "0.80.0",
     "oxlint": "1.94.0",
     "sharp": "^0.35.2",
     "supabase": "^2.114.0",
@@ -35,6 +36,8 @@
     "daemon": "next start",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",

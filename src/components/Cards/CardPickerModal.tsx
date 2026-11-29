@@ -37,8 +37,7 @@ const CardPickerModal: React.FC<Props> = ({
 
 	useEffect(() => {
 		if (!show || search) return;
-		game
-			.prepareSearch()
+		game.prepareSearch()
 			.then(run => setSearch({ run }))
 			.catch(() => setFailed(true));
 	}, [show, search, game]);
@@ -57,12 +56,12 @@ const CardPickerModal: React.FC<Props> = ({
 	const levelLabel = activeLevel ? levels?.[activeLevel] : undefined;
 	const results = useMemo(
 		() =>
-			search ?
-				search
-					.run(query.trim(), activeLevel || null)
-					.filter(card => !kind || card.kind === kind)
-					.filter(card => !color || card.colors.includes(color))
-			:	[],
+			search
+				? search
+						.run(query.trim(), activeLevel || null)
+						.filter(card => !kind || card.kind === kind)
+						.filter(card => !color || card.colors.includes(color))
+				: [],
 		[search, query, activeLevel, kind, color]
 	);
 	const resultsKey = `${query}|${activeLevel}|${kind}|${color}`;
@@ -150,16 +149,21 @@ const CardPickerModal: React.FC<Props> = ({
 					maxHeight={600}
 					onSelect={onSelectImage}
 				/>
-				{failed ?
+				{failed ? (
 					<Alert variant="danger">The card list could not be loaded.</Alert>
-				: !search ?
+				) : !search ? (
 					<Spinner animation="border" role="status" aria-label="Loading" />
-				: !results.length ?
+				) : !results.length ? (
 					<p className="text-secondary">No card found.</p>
-				:	<>
+				) : (
+					<>
 						{current && !query.trim() && (
 							<figure className="card-picker-current">
-								<CardImage src={current.src} name={current.title} lazy={false} />
+								<CardImage
+									src={current.src}
+									name={current.title}
+									lazy={false}
+								/>
 								<figcaption>
 									<small>Current card</small>
 									{current.title}
@@ -178,7 +182,11 @@ const CardPickerModal: React.FC<Props> = ({
 									onClick={() => onSelect(card)}
 									title={cardTitle(card)}
 								>
-									<CardImage src={card.thumbnail} name={card.name} code={card.code} />
+									<CardImage
+										src={card.thumbnail}
+										name={card.name}
+										code={card.code}
+									/>
 									<span>
 										{card.code || card.name}
 										{card.version && <small>{card.version}</small>}
@@ -191,7 +199,10 @@ const CardPickerModal: React.FC<Props> = ({
 								<Button
 									variant="outline-secondary"
 									onClick={() =>
-										setShown({ key: resultsKey, count: visible + PAGE_SIZE })
+										setShown({
+											key: resultsKey,
+											count: visible + PAGE_SIZE,
+										})
 									}
 								>
 									Show more ({results.length - visible} left)
@@ -199,7 +210,7 @@ const CardPickerModal: React.FC<Props> = ({
 							</div>
 						)}
 					</>
-				}
+				)}
 			</Modal.Body>
 			<Modal.Footer>
 				<Button variant="secondary" onClick={onClose}>

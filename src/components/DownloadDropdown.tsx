@@ -19,11 +19,13 @@ const DownloadDropdown: React.FC<{
 		id="download-line-options"
 		variant={error ? 'danger' : 'secondary'}
 		title={
-			loading ?
+			loading ? (
 				<Spinner animation="border" />
-			:	<span className="me-1">
+			) : (
+				<span className="me-1">
 					<Icon name="download me-2" /> Save
 				</span>
+			)
 		}
 	>
 		{children}

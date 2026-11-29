@@ -47,7 +47,9 @@ const packDigimons = (
 	digimons: GameDigimon[],
 	generations: string[]
 ): PackedDigimon[] => {
-	const indexes = Object.fromEntries(digimons.map((digimon, index) => [digimon.slug, index]));
+	const indexes = Object.fromEntries(
+		digimons.map((digimon, index) => [digimon.slug, index])
+	);
 	const packRelations = (slugs: string[]) => slugs.map(slug => indexes[slug] ?? slug);
 	return digimons.map(digimon => {
 		const packed: PackedDigimon = [
@@ -78,7 +80,20 @@ const unpackDigimons = (
 			typeof relation === 'number' ? packed[relation][0] : relation
 		);
 	return packed.map(
-		([slug, number, name, generation, attribute, type, extra, image, modes, from, to, icon]) => {
+		([
+			slug,
+			number,
+			name,
+			generation,
+			attribute,
+			type,
+			extra,
+			image,
+			modes,
+			from,
+			to,
+			icon,
+		]) => {
 			const digimon: GameDigimon = {
 				slug,
 				number,
@@ -243,7 +258,10 @@ const PageGame: React.FC<Props> = ({ game, generations, packed, aliases }) => {
 
 	const hasFilters = !!search || !!generation || !!attribute || !!type;
 	const counts = game.generations
-		.map(name => ({ name, count: digimons.filter(d => d.generation === name).length }))
+		.map(name => ({
+			name,
+			count: digimons.filter(d => d.generation === name).length,
+		}))
 		.filter(item => item.count);
 	const columns = [
 		game.labels.attribute.toLowerCase(),
@@ -284,12 +302,12 @@ const PageGame: React.FC<Props> = ({ game, generations, packed, aliases }) => {
 				))}
 			</nav>
 			<p className="game-intro">
-				This {game.title} evolution chart lists all {digimons.length} Digimon of the
-				game by {game.labels.generation.toLowerCase()}:{' '}
+				This {game.title} evolution chart lists all {digimons.length} Digimon of
+				the game by {game.labels.generation.toLowerCase()}:{' '}
 				{listNames(counts.map(item => `${item.name} (${item.count})`))}. For each
 				Digimon, the table shows its {listNames(columns)}, and every Digimon it
-				digivolves from and into. Search or filter the list, then open a Digimon for
-				its evolution conditions, stats, resistances and skills.
+				digivolves from and into. Search or filter the list, then open a Digimon
+				for its evolution conditions, stats, resistances and skills.
 			</p>
 			<div className="evolution-filters">
 				<SearchBar
@@ -322,13 +340,17 @@ const PageGame: React.FC<Props> = ({ game, generations, packed, aliases }) => {
 					/>
 				)}
 				{hasFilters && (
-					<button type="button" className="filter-reset" onClick={withoutTarget(resetFilters)}>
+					<button
+						type="button"
+						className="filter-reset"
+						onClick={withoutTarget(resetFilters)}
+					>
 						<Icon name="x" /> Clear filters
 					</button>
 				)}
 				<span className="filter-count">{filtered.length}&nbsp;Digimon</span>
 			</div>
-			{sections.length ?
+			{sections.length ? (
 				<div className="table-responsive">
 					<table className="table evolution-table">
 						<thead>
@@ -385,7 +407,9 @@ const PageGame: React.FC<Props> = ({ game, generations, packed, aliases }) => {
 						))}
 					</table>
 				</div>
-			:	<p>No Digimon found.</p>}
+			) : (
+				<p>No Digimon found.</p>
+			)}
 			{!!selected && (
 				<GameDigimonModal
 					digimon={selected}
@@ -519,17 +543,19 @@ const EvolutionRow = React.memo(function EvolutionRow({
 				</button>
 			</td>
 			<td className="cell-attribute">
-				{revealed ?
+				{revealed ? (
 					<AttributeIcon attribute={digimon.attribute} />
-				:	digimon.attribute}
+				) : (
+					digimon.attribute
+				)}
 			</td>
-			{game.typeIcons ?
+			{game.typeIcons ? (
 				<td className="cell-attribute">
-					{revealed ?
-						<AttributeIcon attribute={digimon.type} />
-					:	digimon.type}
+					{revealed ? <AttributeIcon attribute={digimon.type} /> : digimon.type}
 				</td>
-			:	<td>{digimon.type}</td>}
+			) : (
+				<td>{digimon.type}</td>
+			)}
 			{!!game.extra && <td>{digimon[game.extra.key] as string}</td>}
 			<RelationsCell
 				slugs={digimon.modes}
@@ -565,7 +591,7 @@ const RelationsCell = ({
 	onNavigate: (slug: string) => void;
 }) => (
 	<td>
-		{slugs.length ?
+		{slugs.length ? (
 			<div className="relation-tiles">
 				{slugs.map(slug => (
 					<a
@@ -576,13 +602,15 @@ const RelationsCell = ({
 							onNavigate(slug);
 						}}
 					>
-						{revealed && bySlug[slug] ?
+						{revealed && bySlug[slug] ? (
 							<GameDigimonImg digimon={bySlug[slug]} />
-						:	bySlug[slug]?.name || slug}
+						) : (
+							bySlug[slug]?.name || slug
+						)}
 					</a>
 				))}
 			</div>
-		:	null}
+		) : null}
 	</td>
 );
 

@@ -11,12 +11,13 @@ const PageYugiohCards: React.FC = () => (
 		metaimg="yugioh-cards.jpg"
 	>
 		<p className="card-maker-intro">
-			Pick your cards, choose a background, then download the picture. Click a slot to
-			search a card by name, alternative arts included.
+			Pick your cards, choose a background, then download the picture. Click a slot
+			to search a card by name, alternative arts included.
 		</p>
 		<CardLineMaker game={YUGIOH_GAME} />
 		<p className="card-maker-credits">
-			Yu-Gi-Oh! card images © Studio Dice / SHUEISHA, TV TOKYO, KONAMI, provided through{' '}
+			Yu-Gi-Oh! card images © Studio Dice / SHUEISHA, TV TOKYO, KONAMI, provided
+			through{' '}
 			<a href="https://www.masterduelmeta.com" target="_blank" rel="noreferrer">
 				Master Duel Meta
 			</a>

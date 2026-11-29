@@ -55,7 +55,8 @@ export const getDigimonIndex = (): DigimonIndex =>
 
 const getRanked = () => require('../../public/json/digimons/ranked.json');
 
-export const getItemIndex = (): ItemIndex => (itemIndex ??= flattenDigimonItems(getRanked()));
+export const getItemIndex = (): ItemIndex =>
+	(itemIndex ??= flattenDigimonItems(getRanked()));
 
 export const getItemLevelIndex = (): StringObject =>
 	(itemLevelIndex ??= getDigimonItemLevels(getRanked()));
@@ -85,7 +86,10 @@ export const digimonLabel = (name: string): string => {
 	const url = getDigimonIndex()[name]?.url;
 	if (url && /wikimon\.net\//.test(url)) {
 		try {
-			const title = decodeURIComponent(url.split('/').pop() || '').replace(/_/g, ' ');
+			const title = decodeURIComponent(url.split('/').pop() || '').replace(
+				/_/g,
+				' '
+			);
 			if (title) return title;
 		} catch {}
 	}
@@ -127,12 +131,16 @@ export const resolveRelated = (
 ): Array<string | LineRelation> | undefined => {
 	if (!related) return related;
 	const redirects: StringObject = require('../../redirects.json');
-	const appmons = new Set(thumbsToNames(require('../../public/json/appmons/_index.json')));
+	const appmons = new Set(
+		thumbsToNames(require('../../public/json/appmons/_index.json'))
+	);
 	const lines = getLineByDigimon();
 	const exists = (type: string, name: string) =>
-		type === 'appmons' ? appmons.has(name)
-		: type === 'lines' ? lines[name] === name || !!redirects[name]
-		: true;
+		type === 'appmons'
+			? appmons.has(name)
+			: type === 'lines'
+				? lines[name] === name || !!redirects[name]
+				: true;
 	return related.reduce(
 		(acc, relation) => {
 			const item = typeof relation === 'string' ? { name: relation } : relation;
@@ -142,7 +150,10 @@ export const resolveRelated = (
 				return acc;
 			}
 			const target = type === 'lines' ? lines[item.name] : undefined;
-			if (target && !acc.some(r => (typeof r === 'string' ? r : r.name) === target)) {
+			if (
+				target &&
+				!acc.some(r => (typeof r === 'string' ? r : r.name) === target)
+			) {
 				acc.push({ ...item, name: target, for: item.for || item.name });
 			}
 			return acc;
@@ -163,10 +174,9 @@ const resolveGroupPoint = (point: GroupPoint | null): GroupPoint | null => {
 
 export const resolveGroup = (group: Group): Group => ({
 	...group,
-	main:
-		Array.isArray(group.main) ?
-			group.main.map(point => resolveGroupPoint(point) as GroupPoint)
-		:	Object.fromEntries(
+	main: Array.isArray(group.main)
+		? group.main.map(point => resolveGroupPoint(point) as GroupPoint)
+		: Object.fromEntries(
 				Object.entries(group.main).map(([key, points]) => [
 					key,
 					points.map(resolveGroupPoint),
@@ -178,17 +188,17 @@ export const resolveGroup = (group: Group): Group => ({
 });
 
 const relationNames = (item?: DigimonItem): string[] =>
-	item ?
-		[
-			...(item.variants || []),
-			...(item.modes || []),
-			...(item.x || []),
-			...(item.armors || []),
-			...(item.from || []),
-			...(item.fusionFrom || []),
-			...(item.to || []),
-		]
-	:	[];
+	item
+		? [
+				...(item.variants || []),
+				...(item.modes || []),
+				...(item.x || []),
+				...(item.armors || []),
+				...(item.from || []),
+				...(item.fusionFrom || []),
+				...(item.to || []),
+			]
+		: [];
 
 export const getLineDigimonProps = (names: string[]) => {
 	const digimons = getDigimonIndex();
@@ -197,7 +207,11 @@ export const getLineDigimonProps = (names: string[]) => {
 	const scope = new Set(names);
 	names.forEach(name => relationNames(items[name]).forEach(n => scope.add(n)));
 	const pick = <T>(source: { [name: string]: T }) =>
-		Object.fromEntries(Array.from(scope).filter(name => source[name]).map(n => [n, source[n]]));
+		Object.fromEntries(
+			Array.from(scope)
+				.filter(name => source[name])
+				.map(n => [n, source[n]])
+		);
 	const dubNames: StringObject = getDubNamesFor(names);
 	return {
 		digimons: pick(digimons),
@@ -205,7 +219,9 @@ export const getLineDigimonProps = (names: string[]) => {
 		itemLevels: pick(itemLevels),
 		levels: getRankedLevels(),
 		dubNames: Object.fromEntries(
-			Object.entries(dubNames).filter(([key, value]) => scope.has(key) || scope.has(value))
+			Object.entries(dubNames).filter(
+				([key, value]) => scope.has(key) || scope.has(value)
+			)
 		),
 	};
 };
@@ -228,7 +244,9 @@ export const buildLineSummary = (
 	const depth = Math.max(lineLevels.length, ...line.columns.map(row => row.length));
 	const levelNames: string[] = [];
 	for (let i = 0; i < depth; i++) {
-		levelNames[i] = lineLevels[i] ? levelLabel(lineLevels[i]) : levelNames[i - 1] || 'Other';
+		levelNames[i] = lineLevels[i]
+			? levelLabel(lineLevels[i])
+			: levelNames[i - 1] || 'Other';
 	}
 	const seen = new Set<string>();
 	const levels: SummaryLevel[] = [];
@@ -243,9 +261,11 @@ export const buildLineSummary = (
 			members.push({
 				name: point.name,
 				label:
-					dub && !label.includes('(') && dub.toLowerCase() !== label.toLowerCase() ?
-						`${label} (${dub})`
-					:	label,
+					dub &&
+					!label.includes('(') &&
+					dub.toLowerCase() !== label.toLowerCase()
+						? `${label} (${dub})`
+						: label,
 				game: gameIndex[point.name] || null,
 			});
 		});

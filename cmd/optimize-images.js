@@ -143,9 +143,8 @@ function fmtMB(bytes) {
 	console.log(`Erreurs : ${errored}`);
 	console.log(`Poids total images : ${fmtMB(before)} -> ${fmtMB(after)}`);
 	console.log(
-		`Économie : ${fmtMB(before - after)} (-${(
-			(1 - after / before) *
-			100
-		).toFixed(0)}%)`
+		`Économie : ${fmtMB(before - after)} (-${((1 - after / before) * 100).toFixed(
+			0
+		)}%)`
 	);
 })();

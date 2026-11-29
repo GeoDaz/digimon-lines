@@ -37,8 +37,9 @@ export const isTrustedImageUrl = (image?: string): boolean => {
 		if (protocol !== 'https:') return false;
 		const host = hostname.toLowerCase();
 		return (
-			TRUSTED_IMAGE_HOSTS.some(trusted => host === trusted || host.endsWith(`.${trusted}`)) ||
-			host.split('.').some(label => WIKI_LABEL.test(label))
+			TRUSTED_IMAGE_HOSTS.some(
+				trusted => host === trusted || host.endsWith(`.${trusted}`)
+			) || host.split('.').some(label => WIKI_LABEL.test(label))
 		);
 	} catch {
 		return false;
@@ -88,9 +89,9 @@ const imgPathByLicence: Record<string, CallableFunction> = {
 	pokemon: (name: string) =>
 		`https://www.coupcritique.fr/images/pokemons/${formatPokemonFileName(name)}.png`,
 	yugioh: (name: string) =>
-		/^[0-9a-f]{24}$/.test(name) ?
-			`/api/yugioh-card/${name}/w260`
-		:	`/api/yugioh-card/name/${encodeURIComponent(name)}`,
+		/^[0-9a-f]{24}$/.test(name)
+			? `/api/yugioh-card/${name}/w260`
+			: `/api/yugioh-card/name/${encodeURIComponent(name)}`,
 };
 
 export default imgPathByLicence;

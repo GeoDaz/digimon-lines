@@ -106,28 +106,30 @@ const describeLine = (summary: Summary, isVb: boolean, typeTitle: string) => {
 	const first = levels[0];
 	const last = levels[levels.length - 1];
 	const aliasText = summary.aliases.length ? ` (${summary.aliases.join(', ')})` : '';
-	const heading =
-		isVb ? `${summary.title} ${typeTitle} evolutions` : `${summary.title} evolution line`;
-	const metatitle =
-		isVb ?
-			`${summary.title} (${typeTitle}) evolution chart`
-		:	`${summary.title} evolution line${aliasText}`;
+	const heading = isVb
+		? `${summary.title} ${typeTitle} evolutions`
+		: `${summary.title} evolution line`;
+	const metatitle = isVb
+		? `${summary.title} (${typeTitle}) evolution chart`
+		: `${summary.title} evolution line${aliasText}`;
 	if (!first) return { heading, metatitle, intro: '', description: '' };
 	const range =
-		first === last ?
-			`at the ${first.level} level`
-		:	`from ${first.level} (${listUpTo(levelLabels(first), 50)}) to ${last.level} (${listUpTo(levelLabels(last), 50)})`;
-	const hasGames = summary.levels.some(level => level.members.some(member => member.game));
+		first === last
+			? `at the ${first.level} level`
+			: `from ${first.level} (${listUpTo(levelLabels(first), 50)}) to ${last.level} (${listUpTo(levelLabels(last), 50)})`;
+	const hasGames = summary.levels.some(level =>
+		level.members.some(member => member.game)
+	);
 	const intro = [
-		isVb ?
-			`The ${summary.title} ${typeTitle} features ${count} Digimon, ${range}.`
-		:	`The ${summary.title} evolution line${aliasText} gathers ${count} Digimon of the same species, ${range}.`,
-		summary.evolutions.length ?
-			`It covers ${summary.evolutions.length} digivolution paths, detailed level by level below.`
-		:	'',
-		hasGames ?
-			'Linked names lead to their evolutions, stats and skills in Digimon Story games.'
-		:	'',
+		isVb
+			? `The ${summary.title} ${typeTitle} features ${count} Digimon, ${range}.`
+			: `The ${summary.title} evolution line${aliasText} gathers ${count} Digimon of the same species, ${range}.`,
+		summary.evolutions.length
+			? `It covers ${summary.evolutions.length} digivolution paths, detailed level by level below.`
+			: '',
+		hasGames
+			? 'Linked names lead to their evolutions, stats and skills in Digimon Story games.'
+			: '',
 	]
 		.filter(Boolean)
 		.join(' ');
@@ -160,8 +162,9 @@ export const PageLine: React.FC<Props> = ({ ssr = defaultObject, type = LINE }) 
 	const title = summary?.title || line?.title || nameCap;
 	const texts = summary ? describeLine(summary, isVb, typeTitle) : null;
 	const path = `/${type}/${name}`;
-	const parent =
-		isVb ? { name: 'Virtual Pets', path: '/vbs' } : { name: 'Evolution lines', path: '/lines' };
+	const parent = isVb
+		? { name: 'Virtual Pets', path: '/vbs' }
+		: { name: 'Evolution lines', path: '/lines' };
 	const jsonLd =
 		summary &&
 		texts &&
@@ -175,18 +178,20 @@ export const PageLine: React.FC<Props> = ({ ssr = defaultObject, type = LINE }) 
 	return (
 		<Layout
 			title={
-				isVb ?
+				isVb ? (
 					<>
 						{typeTitle} for {title}
 					</>
-				:	<>{title} evolution line</>
+				) : (
+					<>{title} evolution line</>
+				)
 			}
 			metatitle={texts?.metatitle || `${nameCap} ${typeTitle}`}
 			metadescription={metadescription}
 			metaimg={`digimon/${ssr.image || name}.jpg`}
 		>
 			{!!jsonLd && <JsonLd data={jsonLd} />}
-			{line ?
+			{line ? (
 				<>
 					<LineViewer
 						line={line}
@@ -203,11 +208,17 @@ export const PageLine: React.FC<Props> = ({ ssr = defaultObject, type = LINE }) 
 					/>
 					<CommentLink />
 				</>
-			:	<p>Line not found</p>}
+			) : (
+				<p>Line not found</p>
+			)}
 			<LineNav prev={prev} next={next} type={type} />
 			<RelatedLines related={line?.related} />
 			{!!line && !!summary && !!texts && (
-				<LineSummary summary={summary} heading={texts.heading} intro={texts.intro} />
+				<LineSummary
+					summary={summary}
+					heading={texts.heading}
+					intro={texts.intro}
+				/>
 			)}
 		</Layout>
 	);
@@ -246,8 +257,9 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 	const lines = thumbsToNames(require('../../../public/json/lines/_index.json'));
 	const fusions = thumbsToNames(require('../../../public/json/lines/_fusion.json'));
 	const names = lineToArray(line || undefined);
-	const search: Search | null =
-		IS_DEV ? getDubbedSearchList(getDirPaths('images/digimon'), getDubNames()) : null;
+	const search: Search | null = IS_DEV
+		? getDubbedSearchList(getDirPaths('images/digimon'), getDubNames())
+		: null;
 
 	let prev = null;
 	let next = null;

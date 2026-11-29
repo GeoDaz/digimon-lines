@@ -61,7 +61,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 
 		fs.writeFileSync(filePath, JSON.stringify(ranked, null, 4), 'utf-8');
 
-		return res.status(200).json({ success: true, level, order: Object.keys(reordered) });
+		return res
+			.status(200)
+			.json({ success: true, level, order: Object.keys(reordered) });
 	} catch (error) {
 		console.error('Error reordering digimons:', error);
 		return res.status(500).json({ error: 'Failed to reorder digimons' });

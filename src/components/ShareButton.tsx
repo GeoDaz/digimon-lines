@@ -34,7 +34,11 @@ const ShareButton: React.FC<Props> = ({
 		const shared = url || window.location.href;
 		if (navigator.share) {
 			try {
-				await navigator.share({ title: title || document.title, text, url: shared });
+				await navigator.share({
+					title: title || document.title,
+					text,
+					url: shared,
+				});
 			} catch {
 				// user cancelled or share failed, ignore
 			}

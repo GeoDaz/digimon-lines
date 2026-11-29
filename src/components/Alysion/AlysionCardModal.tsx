@@ -22,11 +22,13 @@ const Effect: React.FC<{ title: string; text?: string }> = ({ title, text }) => 
 			<h4>{title}</h4>
 			<p>
 				{text.split(/(\[[^\]]+\]|＜[^＞]+＞|<[^>]+>)/).map((part, index) =>
-					/^(\[.*\]|＜.*＞|<.*>)$/.test(part) ?
+					/^(\[.*\]|＜.*＞|<.*>)$/.test(part) ? (
 						<span key={index} className="alysion-effect-tag">
 							{part.slice(1, -1)}
 						</span>
-					:	<React.Fragment key={index}>{part}</React.Fragment>
+					) : (
+						<React.Fragment key={index}>{part}</React.Fragment>
+					)
 				)}
 			</p>
 		</div>
@@ -40,7 +42,9 @@ interface Props {
 }
 
 const AlysionCardModal: React.FC<Props> = ({ card, show, onHide }) => {
-	const [details, setDetails] = useState<AlysionCardDetails | null | undefined>(undefined);
+	const [details, setDetails] = useState<AlysionCardDetails | null | undefined>(
+		undefined
+	);
 
 	useEffect(() => {
 		if (!show || details !== undefined) return;
@@ -50,19 +54,31 @@ const AlysionCardModal: React.FC<Props> = ({ card, show, onHide }) => {
 	}, [show, details, card.id]);
 
 	const stats: Array<{ label: string; value: string }> = [];
-	if (details?.cost !== undefined) stats.push({ label: card.type === 'O' ? 'Use cost' : 'Play cost', value: String(details.cost) });
+	if (details?.cost !== undefined)
+		stats.push({
+			label: card.type === 'O' ? 'Use cost' : 'Play cost',
+			value: String(details.cost),
+		});
 	if (details?.dp !== undefined) {
 		stats.push({ label: 'DP', value: details.dp.toLocaleString('en-US') });
 	}
 	for (const [color, level, cost] of details?.digivolve || []) {
 		stats.push({
 			label: 'Digivolve',
-			value: [String(cost), level && `from Lv.${level}`, color].filter(Boolean).join(' '),
+			value: [String(cost), level && `from Lv.${level}`, color]
+				.filter(Boolean)
+				.join(' '),
 		});
 	}
 
 	return (
-		<Modal show={show} onHide={onHide} size="lg" centered className="alysion-card-modal">
+		<Modal
+			show={show}
+			onHide={onHide}
+			size="lg"
+			centered
+			className="alysion-card-modal"
+		>
 			<Modal.Header closeButton>
 				<Modal.Title>
 					{card.name} <small>{card.id}</small>
@@ -100,16 +116,27 @@ const AlysionCardModal: React.FC<Props> = ({ card, show, onHide }) => {
 									Restricted to 1
 								</Badge>
 							)}
-							{card.count > 0 && <span className="badge alysion-qty-badge">Qty {card.count}</span>}
+							{card.count > 0 && (
+								<span className="badge alysion-qty-badge">
+									Qty {card.count}
+								</span>
+							)}
 						</div>
-						{details === undefined ?
-							<Spinner animation="border" role="status" aria-label="Loading" />
-						: details === null ?
+						{details === undefined ? (
+							<Spinner
+								animation="border"
+								role="status"
+								aria-label="Loading"
+							/>
+						) : details === null ? (
 							<p className="text-secondary">
 								The details of this card are not available yet.
 							</p>
-						:	<>
-								{(details.form || details.attribute || details.traits) && (
+						) : (
+							<>
+								{(details.form ||
+									details.attribute ||
+									details.traits) && (
 									<p className="alysion-card-modal-traits">
 										{[details.form, details.attribute, details.traits]
 											.filter(Boolean)
@@ -127,10 +154,13 @@ const AlysionCardModal: React.FC<Props> = ({ card, show, onHide }) => {
 									</dl>
 								)}
 								<Effect title="Effect" text={details.effect} />
-								<Effect title="Inherited effect" text={details.inherited} />
+								<Effect
+									title="Inherited effect"
+									text={details.inherited}
+								/>
 								<Effect title="Security effect" text={details.security} />
 							</>
-						}
+						)}
 					</div>
 				</div>
 			</Modal.Body>

@@ -43,7 +43,11 @@ const writeJson = (
 	const inlined = inlineJson(value, previous);
 	if (inlined !== null) {
 		// Primitives and inlined objects always fit, arrays have to be short enough.
-		if (!value || typeof value != 'object' || column + inlined.length <= PRINT_WIDTH) {
+		if (
+			!value ||
+			typeof value != 'object' ||
+			column + inlined.length <= PRINT_WIDTH
+		) {
 			return inlined;
 		}
 	}

@@ -44,11 +44,15 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
 			dir,
 			`${sanitizedName}.json`
 		);
-		const previous = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : '';
+		const previous = fs.existsSync(filePath)
+			? fs.readFileSync(filePath, 'utf-8')
+			: '';
 
 		if (type === GROUP) {
 			if (!previous) {
-				return res.status(404).json({ error: `Group "${sanitizedName}" not found` });
+				return res
+					.status(404)
+					.json({ error: `Group "${sanitizedName}" not found` });
 			}
 			const group = { ...JSON.parse(previous), grid: line };
 			fs.writeFileSync(filePath, formatJsonLike(group, previous), 'utf-8');

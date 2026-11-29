@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Antivirus = ({color = '#fff'}: {color: string}) => (
+const Antivirus = ({ color = '#fff' }: { color: string }) => (
 	<svg viewBox="0 0 32 38" xmlns="http://www.w3.org/2000/svg">
 		<g>
 			<path

@@ -213,14 +213,24 @@ const PageAlysionBuilder: React.FC = () => {
 		[entries, pool]
 	);
 	const shownColors = colors ?? suggestColors(cards);
-	const shownCover = cover && entries.some(([id]) => id === cover) ? cover : suggestCover(cards);
+	const shownCover =
+		cover && entries.some(([id]) => id === cover) ? cover : suggestCover(cards);
 
 	const levelApplies = !type || type === 'D';
 	const poolList = useMemo(() => (pool ? Array.from(pool.values()) : []), [pool]);
 	const results = useMemo(
 		() =>
-			searchDcgCards(poolList, query.trim(), levelApplies ? level || null : null, pairs, Infinity)
-				.filter(card => !type || card.type === type || (type === 'D' && card.type === 'E'))
+			searchDcgCards(
+				poolList,
+				query.trim(),
+				levelApplies ? level || null : null,
+				pairs,
+				Infinity
+			)
+				.filter(
+					card =>
+						!type || card.type === type || (type === 'D' && card.type === 'E')
+				)
 				.filter(card => !color || card.colors.includes(color))
 				.slice(0, RESULTS),
 		[poolList, query, type, level, levelApplies, color, pairs]
@@ -257,9 +267,11 @@ const PageAlysionBuilder: React.FC = () => {
 	const toggleColor = (value: string) => {
 		const current = shownColors;
 		setColors(
-			current.includes(value) ? current.filter(item => item !== value)
-			: current.length < 3 ? [...current, value]
-			: current
+			current.includes(value)
+				? current.filter(item => item !== value)
+				: current.length < 3
+					? [...current, value]
+					: current
 		);
 	};
 
@@ -297,7 +309,9 @@ const PageAlysionBuilder: React.FC = () => {
 		} catch (error) {
 			console.error('Failed to save the deck:', error);
 			addToast(
-				error instanceof Error && error.message ? error.message : 'Failed to save the deck',
+				error instanceof Error && error.message
+					? error.message
+					: 'Failed to save the deck',
 				'danger'
 			);
 		} finally {
@@ -306,7 +320,8 @@ const PageAlysionBuilder: React.FC = () => {
 	};
 
 	const handleDelete = async () => {
-		if (!deckId || !window.confirm('Delete this deck? This cannot be undone.')) return;
+		if (!deckId || !window.confirm('Delete this deck? This cannot be undone.'))
+			return;
 		try {
 			await deleteCommunityDeck(deckId);
 			setDraftReady(false);
@@ -371,18 +386,20 @@ const PageAlysionBuilder: React.FC = () => {
 		>
 			{(poolFailed || loadingDeck) && (
 				<div className="mb-3">
-					{poolFailed ?
+					{poolFailed ? (
 						<Alert variant="danger">The card list could not be loaded.</Alert>
-					:	<Spinner animation="border" role="status" aria-label="Loading" />}
+					) : (
+						<Spinner animation="border" role="status" aria-label="Loading" />
+					)}
 				</div>
 			)}
 
 			{restored && (
 				<Alert variant="info" className="alysion-draft-alert">
 					<span>
-						{restored.origin ?
-							`Copy of ${restored.origin} loaded. Edit it, then save it to keep it.`
-						:	'Your unsaved changes were restored.'}
+						{restored.origin
+							? `Copy of ${restored.origin} loaded. Edit it, then save it to keep it.`
+							: 'Your unsaved changes were restored.'}
 					</span>
 					<Button size="sm" variant="outline-light" onClick={discardDraft}>
 						{restored.origin ? 'Start from scratch' : 'Discard them'}
@@ -438,7 +455,14 @@ const PageAlysionBuilder: React.FC = () => {
 							min={0}
 							max={9999}
 							value={wins}
-							onChange={e => setWins(Math.max(0, Math.min(9999, Number(e.target.value) || 0)))}
+							onChange={e =>
+								setWins(
+									Math.max(
+										0,
+										Math.min(9999, Number(e.target.value) || 0)
+									)
+								)
+							}
 						/>
 					</Form.Group>
 					<Form.Group controlId="deck-losses">
@@ -449,7 +473,12 @@ const PageAlysionBuilder: React.FC = () => {
 							max={9999}
 							value={losses}
 							onChange={e =>
-								setLosses(Math.max(0, Math.min(9999, Number(e.target.value) || 0)))
+								setLosses(
+									Math.max(
+										0,
+										Math.min(9999, Number(e.target.value) || 0)
+									)
+								)
 							}
 						/>
 					</Form.Group>
@@ -464,8 +493,8 @@ const PageAlysionBuilder: React.FC = () => {
 					</Form.Group>
 				</div>
 				<Form.Text className="d-block mt-2">
-					Your record is shown as declared: the site cannot check it. You can find
-					it in the game, under Player Info then Log.
+					Your record is shown as declared: the site cannot check it. You can
+					find it in the game, under Player Info then Log.
 				</Form.Text>
 				<div className="alysion-builder-save">
 					<Form.Check
@@ -480,11 +509,16 @@ const PageAlysionBuilder: React.FC = () => {
 							<Icon name="trash" /> Delete
 						</Button>
 					)}
-					{user ?
+					{user ? (
 						<Button onClick={handleSave} disabled={saving || !pool}>
-							<Icon name="floppy" /> {saving ? 'Saving...' : 'Save the deck'}
+							<Icon name="floppy" />{' '}
+							{saving ? 'Saving...' : 'Save the deck'}
 						</Button>
-					:	<span className="text-secondary">Sign in to save and share your deck.</span>}
+					) : (
+						<span className="text-secondary">
+							Sign in to save and share your deck.
+						</span>
+					)}
 				</div>
 			</section>
 
@@ -511,18 +545,21 @@ const PageAlysionBuilder: React.FC = () => {
 						<Button
 							size="sm"
 							variant="outline-danger"
-							onClick={() => setEntries(prev => prev.filter(([id]) => pool?.has(id)))}
+							onClick={() =>
+								setEntries(prev => prev.filter(([id]) => pool?.has(id)))
+							}
 						>
 							Remove them
 						</Button>
 					</Alert>
 				)}
-				{cards.length ?
+				{cards.length ? (
 					<AlysionDecklist cards={cards} renderActions={renderActions} />
-				:	<p className="text-secondary mb-0">
+				) : (
+					<p className="text-secondary mb-0">
 						Add cards from the search below, or paste a list.
 					</p>
-				}
+				)}
 			</section>
 
 			<section className="alysion-panel">
@@ -578,16 +615,24 @@ const PageAlysionBuilder: React.FC = () => {
 							title={`Add ${card.name} (${card.id})`}
 						>
 							<span className="alysion-card-media">
-								<CardImage src={cardImageUrl(card.id)} name={card.name} code={card.id} />
+								<CardImage
+									src={cardImageUrl(card.id)}
+									name={card.name}
+									code={card.id}
+								/>
 								{countOf(card.id) > 0 && (
-									<span className="alysion-card-count">×{countOf(card.id)}</span>
+									<span className="alysion-card-count">
+										×{countOf(card.id)}
+									</span>
 								)}
 							</span>
 							<span>
 								{card.name}
 								<small>
 									{card.id}
-									{card.level > 0 && CARD_LEVELS[card.level] && ` · ${CARD_LEVELS[card.level]}`}
+									{card.level > 0 &&
+										CARD_LEVELS[card.level] &&
+										` · ${CARD_LEVELS[card.level]}`}
 								</small>
 							</span>
 						</button>
@@ -602,7 +647,11 @@ const PageAlysionBuilder: React.FC = () => {
 						placeholder={'4 BT1-010 Agumon\n4 ST1-03\n...'}
 						onChange={e => setPaste(e.target.value)}
 					/>
-					<Button className="mt-2" variant="outline-primary" onClick={handleImport}>
+					<Button
+						className="mt-2"
+						variant="outline-primary"
+						onClick={handleImport}
+					>
 						<Icon name="box-arrow-in-down" /> Replace the deck with this list
 					</Button>
 				</details>

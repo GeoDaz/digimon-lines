@@ -37,13 +37,15 @@ const GameDigimonModal: React.FC<Props> = ({
 			</Modal.Title>
 		</Modal.Header>
 		<Modal.Body>
-			{loading ?
+			{loading ? (
 				<div className="text-center p-4">
 					<Spinner animation="border" />
 				</div>
-			: !details ?
+			) : !details ? (
 				<p className="cell-empty">No data for this Digimon.</p>
-			:	<GameDigimonDetailsGrid details={details} scale={scale} />}
+			) : (
+				<GameDigimonDetailsGrid details={details} scale={scale} />
+			)}
 		</Modal.Body>
 		{!!href && (
 			<Modal.Footer>

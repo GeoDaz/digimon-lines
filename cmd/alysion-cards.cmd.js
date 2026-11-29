@@ -6,12 +6,26 @@ const TAKAOTAKU =
 const ALYSIONMETA = 'https://alysionmeta.com/api/cards';
 const DIGIMONCARDIO = 'https://digimoncard.io/api-public/search?n=';
 const TYPES = { D: 'Digimon', E: 'Digi-Egg', T: 'Tamer', O: 'Option' };
-const TYPE_CODES = { Digimon: 'D', 'Digi-Egg': 'E', Digiegg: 'E', Tamer: 'T', Option: 'O' };
+const TYPE_CODES = {
+	Digimon: 'D',
+	'Digi-Egg': 'E',
+	Digiegg: 'E',
+	Tamer: 'T',
+	Option: 'O',
+};
 const CARDS = path.join(__dirname, '..', 'public', 'json', 'dcg', 'cards.json');
 const DEST = path.join(__dirname, '..', 'public', 'json', 'alysion', 'cards.json');
 const GAME8_LIST = 'https://game8.jp/digimonalysion/727885';
-const GAME8_DEST = path.join(__dirname, '..', 'src', 'json', 'alysion', 'game8-images.json');
-const GAME8_ROW = /data-src='(https:\/\/img\.game8\.jp\/[^']+)'[\s\S]{0,600}?>(BD\d)-0?(\d{2}) /g;
+const GAME8_DEST = path.join(
+	__dirname,
+	'..',
+	'src',
+	'json',
+	'alysion',
+	'game8-images.json'
+);
+const GAME8_ROW =
+	/data-src='(https:\/\/img\.game8\.jp\/[^']+)'[\s\S]{0,600}?>(BD\d)-0?(\d{2}) /g;
 
 const POOL_ID =
 	/^(BT[1-4]-\d{3}|ST[1-6]-\d{2}|P-0(0[1-9]|1\d|2[0-7])|BD0[1-4]-\d{2}|SD0[12]-\d{2})$/;
@@ -19,7 +33,9 @@ const POOL_ID =
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const get = async url => {
-	const response = await fetch(url, { headers: { 'User-Agent': 'DigimonLinesCardList/1.0' } });
+	const response = await fetch(url, {
+		headers: { 'User-Agent': 'DigimonLinesCardList/1.0' },
+	});
 	if (!response.ok) throw new Error(`${url}: ${response.status}`);
 	return response.json();
 };
@@ -60,9 +76,9 @@ const fromAlysionMeta = card => ({
 	attribute: value(card.attribute),
 	traits: value(card.type),
 	effect: value(card.effect),
-	...(card.category === 'Digimon' ?
-		{ inherited: value(card.inherited_effect) }
-	:	{ security: value(card.inherited_effect) }),
+	...(card.category === 'Digimon'
+		? { inherited: value(card.inherited_effect) }
+		: { security: value(card.inherited_effect) }),
 });
 
 const INHERITED_PREFIX = /^Inherited Effect\s*/i;
@@ -78,19 +94,26 @@ const fromDigimonCardIo = card => {
 		dp: number(card.dp),
 		cost: number(card.play_cost),
 		digivolve:
-			cost !== undefined ?
-				[[value(card.evolution_color) ?? null, number(card.evolution_level) ?? null, cost]]
-			:	[],
+			cost !== undefined
+				? [
+						[
+							value(card.evolution_color) ?? null,
+							number(card.evolution_level) ?? null,
+							cost,
+						],
+					]
+				: [],
 		form: value(card.form),
 		attribute: value(card.attribute),
-		traits: [card.digi_type, card.digi_type2, card.digi_type3, card.digi_type4]
-			.map(value)
-			.filter(Boolean)
-			.join('/') || undefined,
+		traits:
+			[card.digi_type, card.digi_type2, card.digi_type3, card.digi_type4]
+				.map(value)
+				.filter(Boolean)
+				.join('/') || undefined,
 		effect: mainIsInherited ? undefined : main,
-		...(isDigimon ?
-			{ inherited: mainIsInherited ? main.replace(INHERITED_PREFIX, '') : source }
-		:	{ security: source }),
+		...(isDigimon
+			? { inherited: mainIsInherited ? main.replace(INHERITED_PREFIX, '') : source }
+			: { security: source }),
 	};
 };
 
@@ -99,7 +122,9 @@ const textLength = card => `${card.main_effect || ''}${card.source_effect || ''}
 const normalize = name => (name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const searchDigimonCardIo = async query => {
-	const results = await get(`${DIGIMONCARDIO}${encodeURIComponent(query)}`).catch(() => []);
+	const results = await get(`${DIGIMONCARDIO}${encodeURIComponent(query)}`).catch(
+		() => []
+	);
 	return Array.isArray(results) ? results : [];
 };
 
@@ -138,7 +163,9 @@ const withType = (row, entry) => {
 };
 
 const main = async () => {
-	const pool = JSON.parse(fs.readFileSync(CARDS, 'utf8')).filter(row => POOL_ID.test(row[0]));
+	const pool = JSON.parse(fs.readFileSync(CARDS, 'utf8')).filter(row =>
+		POOL_ID.test(row[0])
+	);
 
 	const paper = new Map();
 	for (const card of await get(TAKAOTAKU)) {
@@ -186,7 +213,9 @@ const main = async () => {
 };
 
 const game8Images = async () => {
-	const response = await fetch(GAME8_LIST, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+	const response = await fetch(GAME8_LIST, {
+		headers: { 'User-Agent': 'Mozilla/5.0' },
+	});
 	if (!response.ok) throw new Error(`${GAME8_LIST}: ${response.status}`);
 	const html = await response.text();
 	const images = {};

@@ -16,7 +16,7 @@ const ItemIcons: React.FC<Props> = ({ icons, className }) => {
 	return (
 		<span className={makeClassName('item-icons', className)}>
 			{icons.map(({ label, src }) =>
-				src ?
+				src ? (
 					// Le span porte la ref attendue par l'OverlayTrigger.
 					<Popup
 						key={label}
@@ -34,7 +34,9 @@ const ItemIcons: React.FC<Props> = ({ icons, className }) => {
 					>
 						<span>{label}</span>
 					</Popup>
-				:	<span key={label}>{label}</span>
+				) : (
+					<span key={label}>{label}</span>
+				)
 			)}
 		</span>
 	);

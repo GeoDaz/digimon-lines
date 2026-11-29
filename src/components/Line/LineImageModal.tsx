@@ -45,10 +45,11 @@ const LineImageModal: React.FC<Props> = ({
 	const activeName = currentName || name;
 	const isOriginal = activeName === name;
 	const dubName = dubNames[activeName];
-	const dataKey =
-		data[activeName] ? activeName
-		: dubName && data[dubName] ? dubName
-		: activeName;
+	const dataKey = data[activeName]
+		? activeName
+		: dubName && data[dubName]
+			? dubName
+			: activeName;
 	const item = itemMap[activeName] || items[activeName];
 	const itemLevel = levelMap[activeName] || itemLevels[activeName];
 	const datum: Digimon | undefined =

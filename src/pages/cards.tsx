@@ -16,7 +16,8 @@ const PageCards: React.FC = () => (
 		</p>
 		<CardLineMaker game={DIGIMON_GAME} />
 		<p className="card-maker-credits">
-			Digimon Card Game card images © Bandai. Fan-made tool, not affiliated with Bandai.
+			Digimon Card Game card images © Bandai. Fan-made tool, not affiliated with
+			Bandai.
 		</p>
 	</Layout>
 );

@@ -28,7 +28,9 @@ const ToastStack: React.FC = () => {
 					<Toast.Body className="d-flex align-items-center gap-2 text-white">
 						<Icon name={iconByVariant[toast.variant]} />
 						{toast.message}
-						{!!toast.href && <Icon name="box-arrow-up-right" className="ms-1" />}
+						{!!toast.href && (
+							<Icon name="box-arrow-up-right" className="ms-1" />
+						)}
 					</Toast.Body>
 				);
 				return (
@@ -39,7 +41,7 @@ const ToastStack: React.FC = () => {
 						autohide
 						delay={toast.href ? 8000 : 4000}
 					>
-						{toast.href ?
+						{toast.href ? (
 							// Le lien porte le corps du toast, pas le toast entier :
 							// la croix de fermeture doit rester cliquable pour elle-même.
 							<Link
@@ -49,7 +51,9 @@ const ToastStack: React.FC = () => {
 							>
 								{body}
 							</Link>
-						:	body}
+						) : (
+							body
+						)}
 					</Toast>
 				);
 			})}

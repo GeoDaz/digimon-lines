@@ -131,9 +131,9 @@ const DigimonFinder: React.FC<Props> = ({
 			submit();
 		} else if (visible > 0) {
 			setSelection(
-				e.key === 'ArrowDown' ?
-					(selection + 1) % visible
-				:	(selection - 1 + visible) % visible
+				e.key === 'ArrowDown'
+					? (selection + 1) % visible
+					: (selection - 1 + visible) % visible
 			);
 		}
 	};

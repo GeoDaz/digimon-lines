@@ -57,7 +57,8 @@ const useDragAutoScroll = () => {
 			} else {
 				const size = axis === 'x' ? window.innerWidth : window.innerHeight;
 				const delta = edgeDelta(pos, 0, size);
-				if (delta) window.scrollBy(axis === 'x' ? delta : 0, axis === 'y' ? delta : 0);
+				if (delta)
+					window.scrollBy(axis === 'x' ? delta : 0, axis === 'y' ? delta : 0);
 			}
 		};
 

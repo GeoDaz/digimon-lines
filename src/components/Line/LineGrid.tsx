@@ -97,9 +97,9 @@ const LineGrid: React.FC<GridProps> = ({ line, handleUpdate }) => {
 
 	const setOver = (axis: ReorderAxis, index: number) => {
 		setReorder(current =>
-			current && current.axis === axis && current.over !== index ?
-				{ ...current, over: index }
-			:	current
+			current && current.axis === axis && current.over !== index
+				? { ...current, over: index }
+				: current
 		);
 	};
 
@@ -218,9 +218,9 @@ const LineGrid: React.FC<GridProps> = ({ line, handleUpdate }) => {
 				<LinePointSettings
 					show={!!edition}
 					point={
-						edition ?
-							(line.columns[edition[0]][edition[1]] as LinePoint)
-						:	undefined
+						edition
+							? (line.columns[edition[0]][edition[1]] as LinePoint)
+							: undefined
 					}
 					coord={edition}
 					handleClose={() => edit(undefined)}
@@ -287,14 +287,14 @@ const LineRow: React.FC<RowProps> = ({ column, x, y, nested }) => {
 					'drop-target'
 			)}
 			onDragOver={
-				reorderable && handleAxisDragOver ?
-					e => handleAxisDragOver(e, 'column', x)
-				:	undefined
+				reorderable && handleAxisDragOver
+					? e => handleAxisDragOver(e, 'column', x)
+					: undefined
 			}
 			onDrop={
-				reorderable && handleAxisDrop ?
-					e => handleAxisDrop(e, 'column', x)
-				:	undefined
+				reorderable && handleAxisDrop
+					? e => handleAxisDrop(e, 'column', x)
+					: undefined
 			}
 		>
 			{!!handleEdit && (

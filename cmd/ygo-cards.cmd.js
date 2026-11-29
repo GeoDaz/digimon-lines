@@ -5,7 +5,16 @@ const API = 'https://www.masterduelmeta.com/api/v1/cards';
 const FIELDS = '_id,name,type,monsterType,alternateArt';
 const LIMIT = 3000;
 const DEST = path.join(__dirname, '..', 'public', 'json', 'ygo', 'cards.json');
-const EXTRA_FRAMES = ['Link', 'Xyz', 'Synchro', 'Fusion', 'Ritual', 'Pendulum', 'Token', 'Normal'];
+const EXTRA_FRAMES = [
+	'Link',
+	'Xyz',
+	'Synchro',
+	'Fusion',
+	'Ritual',
+	'Pendulum',
+	'Token',
+	'Normal',
+];
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -18,9 +27,12 @@ const frame = card => {
 const main = async () => {
 	const cards = [];
 	for (let page = 1; ; page++) {
-		const response = await fetch(`${API}?limit=${LIMIT}&page=${page}&fields=${FIELDS}`, {
-			headers: { 'User-Agent': 'DigimonLinesCardList/1.0' },
-		});
+		const response = await fetch(
+			`${API}?limit=${LIMIT}&page=${page}&fields=${FIELDS}`,
+			{
+				headers: { 'User-Agent': 'DigimonLinesCardList/1.0' },
+			}
+		);
 		if (!response.ok) throw new Error(`Page ${page}: ${response.status}`);
 		const list = await response.json();
 		cards.push(...list);
