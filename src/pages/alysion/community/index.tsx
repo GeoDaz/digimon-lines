@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Button, Form, InputGroup, Nav, Spinner } from 'react-bootstrap';
 import Layout from '@/components/Layout';
+import TcgNav from '@/components/Alysion/TcgNav';
 import Link from '@/components/Link';
 import Icon from '@/components/Icon';
 import CardImage from '@/components/Cards/CardImage';
@@ -130,14 +131,12 @@ const PageAlysionCommunity: React.FC = () => {
 			metadescription="Decks built and shared by Digimon Alysion players, with their declared ranked results."
 			metaimg="alysion.jpg"
 		>
+			<TcgNav />
 			<div className="alysion-community-head">
 				<p className="alysion-intro mb-0">
 					Decks built and shared by players. Records are declared by their
 					authors and cannot be checked by the site.
 				</p>
-				<Link href="/alysion/builder" className="btn btn-primary">
-					<Icon name="plus-lg" /> Create a deck
-				</Link>
 			</div>
 
 			<section className="alysion-panel">

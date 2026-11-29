@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Alert, Spinner } from 'react-bootstrap';
 import Layout from '@/components/Layout';
+import TcgNav from '@/components/Alysion/TcgNav';
 import Link from '@/components/Link';
 import Icon from '@/components/Icon';
 import LikeHeart from '@/components/Account/LikeHeart';
@@ -72,6 +73,7 @@ const PageCommunityDeck: React.FC = () => {
 			metadescription="A Digimon Alysion deck shared by the community."
 			metaimg="alysion.jpg"
 		>
+			<TcgNav />
 			{loading ? (
 				<Spinner animation="border" role="status" aria-label="Loading" />
 			) : failed ? (

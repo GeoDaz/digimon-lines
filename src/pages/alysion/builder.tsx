@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Alert, Button, Form, InputGroup, Spinner } from 'react-bootstrap';
 import Layout from '@/components/Layout';
+import TcgNav from '@/components/Alysion/TcgNav';
 import Link from '@/components/Link';
 import Icon from '@/components/Icon';
 import CardImage from '@/components/Cards/CardImage';
@@ -384,6 +385,7 @@ const PageAlysionBuilder: React.FC = () => {
 			metadescription="Build a Digimon Alysion deck, check the deck rules and share it with the community."
 			metaimg="alysion.jpg"
 		>
+			<TcgNav />
 			{(poolFailed || loadingDeck) && (
 				<div className="mb-3">
 					{poolFailed ? (

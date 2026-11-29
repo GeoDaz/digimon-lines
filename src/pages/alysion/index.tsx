@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { GetStaticProps } from 'next';
 import { Button, Modal } from 'react-bootstrap';
 import Layout from '@/components/Layout';
+import TcgNav from '@/components/Alysion/TcgNav';
 import Link from '@/components/Link';
 import Icon from '@/components/Icon';
 import AlysionColors from '@/components/Alysion/AlysionColors';
@@ -52,6 +53,7 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 			metadescription="The strongest decks of Digimon Alysion, the Digimon Card Game app, ranked by tier with full decklists, key cards and strategy."
 			metaimg="alysion.jpg"
 		>
+			<TcgNav />
 			<p className="alysion-intro">
 				The best decks of the Digimon Alysion app, with full decklists to build
 				your own. Alysion just launched, so this tier list comes from early player
@@ -59,12 +61,6 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 				{formatDate(updated)}.
 			</p>
 			<div className="alysion-links">
-				<Link href="/alysion/community" className="btn btn-primary">
-					<Icon name="people-fill" /> Community decks
-				</Link>
-				<Link href="/alysion/builder" className="btn btn-outline-light">
-					<Icon name="plus-lg" /> Create your deck
-				</Link>
 				<Button variant="outline-warning" onClick={() => setShowRestricted(true)}>
 					<Icon name="slash-circle" /> Restricted cards
 				</Button>

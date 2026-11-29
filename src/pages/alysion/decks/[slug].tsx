@@ -2,6 +2,7 @@ import React from 'react';
 import { GetStaticPaths, GetStaticProps } from 'next';
 import { Badge } from 'react-bootstrap';
 import Layout from '@/components/Layout';
+import TcgNav from '@/components/Alysion/TcgNav';
 import Link from '@/components/Link';
 import Icon from '@/components/Icon';
 import AlysionColors from '@/components/Alysion/AlysionColors';
@@ -46,6 +47,7 @@ const PageAlysionDeck: React.FC<Props> = ({ deck }) => (
 		metadescription={`${deck.name} decklist for Digimon Alysion (${TIER_LABELS[deck.tier]}): ${deck.summary}`}
 		metaimg={cardImageUrl(deck.keyCards[0].id)}
 	>
+		<TcgNav />
 		<section className="alysion-panel">
 			<div className="alysion-deck-head">
 				<Badge
