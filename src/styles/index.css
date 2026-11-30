@@ -337,7 +337,7 @@ h2 {
 
 .navbar > .container-fluid {
 	--bs-gutter-x: 1.5em;
-	gap: 1em;
+	gap: 0 1em;
 }
 
 .navbar.navbar-dark {
@@ -4688,4 +4688,13 @@ button.alysion-card-media:focus-visible img {
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
 	color: var(--bs-gray-500);
+}
+
+.navbar .licence-nav-measure {
+	position: absolute;
+	top: 0;
+	left: 0;
+	flex-direction: row;
+	visibility: hidden;
+	pointer-events: none;
 }

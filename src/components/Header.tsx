@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
 import Link from '@/components/Link';
@@ -7,6 +7,8 @@ import Icon from './Icon';
 import { DISCORD_URL } from '@/consts/env';
 import AuthMenu from './Account/AuthMenu';
 import LicenceSwitcher from './LicenceSwitcher';
+import useCompactNav from '@/hooks/useCompactNav';
+import { makeClassName } from '@/functions';
 import {
 	getLicence,
 	isLicenceKey,
@@ -48,19 +50,23 @@ const Header: React.FC = () => {
 	const path = asPath.split(/[?#]/)[0];
 	const licence = getLicence(useLicence(pathname));
 	const [expanded, setExpanded] = useState(false);
+	const containerRef = useRef<HTMLDivElement>(null);
+	const measureRef = useRef<HTMLDivElement>(null);
+	const compact = useCompactNav(containerRef, measureRef, licence.key);
+	const fallback = compact === null;
 
-	useEffect(() => setExpanded(false), [path]);
+	useEffect(() => setExpanded(false), [path, compact]);
 
 	return (
 		<header className="sticky-top">
 			<Navbar
 				bg="dark"
 				variant="dark"
-				expand={licence.expand}
+				expand={fallback ? licence.expand : !compact}
 				expanded={expanded}
 				onToggle={setExpanded}
 			>
-				<Container fluid className="justify-content-start">
+				<Container ref={containerRef} fluid className="justify-content-start">
 					<Navbar.Brand as={Link} href="/lines" className="header-logo">
 						<Image
 							src="/images/icon.png"
@@ -82,9 +88,21 @@ const Header: React.FC = () => {
 					)}
 					<Navbar.Collapse
 						id="licence-nav"
-						className={`order-last order-${licence.expand}-0`}
+						className={
+							fallback ? `order-last order-${licence.expand}-0`
+							: compact ?
+								'order-last'
+							:	undefined
+						}
 					>
-						<Nav className={`licence-nav d-none d-${licence.expand}-flex`}>
+						<Nav
+							className={makeClassName(
+								'licence-nav',
+								fallback ? `d-none d-${licence.expand}-flex`
+								: compact ? 'd-none'
+								: undefined
+							)}
+						>
 							{licence.items.map(item =>
 								item.items ?
 									<NavDropdown
@@ -107,7 +125,14 @@ const Header: React.FC = () => {
 								:	<NavLink key={item.href} item={item} path={path} />
 							)}
 						</Nav>
-						<div className={`licence-panel d-${licence.expand}-none`}>
+						<div
+							className={makeClassName(
+								'licence-panel',
+								fallback ? `d-${licence.expand}-none`
+								: !compact ? 'd-none'
+								: undefined
+							)}
+						>
 							<Nav className="licence-panel-links">
 								{licence.items
 									.filter(item => !item.items)
@@ -142,7 +167,24 @@ const Header: React.FC = () => {
 								))}
 						</div>
 					</Navbar.Collapse>
-					<div className="d-flex align-items-center gap-3 gap-max-xs-2 ms-auto">
+					<div
+						ref={measureRef}
+						className="navbar-nav licence-nav licence-nav-measure"
+						aria-hidden
+					>
+						{licence.items.map(item => (
+							<span
+								key={item.label}
+								className={makeClassName(
+									'nav-link',
+									item.items && 'dropdown-toggle'
+								)}
+							>
+								{item.label}
+							</span>
+						))}
+					</div>
+					<div className="header-actions d-flex align-items-center gap-3 gap-max-xs-2 ms-auto">
 						<AuthMenu />
 						<Link
 							className="btn btn-outline-primary text-nowrap"
