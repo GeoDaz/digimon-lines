@@ -4652,9 +4652,16 @@ button.alysion-card-media:focus-visible img {
 }
 
 .navbar .licence-panel-links {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-	gap: 0.25em;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 0.25em 0.75em;
+}
+
+.navbar .licence-panel-links .nav-link {
+	max-width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
 }
 
 .navbar .licence-panel .nav-link {
