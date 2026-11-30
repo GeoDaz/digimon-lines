@@ -48,8 +48,23 @@ import {
 	readDraft,
 	writeDraft,
 } from '@/functions/alysionDraft';
+import { AlysionCardDetails, loadAlysionDetails } from '@/functions/alysionDetails';
 
 const RESULTS = 60;
+
+const normalizeText = (value: string) =>
+	value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+const searchTerms = (query: string) => normalizeText(query).split(/\s+/).filter(Boolean);
+
+const effectMatches = (card: AlysionCardDetails | undefined, terms: string[]) => {
+	if (!card) return false;
+	const text = normalizeText(
+		[card.effect, card.inherited, card.security].filter(Boolean).join(' ')
+	);
+	return terms.every(term => text.includes(term));
+};
+
 const TYPES: Record<string, string> = { D: 'Digimon', T: 'Tamer', O: 'Option' };
 
 const PageAlysionBuilder: React.FC = () => {
@@ -60,6 +75,7 @@ const PageAlysionBuilder: React.FC = () => {
 
 	const [pool, setPool] = useState<Map<string, DcgCard> | null>(null);
 	const [pairs, setPairs] = useState<NamePairs>([]);
+	const [details, setDetails] = useState<Record<string, AlysionCardDetails>>({});
 	const [poolFailed, setPoolFailed] = useState(false);
 	const [loadingDeck, setLoadingDeck] = useState(false);
 	const [notFound, setNotFound] = useState(false);
@@ -120,6 +136,9 @@ const PageAlysionBuilder: React.FC = () => {
 			.then(setPool)
 			.catch(() => setPoolFailed(true));
 		loadNamePairs().then(setPairs);
+		loadAlysionDetails()
+			.then(setDetails)
+			.catch(() => setDetails({}));
 	}, []);
 
 	useEffect(() => {
@@ -226,23 +245,31 @@ const PageAlysionBuilder: React.FC = () => {
 
 	const levelApplies = !type || type === 'D';
 	const poolList = useMemo(() => (pool ? Array.from(pool.values()) : []), [pool]);
-	const results = useMemo(
-		() =>
-			searchDcgCards(
-				poolList,
-				query.trim(),
-				levelApplies ? level || null : null,
-				pairs,
-				Infinity
+	const results = useMemo(() => {
+		const activeLevel = levelApplies ? level || null : null;
+		const found = searchDcgCards(
+			poolList,
+			query.trim(),
+			activeLevel,
+			pairs,
+			Infinity
+		);
+		const terms = searchTerms(query);
+		if (terms.length) {
+			const seen = new Set(found.map(card => card.id));
+			for (const card of poolList) {
+				if (seen.has(card.id)) continue;
+				if (activeLevel && card.level !== activeLevel) continue;
+				if (effectMatches(details[card.id], terms)) found.push(card);
+			}
+		}
+		return found
+			.filter(
+				card => !type || card.type === type || (type === 'D' && card.type === 'E')
 			)
-				.filter(
-					card =>
-						!type || card.type === type || (type === 'D' && card.type === 'E')
-				)
-				.filter(card => !color || card.colors.includes(color))
-				.slice(0, RESULTS),
-		[poolList, query, type, level, levelApplies, color, pairs]
-	);
+			.filter(card => !color || card.colors.includes(color))
+			.slice(0, RESULTS);
+	}, [poolList, query, type, level, levelApplies, color, pairs, details]);
 
 	const countOf = (id: string) => entries.find(([entryId]) => entryId === id)?.[1] || 0;
 
@@ -593,7 +620,7 @@ const PageAlysionBuilder: React.FC = () => {
 						<Form.Control
 							type="search"
 							value={query}
-							placeholder="Search a card name, number (BT1-084) or trait"
+							placeholder="Search a card name, number (BT1-084), trait or effect"
 							onChange={e => setQuery(e.target.value)}
 						/>
 						<InputGroup.Text>
