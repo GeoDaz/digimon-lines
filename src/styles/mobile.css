@@ -31,7 +31,7 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-width: 44px;
+		/* min-width: 44px; */
 		min-height: 44px;
 		padding-top: 0;
 		padding-bottom: 0;
@@ -48,9 +48,9 @@
 	.navbar .btn {
 		padding-top: calc(var(--bs-btn-padding-x) / 1.5);
 		padding-bottom: calc(var(--bs-btn-padding-x) / 1.5);
-		padding-left: calc(var(--bs-btn-padding-x) / 3);
-		padding-right: calc(var(--bs-btn-padding-x) / 3);
-		min-width: 44px;
+		/* padding-left: calc(var(--bs-btn-padding-x) / 3); */
+		/* padding-right: calc(var(--bs-btn-padding-x) / 3); */
+		/* min-width: 44px; */
 	}
 
 	.line-grid .btn:not(.btn-sm):not(.btn-link),
