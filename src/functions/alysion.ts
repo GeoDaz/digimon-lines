@@ -8,7 +8,13 @@ import {
 } from '@/functions/alysionCards';
 
 export type { AlysionCard } from '@/functions/alysionCards';
-export { CARD_SECTIONS, decklistText, TIER_LABELS } from '@/functions/alysionCards';
+export {
+	CARD_SECTIONS,
+	decklistText,
+	formatAlysionDate,
+	placeLabel,
+	TIER_LABELS,
+} from '@/functions/alysionCards';
 
 type CardRow = [string, string, number, string[], DcgCardType, string?];
 type Entry = DeckEntry;
@@ -51,6 +57,53 @@ export interface AlysionDeck extends Omit<
 
 const loadRaw = (): { updated: string; decks: RawDeck[] } =>
 	require('../../public/json/alysion/decks.json');
+
+interface RawResult {
+	place: number;
+	player: string;
+	record?: string;
+	name: string;
+	colors: string[];
+	cover: string;
+	deck?: string;
+	eggs?: Entry[];
+	main: Entry[];
+}
+
+interface RawEvent {
+	slug: string;
+	name: string;
+	date: string;
+	players: number;
+	rounds: number;
+	source: string;
+	format: string;
+	results: RawResult[];
+}
+
+export interface AlysionTournamentResult {
+	slug: string;
+	place: number;
+	player: string;
+	record: string | null;
+	name: string;
+	colors: string[];
+	cover: string;
+	coverName: string;
+	deck: string | null;
+}
+
+export interface AlysionTournament extends Omit<RawEvent, 'results'> {
+	results: AlysionTournamentResult[];
+}
+
+export interface AlysionTournamentDeck extends AlysionTournamentResult {
+	event: Omit<RawEvent, 'results'>;
+	cards: AlysionCard[];
+}
+
+const loadEvents = (): RawEvent[] =>
+	require('../../public/json/alysion/tournaments.json').events;
 
 const loadCards = (): Map<string, CardRow> =>
 	new Map(
@@ -119,4 +172,54 @@ export const getAlysionDeck = (slug: string): AlysionDeck | null => {
 		),
 		cards: list,
 	};
+};
+
+const toResult = (
+	cards: Map<string, CardRow>,
+	eventSlug: string,
+	result: RawResult,
+	index: number
+): AlysionTournamentResult => ({
+	slug: `${eventSlug}-${index + 1}`,
+	place: result.place,
+	player: result.player,
+	record: result.record || null,
+	name: result.name,
+	colors: result.colors,
+	cover: result.cover,
+	coverName: cards.get(result.cover)?.[1] || result.name,
+	deck: result.deck || null,
+});
+
+export const getAlysionTournaments = (): AlysionTournament[] => {
+	const cards = loadCards();
+	return loadEvents().map(({ results, ...event }) => ({
+		...event,
+		results: results.map((result, index) =>
+			toResult(cards, event.slug, result, index)
+		),
+	}));
+};
+
+export const getAlysionTournamentSlugs = () =>
+	getAlysionTournaments().flatMap(event => event.results.map(result => result.slug));
+
+export const getAlysionTournamentDeck = (slug: string): AlysionTournamentDeck | null => {
+	const cards = loadCards();
+	for (const event of loadEvents()) {
+		const index = event.results.findIndex(
+			(_result, position) => `${event.slug}-${position + 1}` === slug
+		);
+		if (index < 0) continue;
+		const result = event.results[index];
+		const { results: _results, ...info } = event;
+		return {
+			...toResult(cards, event.slug, result, index),
+			event: info,
+			cards: [...(result.eggs || []), ...result.main]
+				.map(entry => toCard(cards, entry))
+				.sort(compareCards),
+		};
+	}
+	return null;
 };
