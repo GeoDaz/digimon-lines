@@ -32,7 +32,7 @@ const useCompactNav = (
 			const gap = parseFloat(style.columnGap) || 0;
 			const needed = fixed.reduce(
 				(sum, element) => sum + outerWidth(element) + gap,
-				measure.getBoundingClientRect().width
+				measure.scrollWidth
 			);
 			setCompact(Math.ceil(needed) > available);
 		};
