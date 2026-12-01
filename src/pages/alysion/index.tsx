@@ -11,15 +11,20 @@ import { cardImageUrl } from '@/functions/dcgCards';
 import {
 	AlysionCard,
 	AlysionDeckSummary,
+	AlysionTournament,
+	formatAlysionDate,
 	getAlysionDeckSummaries,
 	getAlysionRestricted,
+	getAlysionTournaments,
 	getAlysionUpdated,
+	placeLabel,
 	TIER_LABELS,
 } from '@/functions/alysion';
 
 interface Props {
 	decks: AlysionDeckSummary[];
 	restricted: AlysionCard[];
+	tournaments: AlysionTournament[];
 	updated: string;
 }
 
@@ -27,19 +32,12 @@ export const getStaticProps: GetStaticProps<Props> = async () => ({
 	props: {
 		decks: getAlysionDeckSummaries(),
 		restricted: getAlysionRestricted(),
+		tournaments: getAlysionTournaments(),
 		updated: getAlysionUpdated(),
 	},
 });
 
-const formatDate = (date: string) =>
-	new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
-		day: 'numeric',
-		month: 'long',
-		year: 'numeric',
-		timeZone: 'UTC',
-	});
-
-const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
+const PageAlysion: React.FC<Props> = ({ decks, restricted, tournaments, updated }) => {
 	const [showRestricted, setShowRestricted] = useState(false);
 	const tiers = decks
 		.map(deck => deck.tier)
@@ -56,9 +54,9 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 			<TcgNav />
 			<p className="alysion-intro">
 				The best decks of the Digimon Alysion app, with full decklists to build
-				your own. Alysion just launched, so this tier list comes from early player
-				guides, not from tournament results yet: expect it to move. Last update:{' '}
-				{formatDate(updated)}.
+				your own. This tier list follows player guides like Game8 and the first
+				community tournaments: Alysion just launched, so expect it to move. Last
+				update: {formatAlysionDate(updated)}.
 			</p>
 			<div className="alysion-links">
 				<Button
@@ -134,6 +132,52 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 					</div>
 				</section>
 			))}
+			{tournaments.length > 0 && (
+				<section className="alysion-panel">
+					<h2 className="alysion-section-title">Recent tournaments</h2>
+					{tournaments.map(event => (
+						<div key={event.slug} className="alysion-event">
+							<h3 className="alysion-event-title">{event.name}</h3>
+							<p className="alysion-event-meta">
+								{formatAlysionDate(event.date)} · {event.players} players
+								· {event.rounds} rounds · {event.format} ·{' '}
+								<a
+									href={event.source}
+									target="_blank"
+									rel="noopener noreferrer nofollow"
+								>
+									Standings
+								</a>
+							</p>
+							<div className="alysion-deck-grid">
+								{event.results.map(result => (
+									<Link
+										key={result.slug}
+										href={`/alysion/tournaments/${result.slug}`}
+										className="alysion-deck-tile"
+									>
+										<span className="alysion-deck-tile-covers">
+											<CardImage
+												src={cardImageUrl(result.cover)}
+												name={result.coverName}
+												code={result.cover}
+											/>
+										</span>
+										<span className="alysion-deck-tile-name">
+											{result.name}
+										</span>
+										<span className="alysion-deck-tile-meta">
+											<AlysionColors colors={result.colors} />{' '}
+											{placeLabel(result.place)} · {result.player}
+											{result.record && ` · ${result.record}`}
+										</span>
+									</Link>
+								))}
+							</div>
+						</div>
+					))}
+				</section>
+			)}
 			<Modal show={showRestricted} onHide={() => setShowRestricted(false)} centered>
 				<Modal.Header closeButton>
 					<Modal.Title>Restricted cards</Modal.Title>
@@ -164,8 +208,9 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, updated }) => {
 				</Modal.Body>
 			</Modal>
 			<p className="alysion-credits">
-				Decklists gathered from community guides such as Game8. Digimon Card Game
-				card images © Bandai. Fan-made site, not affiliated with Bandai.
+				Decklists gathered from community guides such as Game8 and from the Egman
+				Events tournament database. Digimon Card Game card images © Bandai.
+				Fan-made site, not affiliated with Bandai.
 			</p>
 		</Layout>
 	);

@@ -47,6 +47,21 @@ export const TIER_LABELS: Record<number, string> = {
 	4: 'Rogue',
 };
 
+const PLACE_SUFFIXES: Record<number, string> = { 1: 'st', 2: 'nd', 3: 'rd' };
+
+export const placeLabel = (place: number) => {
+	const teen = place % 100 >= 11 && place % 100 <= 13;
+	return `${place}${(!teen && PLACE_SUFFIXES[place % 10]) || 'th'}`;
+};
+
+export const formatAlysionDate = (date: string) =>
+	new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC',
+	});
+
 export const CARD_SECTIONS: Array<{ type: DcgCardType; title: string }> = [
 	{ type: 'E', title: 'Digi-Eggs' },
 	{ type: 'D', title: 'Digimon' },
