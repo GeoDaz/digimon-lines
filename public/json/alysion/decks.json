@@ -1,5 +1,5 @@
 {
-	"updated": "2026-12-01",
+	"updated": "2026-12-03",
 	"decks": [
 		{
 			"slug": "yellow-wargreymon",
@@ -27,10 +27,10 @@
 			"keyCards": ["BT4-062", "BT1-089", "BT3-103", "BT4-091"],
 			"eggs": [["BT2-004", 3], ["BT3-004", 2]],
 			"main": [
-				["ST4-03", 4], ["ST4-04", 4], ["BT2-042", 3], ["BT4-052", 4], ["BT3-050", 4],
-				["ST4-08", 4], ["BT1-071", 4], ["BT3-054", 4], ["BT4-059", 4], ["BT2-047", 1],
-				["BT3-057", 2], ["BT4-062", 3], ["BT3-058", 2], ["BT4-091", 3], ["BT1-089", 3],
-				["BT3-103", 1]
+				["ST4-03", 4], ["BT1-064", 3], ["BT2-042", 3], ["BT4-052", 4], ["BT1-071", 4],
+				["ST4-08", 4], ["BT3-050", 4], ["BT3-054", 4], ["BT4-059", 4], ["BT2-047", 1],
+				["BT3-057", 2], ["BT3-058", 1], ["BT4-062", 3], ["BD04-06", 2], ["BT4-091", 3],
+				["BT1-089", 3], ["BT3-103", 1]
 			],
 			"source": "https://game8.jp/digimonalysion/836557"
 		},
@@ -40,14 +40,14 @@
 			"colors": ["Black"],
 			"tier": 1,
 			"style": "Control",
-			"summary": "A sturdy black curve built around the Galemon line and Shoto Kazama. Zephagamon and GrandGalemon control the board, while Craniamon, Mugendramon, Omnimon Alter-S and Millenniummon give a strong late game.",
+			"summary": "A sturdy black curve built around the Galemon line and Shoto Kazama. Zephagamon and GrandGalemon control the board, Andromon deletes cheap Digimon and Final Zubagon Punch gives a 16000 DP Digimon Blocker and Reboot. Craniamon and Omnimon Alter-S give a strong late game.",
 			"keyCards": ["BD03-07", "BD03-05", "BD03-08", "BT3-075"],
-			"eggs": [["BD03-01", 4]],
+			"eggs": [["BT3-005", 1], ["BD03-01", 4]],
 			"main": [
-				["BT2-055", 4], ["BT2-054", 4], ["BD03-03", 4], ["ST5-08", 4], ["P-014", 4],
-				["BD03-04", 4], ["BT2-058", 4], ["BD02-06", 3], ["BD03-06", 2], ["BD03-05", 3],
-				["BD03-07", 4], ["BT3-075", 2], ["BT2-066", 2], ["BT3-112", 1], ["BT2-083", 1],
-				["BD03-08", 3], ["BT3-106", 1]
+				["BT2-055", 4], ["ST5-03", 4], ["BD03-03", 4], ["BT3-066", 2], ["ST5-08", 4],
+				["BD03-04", 4], ["BT4-072", 1], ["BD02-06", 4], ["BD03-05", 4], ["BT3-075", 3],
+				["BD03-07", 4], ["BT3-112", 1], ["BD03-08", 3], ["BT4-096", 3], ["ST5-15", 1],
+				["BT4-109", 4]
 			],
 			"source": "https://game8.jp/digimonalysion/843732"
 		},
@@ -90,16 +90,15 @@
 			"colors": ["Blue", "Green"],
 			"tier": 2,
 			"style": "Midrange",
-			"summary": "Veemon, ExVeemon and Dinobeemon put early pressure while Davis Motomiya, Hammer Spark and Cocytus Breath keep the way clear. Paildramon and Imperialdramon: Dragon Mode give a strong late game. Game8's decklist is incomplete, so this is saviorkupo's list (4th, 6-2) from Eagle's Nest S11W10.0, a 52-player event.",
+			"summary": "Veemon, ExVeemon and Dinobeemon put early pressure while Davis Motomiya and Hammer Spark keep the way clear. Paildramon unsuspends when it attacks as an Imperialdramon, and Imperialdramon: Dragon Mode and Omnimon give a strong late game.",
 			"keyCards": ["BT3-031", "BT3-027"],
-			"source": "https://play.limitlesstcg.com/tournament/6b07d144ada8eea1c94d2f6e/standings",
-			"eggs": [["BT3-002", 4], ["BT1-003", 1]],
+			"eggs": [["BT3-002", 4]],
 			"main": [
-				["ST2-02", 4], ["BT1-028", 2], ["BT3-021", 4], ["BT2-021", 4], ["BT3-025", 1],
-				["BT4-024", 2], ["BT4-025", 1], ["ST2-07", 3], ["BT1-037", 4], ["BT3-027", 3],
-				["BT3-055", 4], ["BT3-031", 4], ["BT4-062", 1], ["ST2-13", 4], ["ST2-16", 2],
-				["BT1-089", 1], ["BT3-093", 3], ["SD02-07", 1], ["BT3-104", 1], ["BT1-084", 1]
-			]
+				["BT1-030", 4], ["BT1-028", 4], ["BT3-021", 4], ["BT4-023", 3], ["BT1-037", 4],
+				["BT3-025", 4], ["BT4-025", 2], ["BT4-030", 1], ["BT3-055", 4], ["BT3-027", 4],
+				["BT3-111", 1], ["BT3-031", 4], ["BT1-084", 3], ["BT3-093", 4], ["ST2-13", 4]
+			],
+			"source": "https://game8.jp/digimonalysion/843882"
 		},
 		{
 			"slug": "red-rubeusdramon",
@@ -158,8 +157,14 @@
 			"colors": ["Purple"],
 			"tier": 2,
 			"style": "Control",
-			"summary": "Revives Digimon from the trash, and MetalGarurumon lets you use expensive Options without paying their cost. Game8's decklist has more than 50 cards, so it is not shown here yet.",
-			"keyCards": ["P-027", "BT4-087"],
+			"summary": "Matt Ishida, Nail Bone and Anubismon bring Digimon back from the trash, and Anubismon gives them Rush. LadyDevimon draws and deletes level 3 Digimon whenever you use an Option, and MetalGarurumon uses Trump Sword or other purple Options without paying their cost.",
+			"keyCards": ["P-027", "BT4-087", "BT3-088", "ST6-16"],
+			"eggs": [["BT2-007", 1], ["BT3-006", 4]],
+			"main": [
+				["ST6-04", 4], ["BT2-070", 4], ["BT2-069", 3], ["BT3-079", 4], ["BT3-083", 4],
+				["ST6-08", 3], ["BT2-074", 4], ["BT3-085", 4], ["BT3-088", 4], ["BT4-087", 2],
+				["P-027", 4], ["BT2-090", 2], ["ST6-16", 3], ["ST6-15", 2], ["BT2-110", 3]
+			],
 			"source": "https://game8.jp/digimonalysion/847688"
 		},
 		{
@@ -219,8 +224,15 @@
 			"colors": ["Green"],
 			"tier": 3,
 			"style": "Aggro",
-			"summary": "Cost reductions deploy the board quickly, then suspending effects and Piercing attacks control the opponent. Game8's decklist has more than 50 cards, so it is not shown here yet.",
-			"keyCards": ["ST4-13", "BT1-089"],
+			"summary": "Mimi and Argomon lines ramp and deploy the board quickly. Okuwamon and MegaKabuterimon gain memory by winning battles, then HerculesKabuterimon suspends a Digimon and attacks with Piercing. Chaosmon and Nidhoggmon finish the game.",
+			"keyCards": ["ST4-13", "BT1-089", "ST4-11", "BT4-090"],
+			"eggs": [["BT3-004", 1], ["BT2-004", 4]],
+			"main": [
+				["BT3-046", 2], ["ST4-03", 2], ["ST4-04", 4], ["BT2-042", 2], ["BT1-064", 4],
+				["BT3-048", 2], ["BT4-053", 3], ["ST4-08", 4], ["BT1-074", 3], ["BT2-047", 1],
+				["BT2-048", 2], ["BD01-09", 2], ["ST4-11", 3], ["BT1-077", 2], ["BT3-058", 2],
+				["BT4-062", 2], ["ST4-13", 4], ["BT4-090", 2], ["BT1-089", 3], ["BT3-103", 1]
+			],
 			"source": "https://game8.jp/digimonalysion/843726"
 		},
 		{
