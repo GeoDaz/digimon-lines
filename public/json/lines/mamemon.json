@@ -8,15 +8,21 @@
             {
                 "name": "metalmamemon_x",
                 "color": [
+                    "x",
                     "x"
                 ],
                 "from": [
                     [
                         1,
                         0
+                    ],
+                    [
+                        1,
+                        -1
                     ]
                 ]
             },
+            null,
             null
         ],
         [
@@ -37,39 +43,55 @@
             {
                 "name": "thunderballmon_x",
                 "color": [
+                    "x",
                     "x"
                 ],
                 "from": [
                     [
                         0,
                         -1
+                    ],
+                    [
+                        2,
+                        0
                     ]
                 ]
             },
             {
                 "name": "mamemon_x",
                 "color": [
+                    "x",
                     "x"
                 ],
                 "from": [
                     [
                         0,
                         -1
+                    ],
+                    [
+                        2,
+                        0
                     ]
                 ]
             },
             {
                 "name": "princemamemon_x",
                 "color": [
+                    "x",
                     "x"
                 ],
                 "from": [
                     [
                         0,
                         -1
+                    ],
+                    [
+                        1,
+                        0
                     ]
                 ]
-            }
+            },
+            null
         ],
         [
             {
@@ -80,8 +102,9 @@
             null,
             null,
             null,
+            null,
             {
-                "name": "mametyramon",
+                "name": "princemamemon",
                 "from": [
                     [
                         1,
@@ -89,19 +112,7 @@
                     ]
                 ]
             },
-            {
-                "name": "pukumon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ],
-                    [
-                        1,
-                        -1
-                    ]
-                ]
-            }
+            null
         ],
         [
             {
@@ -160,16 +171,19 @@
                     [
                         0,
                         -1
-                    ],
-                    [
-                        5,
-                        -1
                     ]
                 ]
             },
             {
-                "name": "princemamemon"
-            }
+                "name": "tonosamamamemon",
+                "from": [
+                    [
+                        0,
+                        -1
+                    ]
+                ]
+            },
+            null
         ],
         [
             null,
@@ -179,24 +193,38 @@
             {
                 "name": "metalmamemon",
                 "color": [
+                    "machine",
                     "machine"
                 ],
                 "from": [
                     [
                         -1,
                         0
-                    ]
-                ]
-            },
-            {
-                "name": "tonosamamamemon",
-                "from": [
+                    ],
                     [
                         -1,
                         -1
                     ]
                 ]
-            }
+            },
+            {
+                "name": "banchomamemon",
+                "from": [
+                    [
+                        -1,
+                        -1
+                    ],
+                    [
+                        1,
+                        -1
+                    ],
+                    [
+                        0,
+                        -1
+                    ]
+                ]
+            },
+            null
         ],
         [
             null,
@@ -205,64 +233,56 @@
             null,
             {
                 "name": "shootmon",
-                "from": null
-            },
-            {
-                "name": "banchomamemon",
                 "from": [
                     [
                         -2,
                         -1
-                    ],
-                    [
-                        0,
-                        -1
                     ]
                 ]
-            }
+            },
+            null,
+            null
         ],
         [
             null,
             null,
+            null,
+            null,
             {
-                "name": "chikurimon",
+                "name": "mametyramon",
                 "from": [
                     [
                         -3,
                         -1
                     ]
-                ],
-                "color": [
-                    "dark"
                 ]
             },
             {
-                "name": "troopmon",
+                "name": "pukumon",
                 "from": [
                     [
                         0,
                         -1
                     ]
-                ],
-                "color": [
-                    "dark"
                 ]
             },
+            null
+        ],
+        [
+            null,
+            null,
+            null,
+            null,
             {
                 "name": "giromon",
                 "from": [
                     [
-                        0,
-                        -1
-                    ],
-                    [
-                        -3,
+                        -4,
                         -1
                     ]
                 ],
                 "color": [
-                    "dark",
-                    "dark"
+                    "machine"
                 ]
             },
             {
@@ -273,26 +293,9 @@
                         -1
                     ]
                 ]
-            }
-        ],
-        [
-            null,
-            null,
-            null,
-            {
-                "name": "bombernanimon",
-                "from": [
-                    [
-                        -1,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "fire"
-                ]
             },
             {
-                "name": "bombermon",
+                "name": "craniummon_enbarrmon",
                 "from": [
                     [
                         0,
@@ -300,7 +303,22 @@
                     ]
                 ],
                 "color": [
-                    "fire"
+                    "fusion"
+                ]
+            }
+        ],
+        [
+            null,
+            null,
+            null,
+            null,
+            {
+                "name": "tekkamon",
+                "from": [
+                    [
+                        -5,
+                        -1
+                    ]
                 ]
             },
             {
@@ -314,135 +332,43 @@
                 "color": [
                     "x"
                 ]
-            }
+            },
+            null
         ],
         [
             null,
             null,
             null,
-            {
-                "name": "nanimon",
-                "from": null
-            },
-            {
-                "name": "deathmeramon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ],
-                    [
-                        1,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "dark",
-                    "dark"
-                ]
-            },
-            {
-                "name": "gankoomon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ]
-            }
-        ],
-        [
             null,
             null,
             null,
-            {
-                "name": "tarakomon",
-                "from": [
-                    [
-                        1,
-                        -1
-                    ]
-                ]
-            },
-            {
-                "name": "tekkamon",
-                "from": [
-                    [
-                        1,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "machine"
-                ]
-            },
-            {
-                "name": "gankoomon_x",
-                "from": [
-                    [
-                        -1,
-                        0
-                    ]
-                ],
-                "color": [
-                    "x"
-                ]
-            }
-        ],
-        [
-            {
-                "name": "tomorimon",
-                "from": null
-            },
-            {
-                "name": "onibimon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "default"
-                ]
-            },
-            {
-                "name": "dondokomon"
-            },
-            {
-                "name": "igamon",
-                "skins": [
-                    "kougamon"
-                ]
-            },
-            {
-                "name": "fumamon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ]
-            },
             null
         ]
     ],
     "related": [
         {
-            "name": "tyranomon",
-            "for": "mametyramon"
-        },
-        {
-            "name": "gammamon",
-            "for": "bombermon"
+            "name": "mametchimon",
+            "for": "nanimon"
         },
         {
             "name": "pulsemon",
             "for": "shootmon"
         },
         {
+            "name": "tentomon",
+            "for": "kokuwamon"
+        },
+        {
+            "name": "tyranomon",
+            "for": "mametyramon"
+        },
+        {
             "name": "fujamon",
             "for": "pukumon"
+        },
+        {
+            "name": "gammamon",
+            "for": "bombermon"
         },
         {
             "name": "patamon",
@@ -453,10 +379,6 @@
             "for": "jijimon"
         },
         {
-            "name": "tentomon",
-            "for": "kokuwamon"
-        },
-        {
             "name": "commandramon",
             "for": "troopmon"
         },
@@ -465,5 +387,14 @@
             "for": "machinedramon"
         }
     ],
-    "size": 6
+    "size": 7,
+    "levels": [
+        "baby I",
+        "baby II",
+        "rookie",
+        "champion",
+        "ultimate",
+        "mega",
+        "mega+"
+    ]
 }
