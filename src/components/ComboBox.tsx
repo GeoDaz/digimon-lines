@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Form from 'react-bootstrap/Form';
 import Icon from '@/components/Icon';
+import ClearInput from '@/components/ClearInput';
 import { makeClassName } from '@/functions';
 
 interface Props {
@@ -92,25 +93,31 @@ const ComboBox: React.FC<Props> = ({
 			<Form.Label htmlFor={id} visuallyHidden>
 				{label}
 			</Form.Label>
-			<Form.Control
-				type="text"
-				id={id}
-				placeholder={label}
-				onChange={e => {
-					setQuery(e.target.value);
-					setOpen(true);
-					setSelection(null);
-				}}
-				onFocus={() => setOpen(true)}
-				onBlur={() => {
-					blurTimeout.current = setTimeout(() => setOpen(false), 150);
-				}}
-				value={query}
-				onKeyDown={onKeyDown}
-				autoComplete="off"
-				className="research flex-grow-1 mw-100"
-				disabled={disabled}
-			/>
+			<ClearInput
+				show={!!query && !disabled}
+				onClear={clear}
+				className="flex-grow-1 mw-100"
+			>
+				<Form.Control
+					type="text"
+					id={id}
+					placeholder={label}
+					onChange={e => {
+						setQuery(e.target.value);
+						setOpen(true);
+						setSelection(null);
+					}}
+					onFocus={() => setOpen(true)}
+					onBlur={() => {
+						blurTimeout.current = setTimeout(() => setOpen(false), 150);
+					}}
+					value={query}
+					onKeyDown={onKeyDown}
+					autoComplete="off"
+					className="research flex-grow-1 mw-100"
+					disabled={disabled}
+				/>
+			</ClearInput>
 			{open && previews.length > 0 && (
 				<div
 					className="previews"

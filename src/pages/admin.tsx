@@ -3,6 +3,7 @@ import Link from '@/components/Link';
 import { Button, Form, Spinner, Table } from 'react-bootstrap';
 import Layout from '@/components/Layout';
 import Icon from '@/components/Icon';
+import ClearInput from '@/components/ClearInput';
 import NotFound from '@/components/NotFound';
 import { useAuth } from '@/context/auth';
 import { useToast } from '@/context/toast';
@@ -102,17 +103,25 @@ const PageAdmin = () => {
 					setQuery(search);
 				}}
 			>
-				<Form.Control
-					type="search"
-					value={search}
-					placeholder="Search a pseudonym or an email"
-					aria-label="Search a pseudonym or an email"
-					onChange={e => {
-						setSearch(e.target.value);
-						// Un champ vidé remet la liste complète sans avoir à valider.
-						if (!e.target.value) setQuery('');
+				<ClearInput
+					show={!!search}
+					onClear={() => {
+						setSearch('');
+						setQuery('');
 					}}
-				/>
+				>
+					<Form.Control
+						type="search"
+						value={search}
+						placeholder="Search a pseudonym or an email"
+						aria-label="Search a pseudonym or an email"
+						onChange={e => {
+							setSearch(e.target.value);
+							// Un champ vidé remet la liste complète sans avoir à valider.
+							if (!e.target.value) setQuery('');
+						}}
+					/>
+				</ClearInput>
 				<Button type="submit" variant="primary" title="Search">
 					<Icon name="search" />
 				</Button>

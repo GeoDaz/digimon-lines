@@ -3,6 +3,7 @@ import { Button, Col, InputGroup, Row } from 'react-bootstrap';
 import Form from 'react-bootstrap/Form';
 import ComboBox from '@/components/ComboBox';
 import Icon from '@/components/Icon';
+import ClearInput from '@/components/ClearInput';
 import LineImage from './LineImage';
 import { SearchContext } from '@/context/search';
 import { DigimonContext } from '@/context/digimon';
@@ -153,18 +154,23 @@ const DigimonFinder: React.FC<Props> = ({
 						<Form.Label htmlFor="digimon-finder-search" visuallyHidden>
 							{label}
 						</Form.Label>
-						<Form.Control
-							ref={forwardRef}
-							type="text"
-							id="digimon-finder-search"
-							placeholder={label}
-							value={query}
-							onChange={e => setQuery(e.target.value)}
-							onKeyDown={onKeyDown}
-							autoComplete="off"
-							className="research digimon-finder-search"
-							disabled={disabled}
-						/>
+						<ClearInput
+							show={!!query && !disabled}
+							onClear={() => setQuery('')}
+						>
+							<Form.Control
+								ref={forwardRef}
+								type="text"
+								id="digimon-finder-search"
+								placeholder={label}
+								value={query}
+								onChange={e => setQuery(e.target.value)}
+								onKeyDown={onKeyDown}
+								autoComplete="off"
+								className="research digimon-finder-search"
+								disabled={disabled}
+							/>
+						</ClearInput>
 						<Button
 							variant="primary"
 							onClick={submit}

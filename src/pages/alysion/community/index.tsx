@@ -5,6 +5,7 @@ import Layout from '@/components/Layout';
 import TcgNav from '@/components/Alysion/TcgNav';
 import Link from '@/components/Link';
 import Icon from '@/components/Icon';
+import ClearInput from '@/components/ClearInput';
 import CardImage from '@/components/Cards/CardImage';
 import LikeHeart from '@/components/Account/LikeHeart';
 import AlysionColors from '@/components/Alysion/AlysionColors';
@@ -175,12 +176,20 @@ const PageAlysionCommunity: React.FC = () => {
 					}}
 				>
 					<InputGroup>
-						<Form.Control
-							type="search"
-							value={search}
-							placeholder="Search a deck name"
-							onChange={e => setSearch(e.target.value)}
-						/>
+						<ClearInput
+							show={!!search}
+							onClear={() => {
+								setSearch('');
+								setQuery('');
+							}}
+						>
+							<Form.Control
+								type="search"
+								value={search}
+								placeholder="Search a deck name"
+								onChange={e => setSearch(e.target.value)}
+							/>
+						</ClearInput>
 						<Button type="submit" variant="primary" aria-label="Search">
 							<Icon name="search" />
 						</Button>

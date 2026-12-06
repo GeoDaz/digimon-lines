@@ -4,6 +4,7 @@ import Router from 'next/router';
 import { Alert, Button, Col, Form, Row, Spinner } from 'react-bootstrap';
 import Layout from '@/components/Layout';
 import Icon from '@/components/Icon';
+import ClearInput from '@/components/ClearInput';
 import LinePoint from '@/components/Line/LinePoint';
 import LikeHeart from '@/components/Account/LikeHeart';
 import { useCommunityLines } from '@/hooks/useCommunityLines';
@@ -112,18 +113,26 @@ export const PageCommunity = ({
 					<Form.Label htmlFor="community-search" visuallyHidden>
 						Research a {licence.name} or a title
 					</Form.Label>
-					<Form.Control
-						type="search"
-						id="community-search"
-						className="research buttoned"
-						placeholder={`Research a ${licence.name} or a title`}
-						autoComplete="off"
-						value={draft}
-						onChange={event => {
-							setDraft(event.target.value);
-							if (!event.target.value && search) pushQuery({ search: '' });
+					<ClearInput
+						show={!!draft}
+						onClear={() => {
+							setDraft('');
+							if (search) pushQuery({ search: '' });
 						}}
-					/>
+					>
+						<Form.Control
+							type="search"
+							id="community-search"
+							className="research buttoned"
+							placeholder={`Research a ${licence.name} or a title`}
+							autoComplete="off"
+							value={draft}
+							onChange={event => {
+								setDraft(event.target.value);
+								if (!event.target.value && search) pushQuery({ search: '' });
+							}}
+						/>
+					</ClearInput>
 					<Button variant="primary" type="submit" title="Search">
 						<Icon name="search" />
 					</Button>

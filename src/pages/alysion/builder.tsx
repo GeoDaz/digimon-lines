@@ -5,6 +5,7 @@ import Layout from '@/components/Layout';
 import TcgNav from '@/components/Alysion/TcgNav';
 import Link from '@/components/Link';
 import Icon from '@/components/Icon';
+import ClearInput from '@/components/ClearInput';
 import CardImage from '@/components/Cards/CardImage';
 import AlysionDecklist from '@/components/Alysion/AlysionDecklist';
 import CopyDecklistButton from '@/components/Alysion/CopyDecklistButton';
@@ -617,12 +618,14 @@ const PageAlysionBuilder: React.FC = () => {
 				<h2 className="alysion-section-title">Add cards</h2>
 				<div className="alysion-builder-search with-level">
 					<InputGroup>
-						<Form.Control
-							type="search"
-							value={query}
-							placeholder="Search a card name, number (BT1-084), trait or effect"
-							onChange={e => setQuery(e.target.value)}
-						/>
+						<ClearInput show={!!query} onClear={() => setQuery('')}>
+							<Form.Control
+								type="search"
+								value={query}
+								placeholder="Search a card name, number (BT1-084), trait or effect"
+								onChange={e => setQuery(e.target.value)}
+							/>
+						</ClearInput>
 						<InputGroup.Text>
 							<Icon name="search" />
 						</InputGroup.Text>

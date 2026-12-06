@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Button, Form, InputGroup, Modal, Spinner } from 'react-bootstrap';
 import Icon from '@/components/Icon';
+import ClearInput from '@/components/ClearInput';
 import CustomImageInput from '@/components/Cards/CustomImageInput';
 import CardImage from '@/components/Cards/CardImage';
 import { CardGame, CardSearch, GameCard, cardTitle } from '@/functions/cardGames';
@@ -127,16 +128,18 @@ const CardPickerModal: React.FC<Props> = ({
 					}}
 				>
 					<InputGroup>
-						<Form.Control
-							ref={inputRef}
-							autoFocus
-							type="search"
-							className="research"
-							placeholder={game.searchPlaceholder}
-							value={query}
-							onChange={e => setQuery(e.target.value)}
-							aria-label={game.searchPlaceholder}
-						/>
+						<ClearInput show={!!query} onClear={() => setQuery('')}>
+							<Form.Control
+								ref={inputRef}
+								autoFocus
+								type="search"
+								className="research"
+								placeholder={game.searchPlaceholder}
+								value={query}
+								onChange={e => setQuery(e.target.value)}
+								aria-label={game.searchPlaceholder}
+							/>
+						</ClearInput>
 						<Button type="submit" variant="primary" title="Search">
 							<Icon name="search" />
 						</Button>
