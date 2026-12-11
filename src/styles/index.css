@@ -3999,12 +3999,17 @@ a.game-digimon-tile:focus,
 	border-radius: 50%;
 }
 
+.alysion-panel:has(> .alysion-deck-head) {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
 .alysion-deck-head {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.75rem;
-	margin-bottom: 0.75rem;
 	color: var(--bs-gray-400);
 }
 

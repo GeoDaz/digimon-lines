@@ -12,6 +12,7 @@ interface Props {
 	colors: string[];
 	cover: string | null;
 	style?: string | null;
+	ownDeckId?: string;
 }
 
 const EditInBuilderButton: React.FC<Props> = ({
@@ -21,10 +22,15 @@ const EditInBuilderButton: React.FC<Props> = ({
 	colors,
 	cover,
 	style,
+	ownDeckId,
 }) => {
 	const router = useRouter();
 
 	const handleClick = () => {
+		if (ownDeckId) {
+			router.push(`/alysion/builder?id=${ownDeckId}`);
+			return;
+		}
 		const started = startDraftFrom({
 			entries,
 			title,
@@ -42,7 +48,7 @@ const EditInBuilderButton: React.FC<Props> = ({
 	};
 
 	return (
-		<Button variant="outline-light" onClick={handleClick}>
+		<Button variant="primary" onClick={handleClick}>
 			<Icon name="pencil-square" /> Edit in the deck builder
 		</Button>
 	);

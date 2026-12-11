@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
-import { Alert, Spinner } from 'react-bootstrap';
+import { Alert, Button, Spinner } from 'react-bootstrap';
 import Layout from '@/components/Layout';
 import TcgNav from '@/components/Alysion/TcgNav';
 import Link from '@/components/Link';
@@ -12,10 +12,13 @@ import CopyDecklistButton from '@/components/Alysion/CopyDecklistButton';
 import EditInBuilderButton from '@/components/Alysion/EditInBuilderButton';
 import DeckRecord from '@/components/Alysion/DeckRecord';
 import { useAuth } from '@/context/auth';
+import { useToast } from '@/context/toast';
 import { DcgCard } from '@/functions/dcgCards';
 import { countCards } from '@/functions/alysionCards';
+import { clearDraft } from '@/functions/alysionDraft';
 import {
 	CommunityDeck,
+	deleteCommunityDeck,
 	fetchCommunityDeck,
 	loadAlysionPool,
 	readDeckEntries,
@@ -25,7 +28,8 @@ import useDeckLike from '@/hooks/useDeckLike';
 
 const PageCommunityDeck: React.FC = () => {
 	const router = useRouter();
-	const { user, loading: authLoading } = useAuth();
+	const { user, profile, loading: authLoading } = useAuth();
+	const { addToast } = useToast();
 	const id = typeof router.query.id === 'string' ? router.query.id : '';
 
 	const [deck, setDeck] = useState<CommunityDeck | null>(null);
@@ -60,7 +64,22 @@ const PageCommunityDeck: React.FC = () => {
 		[deck, pool]
 	);
 	const isOwn = !!user && deck?.user_id === user.id;
+	const isAdmin = !!profile?.is_admin;
 	const pseudo = deck?.profiles?.pseudo;
+
+	const handleDelete = async () => {
+		if (!deck || !window.confirm('Delete this deck? This cannot be undone.'))
+			return;
+		try {
+			await deleteCommunityDeck(deck.id);
+			clearDraft(deck.id);
+			addToast('Deck deleted', 'success');
+			router.push('/alysion/community');
+		} catch (error) {
+			console.error('Failed to delete the deck:', error);
+			addToast('Failed to delete the deck', 'danger');
+		}
+	};
 
 	return (
 		<Layout
@@ -106,16 +125,16 @@ const PageCommunityDeck: React.FC = () => {
 									onClick={isOwn ? undefined : like.toggle}
 								/>
 							)}
-							<span className="ms-auto d-flex gap-3">
-								{isOwn && (
-									<Link href={`/alysion/builder?id=${deck.id}`}>
-										<Icon name="pencil" /> Edit
-									</Link>
-								)}
-								<Link href="/alysion/community">
-									<Icon name="people" /> Community decks
-								</Link>
-							</span>
+							{isAdmin && (
+								<Button
+									size="sm"
+									variant="outline-danger"
+									className="ms-auto"
+									onClick={handleDelete}
+								>
+									<Icon name="trash" /> Delete
+								</Button>
+							)}
 						</div>
 						<DeckRecord
 							wins={deck.wins}
@@ -123,7 +142,7 @@ const PageCommunityDeck: React.FC = () => {
 							bestRank={deck.best_rank}
 						/>
 						{deck.description && (
-							<p className="alysion-summary mt-2">{deck.description}</p>
+							<p className="alysion-summary">{deck.description}</p>
 						)}
 					</section>
 
@@ -146,6 +165,7 @@ const PageCommunityDeck: React.FC = () => {
 									colors={deck.colors}
 									cover={deck.cover}
 									style={deck.style}
+									ownDeckId={isOwn ? deck.id : undefined}
 								/>
 								<CopyDecklistButton cards={cards} />
 							</div>
