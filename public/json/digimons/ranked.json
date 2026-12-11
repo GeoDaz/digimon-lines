@@ -1260,7 +1260,8 @@
                 "thunderbirdmon",
                 "xiquemon",
                 "mailbirdramon",
-                "aquilamon"
+                "aquilamon",
+                "liskmon"
             ]
         },
         "tentomon": {
@@ -2058,7 +2059,12 @@
             "to": [
                 "baohackmon",
                 "zubaeagermon",
-                "geogreymon"
+                "geogreymon",
+                "greymon",
+                "betelgammamon",
+                "wezengammamon",
+                "kausgammamon",
+                "monochromon"
             ]
         },
         "hagurumon": {
@@ -2511,7 +2517,8 @@
             "to": [
                 "akatorimon",
                 "cockatrimon",
-                "birdramon"
+                "birdramon",
+                "liskmon"
             ]
         },
         "mushmon": {
@@ -3701,7 +3708,8 @@
             ],
             "from": [
                 "agumon",
-                "gammamon"
+                "gammamon",
+                "hackmon"
             ],
             "to": [
                 "metalgreymon",
@@ -3711,7 +3719,10 @@
                 "kimeramon",
                 "triceramon",
                 "brachiomon",
-                "megadramon"
+                "megadramon",
+                "reptilimon",
+                "rizegreymon",
+                "agumon_yuki_no_kizuma"
             ]
         },
         "greymon_blue": {
@@ -3752,7 +3763,9 @@
             "to": [
                 "rizegreymon",
                 "reptilimon",
-                "megadramon"
+                "megadramon",
+                "burninggreymon",
+                "agumon_yuki_no_kizuma"
             ]
         },
         "garurumon": {
@@ -4064,7 +4077,8 @@
             "from": [
                 "gammamon",
                 "guilmon",
-                "shoutmon"
+                "shoutmon",
+                "hackmon"
             ],
             "to": [
                 "bombermon",
@@ -4958,7 +4972,8 @@
                 "guilmon"
             ],
             "to": [
-                "wargrowlmon"
+                "wargrowlmon",
+                "reptilimon"
             ]
         },
         "black_growlmon": {
@@ -5247,7 +5262,8 @@
             "name": "kausgammamon",
             "from": [
                 "gammamon",
-                "veemon"
+                "veemon",
+                "hackmon"
             ],
             "to": [
                 "fumamon",
@@ -5459,7 +5475,9 @@
             "name": "liskmon",
             "from": [
                 "gemmon",
-                "pteromon"
+                "pteromon",
+                "biyomon",
+                "muchomon"
             ],
             "to": [
                 "reptilimon"
@@ -5641,7 +5659,8 @@
             ],
             "from": [
                 "gottsumon",
-                "gammamon"
+                "gammamon",
+                "hackmon"
             ],
             "to": [
                 "triceramon",
@@ -6461,7 +6480,8 @@
                 "extyranomon",
                 "mametyramon",
                 "vermillimon",
-                "monarchlizamon"
+                "monarchlizamon",
+                "reptilimon"
             ]
         },
         "unimon": {
@@ -6521,7 +6541,8 @@
         "wezengammamon": {
             "name": "wezengammamon",
             "from": [
-                "gammamon"
+                "gammamon",
+                "hackmon"
             ],
             "to": [
                 "zanmetsumon",
@@ -6738,7 +6759,8 @@
                 "helloogarmon",
                 "gigadramon",
                 "metalgreymon",
-                "burninggreymon"
+                "burninggreymon",
+                "reptilimon"
             ]
         },
         "darklizardmon": {
@@ -6973,7 +6995,9 @@
             ],
             "to": [
                 "omegashoutmon",
-                "goldveedramon"
+                "goldveedramon",
+                "reptilimon",
+                "wargrowlmon"
             ]
         },
         "redvegimon": {
@@ -7192,7 +7216,9 @@
             "to": [
                 "sagittarimon",
                 "magnamon",
-                "darumamon"
+                "darumamon",
+                "reptilimon",
+                "burninggreymon"
             ]
         },
         "raidramon": {
@@ -7219,7 +7245,9 @@
             ],
             "to": [
                 "monarchlizamon",
-                "garudamon"
+                "garudamon",
+                "mastertyranomon",
+                "reptilimon"
             ]
         },
         "baromon": {
@@ -7314,6 +7342,13 @@
                 "gekkomon",
                 "elizamon",
                 "tyumon"
+            ],
+            "to": [
+                "vermillimon",
+                "volcdramon",
+                "lavogaritamon",
+                "burninggreymon",
+                "reptilimon"
             ]
         },
         "sepikmon": {
@@ -7907,7 +7942,8 @@
                 "coronamon"
             ],
             "to": [
-                "aldamon"
+                "aldamon",
+                "agumon_yuki_no_kizuma"
             ]
         },
         "wolfmon": {
@@ -8004,6 +8040,9 @@
                 "ludomon",
                 "hagurumon",
                 "kokuwamon"
+            ],
+            "to": [
+                "magnagarurumon"
             ]
         },
         "ranamon": {
@@ -8018,7 +8057,8 @@
                 "otamamon"
             ],
             "to": [
-                "splashmon"
+                "splashmon",
+                "magnagarurumon"
             ]
         },
         "grumblemon": {
@@ -8029,6 +8069,9 @@
             "from": [
                 "goblimon",
                 "gottsumon"
+            ],
+            "to": [
+                "emperorgreymon"
             ]
         },
         "arbormon": {
@@ -8041,7 +8084,8 @@
                 "petaldramon",
                 "entmon",
                 "karakurumon",
-                "puppetmon"
+                "puppetmon",
+                "emperorgreymon"
             ]
         }
     },
@@ -8492,7 +8536,10 @@
                 "flamon",
                 "flarelizardmon",
                 "lavorvomon",
-                "betelgammamon"
+                "betelgammamon",
+                "geogreymon",
+                "flamedramon",
+                "salamandermon"
             ],
             "to": [
                 "aldamon",
@@ -8558,7 +8605,8 @@
             "to": [
                 "ancientmermaimon",
                 "cthyllamon",
-                "shagaramon"
+                "shagaramon",
+                "magnagarurumon"
             ]
         },
         "gigasmon": {
@@ -8570,7 +8618,8 @@
                 "golemon"
             ],
             "to": [
-                "ancientvolcamon"
+                "ancientvolcamon",
+                "emperorgreymon"
             ]
         },
         "jagerloweemon": {
@@ -8595,7 +8644,8 @@
                 "ficusmon"
             ],
             "to": [
-                "ancienttroiamon"
+                "ancienttroiamon",
+                "emperorgreymon"
             ]
         },
         "sephirothmon": {
@@ -8609,7 +8659,8 @@
                 "ophanimon_falldown_mode",
                 "metamormon",
                 "kimeramon",
-                "deathmon"
+                "deathmon",
+                "magnagarurumon"
             ]
         },
         "shutumon": {
@@ -8807,7 +8858,8 @@
             ],
             "from": [
                 "geogreymon",
-                "revolmon"
+                "revolmon",
+                "greymon"
             ],
             "to": [
                 "shinegreymon",
@@ -10234,7 +10286,8 @@
                 "minervamon",
                 "styracomon",
                 "lotusmon",
-                "griffomon"
+                "griffomon",
+                "rubeusdramon"
             ]
         },
         "lamortmon": {
@@ -10250,7 +10303,8 @@
             "name": "lavogaritamon",
             "from": [
                 "lavorvomon",
-                "birdramon"
+                "birdramon",
+                "salamandermon"
             ],
             "to": [
                 "volcanicdramon",
@@ -10542,7 +10596,8 @@
                 "darktyranomon",
                 "tuskmon",
                 "armalizamon",
-                "atamadekachimon"
+                "atamadekachimon",
+                "allomon"
             ],
             "to": [
                 "dinomon",
@@ -11162,12 +11217,21 @@
                 "liskmon",
                 "armalizamon",
                 "raptordramon",
-                "geogreymon"
+                "geogreymon",
+                "greymon",
+                "flarelizardmon",
+                "growlmon",
+                "redveedramon",
+                "flamedramon",
+                "allomon",
+                "salamandermon",
+                "tyranomon"
             ],
             "to": [
                 "rubeusdramon",
                 "wargreymon",
-                "shinegreymon"
+                "shinegreymon",
+                "blastmon"
             ]
         },
         "rookchessmon_black": {
@@ -11605,12 +11669,14 @@
                 "monochromon",
                 "flarelizardmon",
                 "betelgammamon",
-                "tyranomon"
+                "tyranomon",
+                "salamandermon"
             ],
             "to": [
                 "dorbickmon",
                 "ultimatebrachimon",
-                "volcanicdramon"
+                "volcanicdramon",
+                "rubeusdramon"
             ]
         },
         "vikaralamon": {
@@ -11641,7 +11707,8 @@
                 "monochromon",
                 "flarelizardmon",
                 "lavorvomon",
-                "darklizardmon"
+                "darklizardmon",
+                "salamandermon"
             ],
             "to": [
                 "dorbickmon",
@@ -11680,7 +11747,8 @@
             ],
             "from": [
                 "growlmon",
-                "sekiryumon"
+                "sekiryumon",
+                "redveedramon"
             ],
             "to": [
                 "gallantmon",
@@ -12949,13 +13017,14 @@
     "Hybrid IV": {
         "aldamon": {
             "name": "aldamon",
-            "to": [
-                "emperorgreymon",
-                "ancientgreymon"
-            ],
             "fusionFrom": [
                 "agunimon",
                 "burninggreymon"
+            ],
+            "to": [
+                "emperorgreymon",
+                "ancientgreymon",
+                "agumon_yuki_no_kizuma"
             ]
         },
         "beowolfmon": {
@@ -12983,7 +13052,8 @@
             ],
             "to": [
                 "frosvelgrmon",
-                "ancientmegatheriumon"
+                "ancientmegatheriumon",
+                "emperorgreymon"
             ]
         },
         "jetsilphymon": {
@@ -12994,7 +13064,8 @@
                 "harpymon"
             ],
             "to": [
-                "ancientirismon"
+                "ancientirismon",
+                "emperorgreymon"
             ]
         },
         "raihimon": {
@@ -13004,7 +13075,8 @@
                 "loweemon"
             ],
             "to": [
-                "ancientsphinxmon"
+                "ancientsphinxmon",
+                "magnagarurumon"
             ]
         },
         "rhinokabuterimon": {
@@ -13014,7 +13086,8 @@
                 "bolgmon"
             ],
             "to": [
-                "ancientbeetlemon"
+                "ancientbeetlemon",
+                "magnagarurumon"
             ]
         }
     },
@@ -13068,7 +13141,8 @@
                 "canoweissmon"
             ],
             "to": [
-                "omegamon"
+                "omegamon",
+                "agumon_yuki_no_kizuma"
             ]
         },
         "black_wargreymon": {
@@ -13106,6 +13180,9 @@
                 "metalgreymon",
                 "metalgreymon_alterous_mode",
                 "wargrowlmon_orange"
+            ],
+            "to": [
+                "agumon_yuki_no_kizuma"
             ]
         },
         "blitzgreymon": {
@@ -13155,7 +13232,8 @@
                 "sekkamon"
             ],
             "to": [
-                "omegamon"
+                "omegamon",
+                "gabumon_yujo_no_kizuma"
             ]
         },
         "metalgarurumon_black": {
@@ -13179,6 +13257,9 @@
                 "machgaogamon",
                 "weregarurumon",
                 "weregarurumon_sagittarius_mode"
+            ],
+            "to": [
+                "gabumon_yujo_no_kizuma"
             ]
         },
         "cresgarurumon": {
@@ -15055,7 +15136,9 @@
             "name": "rubeusdramon",
             "from": [
                 "reptilimon",
-                "wargrowlmon"
+                "wargrowlmon",
+                "vermillimon",
+                "lamiamon"
             ]
         },
         "rusttyranomon": {
@@ -15844,7 +15927,8 @@
             "name": "blastmon",
             "from": [
                 "gogmamon",
-                "meteormon"
+                "meteormon",
+                "reptilimon"
             ]
         },
         "dorbickmon": {
@@ -16468,8 +16552,18 @@
             "from": [
                 "aldamon"
             ],
+            "fusionFrom": [
+                "aldamon",
+                "jetsilphymon",
+                "daipenmon",
+                "gigasmon",
+                "grumblemon",
+                "arbormon",
+                "petaldramon"
+            ],
             "to": [
-                "susanomon"
+                "susanomon",
+                "agumon_yuki_no_kizuma"
             ]
         },
         "magnagarurumon": {
@@ -16477,8 +16571,18 @@
             "from": [
                 "beowolfmon"
             ],
+            "fusionFrom": [
+                "beowolfmon",
+                "rhinokabuterimon",
+                "raihimon",
+                "mercuremon",
+                "sephirothmon",
+                "ranamon",
+                "calamaramon"
+            ],
             "to": [
-                "susanomon"
+                "susanomon",
+                "gabumon_yujo_no_kizuma"
             ]
         }
     },
@@ -16917,7 +17021,14 @@
         "agumon_yuki_no_kizuma": {
             "name": "agumon_yuki_no_kizuma",
             "from": [
-                "agumon"
+                "agumon",
+                "greymon",
+                "geogreymon",
+                "wargreymon",
+                "victorygreymon",
+                "agunimon",
+                "aldamon",
+                "emperorgreymon"
             ]
         },
         "arkadimon_7": {
@@ -16953,7 +17064,10 @@
         "gabumon_yujo_no_kizuma": {
             "name": "gabumon_yujo_no_kizuma",
             "from": [
-                "gabumon"
+                "gabumon",
+                "metalgarurumon",
+                "zeedgarurumon",
+                "magnagarurumon"
             ]
         },
         "craniummon_enbarrmon": {
