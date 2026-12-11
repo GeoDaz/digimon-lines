@@ -1,6 +1,421 @@
 {
 	"events": [
 		{
+			"slug": "eagles-nest-2026-12-10",
+			"name": "Eagle's Nest 12/10 Locals",
+			"date": "2026-12-11",
+			"players": 65,
+			"rounds": 6,
+			"source": "https://play.limitlesstcg.com/tournament/6b1728c013afd1a674546450/standings",
+			"format": "BD01-BD04",
+			"results": [
+				{
+					"place": 1,
+					"player": "StrawHatizzy",
+					"record": "8-1",
+					"name": "Yellow ShineGreymon",
+					"colors": ["Yellow"],
+					"cover": "BT2-041",
+					"deck": "yellow-shinegreymon",
+					"eggs": [["BT4-003", 4], ["BT3-003", 1]],
+					"main": [
+						["BT4-038", 2], ["BT4-042", 4], ["BT4-048", 2], ["BT2-098", 2], ["BT1-087", 4],
+						["ST3-07", 4], ["P-005", 2], ["BT4-115", 1], ["BT3-037", 3], ["BT2-038", 4],
+						["BT2-041", 4], ["BT2-087", 3], ["ST3-04", 4], ["ST3-12", 1], ["BT1-049", 4],
+						["BT4-017", 3], ["BT4-091", 2], ["BT3-039", 1]
+					]
+				},
+				{
+					"place": 2,
+					"player": "Nero",
+					"record": "7-2",
+					"name": "Purple Plutomon",
+					"colors": ["Purple"],
+					"cover": "BT4-089",
+					"deck": "purple-metalgarurumon-plutomon",
+					"eggs": [["BT3-006", 4]],
+					"main": [
+						["ST6-08", 4], ["BT2-090", 3], ["BT2-072", 4], ["BT2-069", 4], ["BT3-085", 4],
+						["BT3-077", 3], ["BT4-089", 3], ["BD04-07", 2], ["BD04-10", 3], ["BT4-112", 3],
+						["BT3-083", 2], ["BT2-083", 2], ["P-027", 3], ["ST6-16", 3], ["BT4-079", 3],
+						["BT3-079", 2], ["BT3-088", 2]
+					]
+				},
+				{
+					"place": 3,
+					"player": "frozeng4mes",
+					"record": "7-1",
+					"name": "Yellow-Purple MagnaAngemon",
+					"colors": ["Yellow", "Purple", "Red"],
+					"cover": "BT1-060",
+					"deck": "yellow-red-magnaangemon",
+					"eggs": [["BT1-006", 4], ["BT3-003", 1]],
+					"main": [
+						["BT2-034", 4], ["BT4-038", 3], ["BT2-039", 4], ["BT1-060", 4], ["ST3-10", 2],
+						["BT4-091", 3], ["ST1-16", 4], ["BD04-10", 4], ["BT2-110", 2], ["BT2-098", 4],
+						["ST3-16", 3], ["BT4-115", 2], ["BT1-087", 2], ["ST1-12", 2], ["BT3-096", 4],
+						["BT4-043", 2], ["BT1-061", 1]
+					]
+				},
+				{
+					"place": 3,
+					"player": "Mega Haryanto EX",
+					"record": "6-2",
+					"name": "Yellow-Red MagnaAngemon",
+					"colors": ["Yellow", "Red"],
+					"cover": "BT1-060",
+					"deck": "yellow-red-magnaangemon",
+					"eggs": [["BT1-006", 1], ["BT3-003", 4]],
+					"main": [
+						["BT2-034", 4], ["BT4-038", 4], ["BT4-115", 2], ["BT1-060", 4], ["BT1-061", 3],
+						["BT2-039", 4], ["BT1-063", 4], ["BT4-091", 3], ["ST1-12", 2], ["BT1-087", 3],
+						["BT3-098", 1], ["BT2-098", 4], ["BT1-107", 3], ["ST3-16", 4], ["ST1-16", 4],
+						["BT2-099", 1]
+					]
+				},
+				{
+					"place": 5,
+					"player": "Hiei2709",
+					"record": "5-2",
+					"name": "Yellow-Red ShineGreymon",
+					"colors": ["Yellow", "Red"],
+					"cover": "BT2-041",
+					"deck": "yellow-shinegreymon",
+					"eggs": [["BT3-003", 4]],
+					"main": [
+						["BT2-041", 4], ["P-005", 2], ["BT1-048", 4], ["BT4-115", 3], ["ST3-07", 4],
+						["BT4-042", 3], ["BT3-037", 4], ["BT3-039", 2], ["BT2-037", 2], ["BT4-017", 4],
+						["BT3-090", 2], ["BT4-091", 1], ["BT1-087", 3], ["BT2-087", 4], ["BT2-098", 4],
+						["BT2-034", 4]
+					]
+				},
+				{
+					"place": 5,
+					"player": "BBCJG",
+					"record": "5-2",
+					"name": "Blue-Green Imperialdramon",
+					"colors": ["Blue", "Green"],
+					"cover": "BT3-031",
+					"deck": "blue-green-imperialdramon",
+					"eggs": [["BT3-002", 4]],
+					"main": [
+						["BT3-021", 4], ["BT2-021", 4], ["BT4-025", 2], ["ST2-07", 4], ["BT1-037", 4],
+						["BT3-027", 4], ["BT3-055", 4], ["BT3-031", 4], ["BT3-093", 3], ["ST2-13", 4],
+						["ST2-16", 3], ["ST1-12", 2], ["BT3-097", 1], ["ST2-02", 2], ["BT1-028", 3],
+						["BT1-032", 2]
+					]
+				},
+				{
+					"place": 5,
+					"player": "InsaneCurlz",
+					"record": "5-2",
+					"name": "Purple Plutomon",
+					"colors": ["Purple"],
+					"cover": "BT4-089",
+					"deck": "purple-lilithmon",
+					"eggs": [["BT3-006", 4], ["BT4-006", 1]],
+					"main": [
+						["BT3-096", 1], ["BT2-069", 3], ["ST6-08", 4], ["BT2-072", 1], ["BT2-090", 1],
+						["BT4-111", 3], ["BT2-070", 3], ["BT3-077", 3], ["BT4-112", 2], ["BT2-083", 1],
+						["BT3-076", 1], ["BT4-079", 2], ["BT3-083", 4], ["BT3-085", 1], ["BT4-083", 4],
+						["BT4-086", 4], ["BT3-091", 1], ["BT4-089", 4], ["ST6-15", 1], ["BT3-109", 1],
+						["BT3-110", 2], ["BD04-10", 3]
+					]
+				},
+				{
+					"place": 5,
+					"player": "Legends4242",
+					"record": "4-3",
+					"name": "Blue-Green Imperialdramon",
+					"colors": ["Blue", "Green"],
+					"cover": "BT3-031",
+					"deck": "blue-green-imperialdramon",
+					"eggs": [["BT3-002", 4], ["BT2-002", 1]],
+					"main": [
+						["BT1-028", 4], ["ST2-02", 2], ["BT3-021", 4], ["BT2-021", 4], ["BT3-025", 1],
+						["BT4-024", 2], ["BT4-025", 2], ["ST2-07", 3], ["BT1-037", 4], ["BT3-027", 4],
+						["BT3-055", 3], ["BT3-031", 4], ["BT4-062", 1], ["BT3-093", 4], ["ST2-13", 4],
+						["ST2-16", 3], ["BT3-111", 1]
+					]
+				}
+			]
+		},
+		{
+			"slug": "eagles-nest-2026-12-06",
+			"name": "Eagle's Nest BD4 Locals",
+			"date": "2026-12-06",
+			"players": 42,
+			"rounds": 5,
+			"source": "https://play.limitlesstcg.com/tournament/6b09ea00e0b5cca158bbee1f/details",
+			"format": "BD01-BD04",
+			"results": [
+				{
+					"place": 1,
+					"player": "ealjkj",
+					"name": "Green Leomon",
+					"colors": ["Green"],
+					"cover": "BD04-06",
+					"deck": "green-leomon",
+					"eggs": [["BD04-01", 4], ["BT1-007", 1]],
+					"main": [
+						["BT1-064", 1], ["BT2-043", 2], ["BD04-03", 4], ["ST4-04", 2], ["ST4-03", 2],
+						["BT3-046", 2], ["BD04-04", 4], ["BT4-055", 1], ["ST4-08", 4], ["BT4-057", 2],
+						["BT3-054", 2], ["BT2-047", 1], ["BD04-05", 4], ["BD04-06", 4], ["BT4-062", 2],
+						["BT4-090", 1], ["BT4-091", 1], ["BD04-08", 3], ["BT3-093", 2], ["BT3-103", 1],
+						["BD04-09", 3], ["BT1-073", 1], ["BT1-109", 1]
+					]
+				},
+				{
+					"place": 2,
+					"player": "YoshiCrits",
+					"name": "Mega Control",
+					"colors": ["Yellow", "Red", "Green"],
+					"cover": "BT2-039",
+					"deck": "mega-control",
+					"eggs": [["BT3-003", 4]],
+					"main": [
+						["BT2-034", 4], ["BT4-038", 1], ["BT4-014", 2], ["BT1-023", 2], ["BT1-061", 1],
+						["ST1-10", 2], ["BT2-018", 4], ["BD01-06", 1], ["BT2-030", 1], ["BT2-039", 4],
+						["BT1-080", 3], ["BT2-049", 4], ["BT4-091", 3], ["BT1-084", 4], ["SD01-06", 2],
+						["ST3-12", 4], ["ST1-16", 4], ["BT4-106", 2], ["BT1-107", 2]
+					]
+				},
+				{
+					"place": 3,
+					"player": "Helmet",
+					"name": "Green Nidhoggmon",
+					"colors": ["Green"],
+					"cover": "BT4-062",
+					"deck": "green-nidhoggmon",
+					"eggs": [["BT1-007", 1], ["BT2-004", 4]],
+					"main": [
+						["BT4-051", 2], ["BT4-052", 3], ["BT3-046", 2], ["BT2-042", 1], ["BT1-064", 1],
+						["ST4-04", 4], ["BT4-053", 3], ["BT3-048", 1], ["BT1-071", 3], ["BT1-072", 2],
+						["ST4-08", 3], ["BT4-056", 1], ["BT4-059", 1], ["BT3-054", 4], ["BT2-048", 1],
+						["ST4-10", 1], ["ST4-11", 1], ["BT2-047", 1], ["BD04-06", 1], ["BT4-062", 3],
+						["BT3-056", 1], ["BT3-057", 1], ["BT1-080", 1], ["ST4-12", 1], ["ST4-13", 1],
+						["BT1-089", 2], ["ST4-15", 1], ["BT3-103", 1], ["BT4-090", 1], ["BT4-091", 1]
+					]
+				},
+				{
+					"place": 3,
+					"player": "wesleyro",
+					"name": "Blue-Green Imperialdramon",
+					"colors": ["Blue", "Green"],
+					"cover": "BT3-031",
+					"deck": "blue-green-imperialdramon",
+					"eggs": [["BT3-002", 4], ["BT1-003", 1]],
+					"main": [
+						["BT1-027", 4], ["BT3-021", 4], ["BT2-021", 4], ["BT1-029", 2], ["BT4-024", 2],
+						["BT4-025", 2], ["ST2-07", 2], ["BT4-027", 1], ["BT1-037", 4], ["BT3-027", 4],
+						["BT3-055", 4], ["BT3-031", 4], ["BT4-062", 1], ["BT1-084", 1], ["BT3-093", 4],
+						["ST2-13", 4], ["ST2-16", 3]
+					]
+				},
+				{
+					"place": 5,
+					"player": "Miguelk99",
+					"name": "Yellow WarGreymon",
+					"colors": ["Yellow"],
+					"cover": "BT4-048",
+					"deck": "yellow-wargreymon",
+					"eggs": [["BT3-003", 4]],
+					"main": [
+						["ST3-02", 4], ["BT3-033", 4], ["BT4-038", 2], ["BT4-115", 2], ["BT4-039", 3],
+						["BT4-042", 4], ["BT3-037", 4], ["BT3-039", 4], ["BD04-02", 2], ["BT1-062", 2],
+						["BT4-048", 4], ["BT4-091", 2], ["BT1-087", 4], ["BT4-104", 2], ["ST3-04", 4],
+						["ST3-09", 2], ["BT3-041", 1]
+					]
+				},
+				{
+					"place": 5,
+					"player": "Monodooma",
+					"name": "Blue-Green Imperialdramon",
+					"colors": ["Blue", "Green"],
+					"cover": "BT3-031",
+					"deck": "blue-green-imperialdramon",
+					"eggs": [["BT3-002", 4], ["BT2-002", 1]],
+					"main": [
+						["BT1-028", 4], ["ST2-02", 3], ["BT3-021", 4], ["BT2-021", 4], ["BT3-025", 1],
+						["BT4-024", 2], ["BT4-025", 2], ["ST2-07", 3], ["BT1-037", 4], ["BT3-027", 4],
+						["BT3-055", 3], ["BT3-031", 4], ["BT4-062", 1], ["BT3-093", 4], ["ST2-13", 4],
+						["ST2-16", 3]
+					]
+				},
+				{
+					"place": 5,
+					"player": "DumbyDumberton",
+					"name": "Green Nidhoggmon",
+					"colors": ["Green"],
+					"cover": "BT4-062",
+					"deck": "green-nidhoggmon",
+					"eggs": [["BT2-004", 4], ["BT1-007", 1]],
+					"main": [
+						["BT4-052", 4], ["BT4-059", 1], ["BT4-062", 3], ["BT3-046", 2], ["BT3-054", 4],
+						["BT3-058", 2], ["BT2-042", 3], ["BT2-048", 2], ["BT1-064", 1], ["BT1-071", 4],
+						["BT1-072", 2], ["BT1-074", 2], ["BT1-089", 3], ["ST4-03", 3], ["ST4-04", 1],
+						["ST4-08", 4], ["ST4-15", 2], ["P-025", 2], ["BT2-047", 1], ["BT3-103", 1],
+						["BT4-090", 3]
+					]
+				},
+				{
+					"place": 5,
+					"player": "DigiSean37",
+					"name": "Yellow-Red ShineGreymon",
+					"colors": ["Yellow", "Red"],
+					"cover": "BT2-041",
+					"deck": "yellow-shinegreymon",
+					"eggs": [["BT3-003", 4]],
+					"main": [
+						["BT4-091", 2], ["BT4-042", 4], ["BT4-048", 2], ["BT4-094", 4], ["BT3-034", 4],
+						["BT3-037", 2], ["BT2-038", 4], ["BT2-041", 4], ["BT2-087", 4], ["BT1-087", 4],
+						["ST3-04", 4], ["ST3-07", 4], ["BT1-049", 4], ["BT4-017", 4]
+					]
+				}
+			]
+		},
+		{
+			"slug": "eagles-nest-s11w10-5",
+			"name": "Eagle's Nest S11W10.5 Locals",
+			"date": "2026-12-04",
+			"players": 86,
+			"rounds": 7,
+			"source": "https://play.limitlesstcg.com/tournament/6b07d397e0b5cca158bbdce6/standings",
+			"format": "BD01-BD04",
+			"results": [
+				{
+					"place": 1,
+					"player": "WARBEN",
+					"record": "8-2",
+					"name": "Green Nidhoggmon",
+					"colors": ["Green"],
+					"cover": "BT4-062",
+					"deck": "green-nidhoggmon",
+					"eggs": [["BT1-007", 1], ["BT2-004", 4]],
+					"main": [
+						["BT4-051", 2], ["BT4-052", 3], ["BT3-046", 2], ["BT2-042", 1], ["BT1-064", 1],
+						["ST4-04", 4], ["BT4-053", 3], ["BT3-048", 1], ["BT1-071", 3], ["BT1-072", 2],
+						["ST4-08", 3], ["BT4-056", 1], ["BT4-059", 1], ["BT3-054", 4], ["BT2-048", 1],
+						["ST4-10", 1], ["ST4-11", 1], ["BT2-047", 1], ["BD04-06", 1], ["BT4-062", 3],
+						["BT3-056", 1], ["BT3-057", 1], ["BT1-080", 1], ["ST4-12", 1], ["ST4-13", 1],
+						["BT1-089", 2], ["ST4-15", 1], ["BT3-103", 1], ["BT4-090", 1], ["BT4-091", 1]
+					]
+				},
+				{
+					"place": 2,
+					"player": "markyfresh2",
+					"record": "8-2",
+					"name": "Yellow-Red MagnaAngemon",
+					"colors": ["Yellow", "Red"],
+					"cover": "BT1-060",
+					"deck": "yellow-red-magnaangemon",
+					"eggs": [["BT3-003", 4], ["BT1-006", 1]],
+					"main": [
+						["BT1-063", 4], ["BT2-039", 4], ["BT1-060", 4], ["BT1-061", 3], ["BT4-038", 4],
+						["BT2-034", 4], ["BT4-091", 3], ["BT1-087", 3], ["ST1-12", 2], ["ST1-16", 4],
+						["ST3-16", 4], ["BT2-098", 4], ["BT3-098", 1], ["BT1-107", 3], ["BT4-115", 2],
+						["BT2-099", 1]
+					]
+				},
+				{
+					"place": 3,
+					"player": "DigiSean37",
+					"record": "7-2",
+					"name": "Yellow-Red ShineGreymon",
+					"colors": ["Yellow", "Red"],
+					"cover": "BT2-041",
+					"deck": "yellow-shinegreymon",
+					"eggs": [["BT3-003", 4]],
+					"main": [
+						["BT4-042", 4], ["BT4-048", 2], ["BT4-094", 4], ["BT3-034", 4], ["BT2-035", 2],
+						["BT2-038", 4], ["BT2-041", 4], ["BT2-087", 4], ["BT1-049", 4], ["BT1-087", 4],
+						["ST3-04", 4], ["ST3-07", 4], ["BT4-017", 4], ["BT4-091", 2]
+					]
+				},
+				{
+					"place": 3,
+					"player": "Quale",
+					"record": "6-3",
+					"name": "Blue Yukinamon",
+					"colors": ["Blue"],
+					"cover": "SD02-05",
+					"deck": "blue-yukinamon",
+					"eggs": [["BT1-003", 4]],
+					"main": [
+						["BT1-028", 2], ["BT1-029", 4], ["BT1-030", 3], ["SD02-02", 4], ["BT4-025", 1],
+						["BT4-024", 1], ["BT1-037", 4], ["ST2-07", 4], ["BT1-038", 4], ["BD02-04", 4],
+						["ST2-10", 3], ["SD02-05", 4], ["BT1-084", 3], ["BT3-093", 4], ["ST2-13", 4],
+						["ST2-16", 1]
+					]
+				},
+				{
+					"place": 5,
+					"player": "Pulgazero",
+					"record": "7-1",
+					"name": "Red Rubeusdramon",
+					"colors": ["Red"],
+					"cover": "SD01-05",
+					"deck": "red-rubeusdramon",
+					"eggs": [["BD01-01", 1], ["SD01-01", 4]],
+					"main": [
+						["BT1-009", 2], ["BT1-010", 2], ["ST1-03", 2], ["BD01-02", 3], ["SD01-02", 4],
+						["BT4-011", 2], ["BD01-03", 3], ["SD01-03", 2], ["ST1-07", 3], ["BD01-05", 3],
+						["SD01-04", 4], ["BT4-017", 2], ["BD01-06", 2], ["SD01-05", 4], ["BT1-084", 2],
+						["BD01-10", 2], ["SD01-06", 3], ["BT1-090", 1], ["SD01-07", 2], ["ST1-16", 2]
+					]
+				},
+				{
+					"place": 5,
+					"player": "Specs5",
+					"record": "6-2",
+					"name": "Yellow-Purple MagnaAngemon",
+					"colors": ["Yellow", "Purple", "Blue"],
+					"cover": "BT1-060",
+					"deck": "yellow-red-magnaangemon",
+					"eggs": [["BT3-002", 4]],
+					"main": [
+						["BT3-021", 4], ["ST3-16", 2], ["ST2-16", 4], ["BT2-039", 4], ["BT1-060", 4],
+						["BT1-063", 4], ["ST3-12", 4], ["BT1-087", 3], ["BD04-10", 4], ["BT1-107", 4],
+						["BT2-049", 1], ["BT4-091", 2], ["BT3-096", 2], ["BT4-097", 4], ["BT2-018", 2],
+						["BT4-115", 2]
+					]
+				},
+				{
+					"place": 5,
+					"player": "frozeng4mes",
+					"record": "6-2",
+					"name": "Yellow-Red MagnaAngemon",
+					"colors": ["Yellow", "Red"],
+					"cover": "BT1-060",
+					"deck": "yellow-red-magnaangemon",
+					"eggs": [["BT3-003", 1], ["BT1-006", 4]],
+					"main": [
+						["BT2-034", 4], ["BT4-038", 3], ["BT4-091", 4], ["BT2-039", 4], ["BT1-060", 4],
+						["ST3-10", 2], ["BT1-062", 1], ["ST1-12", 4], ["ST1-16", 4], ["BT4-100", 1],
+						["BT4-115", 2], ["BT1-061", 1], ["BT4-043", 3], ["BT1-087", 4], ["BT2-098", 4],
+						["ST3-16", 4], ["P-005", 1]
+					]
+				},
+				{
+					"place": 5,
+					"player": "Freako",
+					"record": "6-2",
+					"name": "Green Nidhoggmon",
+					"colors": ["Green"],
+					"cover": "BT4-062",
+					"deck": "green-nidhoggmon",
+					"eggs": [["BT2-004", 1], ["BT4-004", 4]],
+					"main": [
+						["BT4-052", 3], ["BT4-059", 3], ["BT4-062", 3], ["BT3-046", 1], ["BT3-054", 3],
+						["BT3-058", 1], ["BT2-043", 3], ["BT2-042", 2], ["BT2-048", 2], ["BT1-064", 1],
+						["BT1-074", 2], ["BT1-071", 4], ["BT1-072", 2], ["BT1-089", 3], ["BT1-110", 1],
+						["ST4-03", 4], ["ST4-08", 4], ["BT2-047", 1], ["P-025", 3], ["BT3-103", 1],
+						["BT4-090", 3]
+					]
+				}
+			]
+		},
+		{
 			"slug": "eagles-nest-s11w10",
 			"name": "Eagle's Nest S11W10.0 Locals",
 			"date": "2026-11-30",
@@ -230,8 +645,8 @@
 				{
 					"place": 6,
 					"player": "QuantumCubes",
-					"name": "Purple Piedmon",
-					"colors": ["Purple"],
+					"name": "Purple-Green Piedmon",
+					"colors": ["Purple", "Green"],
 					"cover": "BT2-080",
 					"eggs": [["BT3-006", 4]],
 					"main": [
@@ -244,7 +659,7 @@
 					"place": 7,
 					"player": "Local Sea Man",
 					"name": "Black RagnaLoardmon",
-					"colors": ["Black", "Red"],
+					"colors": ["Black"],
 					"cover": "BT3-019",
 					"eggs": [["BT3-005", 4]],
 					"main": [
@@ -258,8 +673,8 @@
 				{
 					"place": 8,
 					"player": "Uchimanu",
-					"name": "Blue-Green Imperialdramon",
-					"colors": ["Blue", "Green"],
+					"name": "Blue Imperialdramon",
+					"colors": ["Blue"],
 					"cover": "BT3-031",
 					"deck": "blue-green-imperialdramon",
 					"eggs": [["BT1-003", 1], ["BT3-002", 4]],

@@ -1,5 +1,5 @@
 {
-	"updated": "2026-12-03",
+	"updated": "2026-12-11",
 	"decks": [
 		{
 			"slug": "yellow-wargreymon",
@@ -11,9 +11,10 @@
 			"keyCards": ["BT4-048", "BT4-091", "BT4-046", "BT4-042"],
 			"eggs": [["BT3-003", 1], ["BT4-003", 4]],
 			"main": [
-				["ST3-02", 2], ["BT1-049", 4], ["BT1-045", 3], ["BT2-034", 2], ["BT3-033", 4],
-				["BT3-037", 4], ["ST3-07", 3], ["BT4-042", 4], ["BT1-057", 3], ["ST3-09", 2],
-				["BT4-046", 4], ["BT4-048", 4], ["BT1-062", 3], ["BT4-091", 4], ["BT4-104", 4]
+				["ST3-04", 4], ["BT1-049", 2], ["BT1-045", 4], ["BT2-034", 2], ["BT4-115", 2],
+				["BT4-038", 2], ["BT3-037", 4], ["ST3-07", 3], ["BT4-042", 4], ["BT3-039", 3],
+				["ST3-09", 2], ["BT4-046", 4], ["BT1-062", 4], ["BT4-048", 3], ["BT4-091", 3],
+				["BT1-087", 2], ["BT4-104", 2]
 			],
 			"source": "https://game8.jp/digimonalysion/843275"
 		},
@@ -85,6 +86,23 @@
 			"source": "https://play.limitlesstcg.com/tournament/6b07d144ada8eea1c94d2f6e/standings"
 		},
 		{
+			"slug": "yellow-shinegreymon",
+			"name": "Yellow ShineGreymon",
+			"colors": ["Yellow"],
+			"tier": 1,
+			"style": "Midrange",
+			"summary": "Tai, Kari and T.K. support a GeoGreymon to RiseGreymon to ShineGreymon line, with Angewomon and Piddomon on the side. WarGreymon and Glorious Burst add late game power. Versions with the red RizeGreymon won two Eagle's Nest locals: Ezpass18 (52 players, 8-1) and StrawHatizzy (65 players, 8-1).",
+			"keyCards": ["BT2-041", "BT2-038", "BT1-087", "BT3-039"],
+			"eggs": [["BT2-003", 4], ["BT4-003", 1]],
+			"main": [
+				["BT2-033", 3], ["BT3-034", 3], ["BT3-033", 3], ["BT1-049", 2], ["BT2-035", 4],
+				["BT4-042", 4], ["BT1-051", 4], ["BT2-038", 4], ["BT3-039", 4], ["BT2-041", 4],
+				["BT4-048", 2], ["BT4-115", 2], ["BT4-094", 2], ["BT2-087", 3], ["BT1-087", 4],
+				["BT2-099", 2]
+			],
+			"source": "https://game8.jp/digimonalysion/833542"
+		},
+		{
 			"slug": "blue-green-imperialdramon",
 			"name": "Blue-Green Imperialdramon",
 			"colors": ["Blue", "Green"],
@@ -152,43 +170,26 @@
 			"source": "https://game8.jp/digimonalysion/849829"
 		},
 		{
-			"slug": "purple-metalgarurumon",
-			"name": "Purple MetalGarurumon",
+			"slug": "purple-lilithmon",
+			"name": "Purple Lilithmon",
 			"colors": ["Purple"],
 			"tier": 2,
 			"style": "Control",
-			"summary": "Matt Ishida, Nail Bone and Anubismon bring Digimon back from the trash, and Anubismon gives them Rush. LadyDevimon draws and deletes level 3 Digimon whenever you use an Option, and MetalGarurumon uses Trump Sword or other purple Options without paying their cost.",
-			"keyCards": ["P-027", "BT4-087", "BT3-088", "ST6-16"],
-			"eggs": [["BT2-007", 1], ["BT3-006", 4]],
+			"summary": "Gabumon, Tapirmon and Cerberusmon draw cards when they are deleted and fill the trash. Necrophobia and Matt Ishida bring level 5 Digimon back, Jack Raid gains 1 memory for every 10 cards in the trash, and Cerberusmon: Werewolf Mode deletes another Cerberusmon to gain 9 memory. Lilithmon returns purple Options from the trash, Plutomon uses one for free, and Hell's Gate and Dark Retribution remove threats.",
+			"keyCards": ["BT3-091", "BT4-089", "BT3-110", "BT4-086"],
+			"eggs": [["BT3-006", 4]],
 			"main": [
-				["ST6-04", 4], ["BT2-070", 4], ["BT2-069", 3], ["BT3-079", 4], ["BT3-083", 4],
-				["ST6-08", 3], ["BT2-074", 4], ["BT3-085", 4], ["BT3-088", 4], ["BT4-087", 2],
-				["P-027", 4], ["BT2-090", 2], ["ST6-16", 3], ["ST6-15", 2], ["BT2-110", 3]
+				["BT2-070", 4], ["BT2-069", 4], ["BT3-084", 4], ["BT4-086", 4], ["BT4-085", 4],
+				["BT4-083", 4], ["BT3-091", 4], ["BT4-089", 3], ["BT2-090", 4], ["BT3-110", 4],
+				["BT4-112", 3], ["BT4-111", 4], ["BD04-10", 4]
 			],
-			"source": "https://game8.jp/digimonalysion/847688"
-		},
-		{
-			"slug": "yellow-shinegreymon",
-			"name": "Yellow ShineGreymon",
-			"colors": ["Yellow"],
-			"tier": 2,
-			"style": "Midrange",
-			"summary": "Tai, Kari and T.K. support a GeoGreymon to RiseGreymon to ShineGreymon line, with Angewomon and Piddomon on the side. WarGreymon and Glorious Burst add late game power. Ezpass18 won Eagle's Nest S11W10.0 (52 players, 8-1) with a Yellow-Red version using the red RizeGreymon.",
-			"keyCards": ["BT2-041", "BT2-038", "BT1-087", "BT3-039"],
-			"eggs": [["BT2-003", 4], ["BT4-003", 1]],
-			"main": [
-				["BT2-033", 3], ["BT3-034", 3], ["BT3-033", 3], ["BT1-049", 2], ["BT2-035", 4],
-				["BT4-042", 4], ["BT1-051", 4], ["BT2-038", 4], ["BT3-039", 4], ["BT2-041", 4],
-				["BT4-048", 2], ["BT4-115", 2], ["BT4-094", 2], ["BT2-087", 3], ["BT1-087", 4],
-				["BT2-099", 2]
-			],
-			"source": "https://game8.jp/digimonalysion/833542"
+			"source": "https://game8.jp/digimonalysion/851415"
 		},
 		{
 			"slug": "purple-metalgarurumon-plutomon",
 			"name": "MetalGarurumon & Plutomon",
 			"colors": ["Purple"],
-			"tier": 3,
+			"tier": 2,
 			"style": "Midrange",
 			"summary": "A purple deck that uses its trash: Gabumon, Devimon and LadyDevimon fill it, then Plutomon and the purple MetalGarurumon come back stronger. Hell's Gate, Nail Bone and Death Claw handle the opposing board.",
 			"keyCards": ["P-027", "BT4-089", "BT4-112", "BT3-088"],
@@ -205,7 +206,7 @@
 			"slug": "green-leomon",
 			"name": "Green Leomon",
 			"colors": ["Green"],
-			"tier": 3,
+			"tier": 2,
 			"style": "Midrange",
 			"summary": "Shishiko Sakigake and the Liollmon, Leomon and GrapLeomon line power up into BanchoLeomon. Bancho's Pride and BanchoStingmon protect the board, and the Chaosmon cards provide the finishing blow.",
 			"keyCards": ["BD04-06", "BD04-08", "BT4-057", "BD04-09"],
@@ -234,6 +235,56 @@
 				["BT4-062", 2], ["ST4-13", 4], ["BT4-090", 2], ["BT1-089", 3], ["BT3-103", 1]
 			],
 			"source": "https://game8.jp/digimonalysion/843726"
+		},
+		{
+			"slug": "purple-metalgarurumon",
+			"name": "Purple MetalGarurumon",
+			"colors": ["Purple"],
+			"tier": 3,
+			"style": "Control",
+			"summary": "Matt Ishida, Nail Bone and Anubismon bring Digimon back from the trash, and Anubismon gives them Rush. LadyDevimon draws and deletes level 3 Digimon whenever you use an Option, and MetalGarurumon uses Trump Sword or other purple Options without paying their cost.",
+			"keyCards": ["P-027", "BT4-087", "BT3-088", "ST6-16"],
+			"eggs": [["BT2-007", 1], ["BT3-006", 4]],
+			"main": [
+				["ST6-04", 4], ["BT2-070", 4], ["BT2-069", 3], ["BT3-079", 4], ["BT3-083", 4],
+				["ST6-08", 3], ["BT2-074", 4], ["BT3-085", 4], ["BT3-088", 4], ["BT4-087", 2],
+				["P-027", 4], ["BT2-090", 2], ["ST6-16", 3], ["ST6-15", 2], ["BT2-110", 3]
+			],
+			"source": "https://game8.jp/digimonalysion/847688"
+		},
+		{
+			"slug": "blue-ulforceveedramon",
+			"name": "Blue UlforceVeedramon",
+			"colors": ["Blue"],
+			"tier": 3,
+			"style": "Aggro",
+			"summary": "Veemon climbs to Veedramon and AeroVeedramon with Rina Shinomiya and Tai Kamiya (V-Tamer) in play. UlforceVeedramon unsuspends each time one of your blue Tamers is suspended, so it can attack several times per turn. MachGaogamon and Cocytus Breath send opposing Digimon back to the hand.",
+			"keyCards": ["BT2-032", "BT2-028", "BT2-086", "P-012"],
+			"eggs": [["BT1-003", 1], ["BT2-002", 4]],
+			"main": [
+				["BT1-028", 2], ["BT4-023", 2], ["BT3-021", 4], ["BT2-021", 4], ["BT1-037", 3],
+				["ST2-07", 2], ["BT4-025", 3], ["BT3-025", 2], ["BT2-026", 2], ["BT2-028", 4],
+				["BT4-032", 2], ["BT2-032", 4], ["BT1-084", 1], ["BT3-093", 2], ["BT2-086", 4],
+				["P-012", 3], ["ST2-16", 2], ["ST2-13", 4]
+			],
+			"source": "https://game8.jp/digimonalysion/852512"
+		},
+		{
+			"slug": "black-d-brigade",
+			"name": "Black D-Brigade",
+			"colors": ["Black"],
+			"tier": 3,
+			"style": "Midrange",
+			"summary": "Commandramon lines that replace themselves: Commandramon and Tankdramon play new Commandramon from the deck when D-Brigade Digimon are deleted. Sealsdramon and DarkTyrannomon block, Dark Roar deletes bigger Digimon the more D-Brigade you have, and Darkdramon returns D-Brigade cards from the trash to gain memory and attacks with Rush. Omnimon Alter-S and Millenniummon finish.",
+			"keyCards": ["BT4-074", "BT4-071", "BT4-063", "BT4-110"],
+			"eggs": [["BT2-006", 1], ["BT4-005", 4]],
+			"main": [
+				["BT2-052", 4], ["ST5-04", 2], ["ST5-05", 4], ["BT4-063", 4], ["BT4-065", 3],
+				["BT3-059", 4], ["BT4-067", 4], ["BT3-067", 4], ["ST5-08", 4], ["BT4-071", 4],
+				["BT4-074", 4], ["BT3-112", 1], ["BT2-083", 1], ["P-026", 1], ["BT4-096", 3],
+				["BT4-110", 2], ["ST5-16", 1]
+			],
+			"source": "https://game8.jp/digimonalysion/853039"
 		},
 		{
 			"slug": "red-omnimon",
@@ -302,6 +353,23 @@
 				["BT4-096", 2], ["BD02-10", 4]
 			],
 			"source": "https://game8.jp/digimonalysion/836400"
+		},
+		{
+			"slug": "red-shinegreymon",
+			"name": "Red ShineGreymon",
+			"colors": ["Red"],
+			"tier": 4,
+			"style": "Aggro",
+			"summary": "Agumon finds Tamers, then Marcus Damon, RizeGreymon and Trident Revolver put more of them in play. The red ShineGreymon gains Security Attack +1 each time one of your red or yellow Tamers is suspended, and BlitzGreymon and Omnimon Alter-S clear the board.",
+			"keyCards": ["BT4-020", "BT4-092", "BT4-017", "BT4-100"],
+			"eggs": [["BT2-001", 1], ["ST1-01", 4]],
+			"main": [
+				["BT1-010", 4], ["BT4-011", 2], ["BT1-019", 2], ["BT1-114", 2], ["BT4-017", 3],
+				["BD03-02", 3], ["BT3-018", 2], ["BT4-020", 4], ["BT3-112", 1], ["P-009", 4],
+				["ST1-03", 4], ["ST1-07", 4], ["ST1-06", 3], ["BT2-084", 3], ["BT4-092", 4],
+				["BT4-100", 3], ["ST1-16", 2]
+			],
+			"source": "https://game8.jp/digimonalysion/851416"
 		}
 	]
 }
