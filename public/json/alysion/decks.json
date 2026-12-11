@@ -69,40 +69,6 @@
 			"source": "https://game8.jp/digimonalysion/843739"
 		},
 		{
-			"slug": "yellow-red-magnaangemon",
-			"name": "Yellow-Red MagnaAngemon",
-			"colors": ["Yellow", "Red"],
-			"tier": 1,
-			"style": "Control",
-			"summary": "A recovery deck that keeps its security stack full. MagnaAngemon, Seraphimon, Lucemon, Salamon and Holy Wave add cards back to security, Magnadramon recovers 2 and plays a level 3 for free. Seven Heavens, Eden's Javelin and Gaia Force remove threats, and Chaosmon: Valdur Arm closes. Not on Game8 yet: this is markyfresh2's list (2nd, 8-1) from Eagle's Nest S11W10.0, where MagnaAngemon placed two players in the top 8.",
-			"keyCards": ["BT1-060", "BT2-039", "BT1-063", "BT4-091"],
-			"eggs": [["BT3-003", 4], ["BT1-006", 1]],
-			"main": [
-				["BT4-115", 2], ["BT1-063", 4], ["BT2-039", 4], ["BT1-060", 4], ["BT1-087", 2],
-				["ST1-12", 3], ["ST1-16", 4], ["BT4-091", 3], ["BT1-107", 3], ["ST3-16", 4],
-				["BT2-098", 4], ["BT2-034", 4], ["BT4-038", 4], ["BT1-061", 3], ["BT3-098", 1],
-				["BT2-099", 1]
-			],
-			"source": "https://play.limitlesstcg.com/tournament/6b07d144ada8eea1c94d2f6e/standings"
-		},
-		{
-			"slug": "yellow-shinegreymon",
-			"name": "Yellow ShineGreymon",
-			"colors": ["Yellow"],
-			"tier": 1,
-			"style": "Midrange",
-			"summary": "Tai, Kari and T.K. support a GeoGreymon to RiseGreymon to ShineGreymon line, with Angewomon and Piddomon on the side. WarGreymon and Glorious Burst add late game power. Versions with the red RizeGreymon won two Eagle's Nest locals: Ezpass18 (52 players, 8-1) and StrawHatizzy (65 players, 8-1).",
-			"keyCards": ["BT2-041", "BT2-038", "BT1-087", "BT3-039"],
-			"eggs": [["BT2-003", 4], ["BT4-003", 1]],
-			"main": [
-				["BT2-033", 3], ["BT3-034", 3], ["BT3-033", 3], ["BT1-049", 2], ["BT2-035", 4],
-				["BT4-042", 4], ["BT1-051", 4], ["BT2-038", 4], ["BT3-039", 4], ["BT2-041", 4],
-				["BT4-048", 2], ["BT4-115", 2], ["BT4-094", 2], ["BT2-087", 3], ["BT1-087", 4],
-				["BT2-099", 2]
-			],
-			"source": "https://game8.jp/digimonalysion/833542"
-		},
-		{
 			"slug": "blue-green-imperialdramon",
 			"name": "Blue-Green Imperialdramon",
 			"colors": ["Blue", "Green"],
@@ -186,10 +152,27 @@
 			"source": "https://game8.jp/digimonalysion/851415"
 		},
 		{
+			"slug": "yellow-shinegreymon",
+			"name": "Yellow ShineGreymon",
+			"colors": ["Yellow"],
+			"tier": 3,
+			"style": "Midrange",
+			"summary": "Tai, Kari and T.K. support a GeoGreymon to RiseGreymon to ShineGreymon line, with Angewomon and Piddomon on the side. WarGreymon and Glorious Burst add late game power. Versions with the red RizeGreymon won two Eagle's Nest locals: Ezpass18 (52 players, 8-1) and StrawHatizzy (65 players, 8-1).",
+			"keyCards": ["BT2-041", "BT2-038", "BT1-087", "BT3-039"],
+			"eggs": [["BT2-003", 4], ["BT4-003", 1]],
+			"main": [
+				["BT2-033", 3], ["BT3-034", 3], ["BT3-033", 3], ["BT1-049", 2], ["BT2-035", 4],
+				["BT4-042", 4], ["BT1-051", 4], ["BT2-038", 4], ["BT3-039", 4], ["BT2-041", 4],
+				["BT4-048", 2], ["BT4-115", 2], ["BT4-094", 2], ["BT2-087", 3], ["BT1-087", 4],
+				["BT2-099", 2]
+			],
+			"source": "https://game8.jp/digimonalysion/833542"
+		},
+		{
 			"slug": "purple-metalgarurumon-plutomon",
 			"name": "MetalGarurumon & Plutomon",
 			"colors": ["Purple"],
-			"tier": 2,
+			"tier": 3,
 			"style": "Midrange",
 			"summary": "A purple deck that uses its trash: Gabumon, Devimon and LadyDevimon fill it, then Plutomon and the purple MetalGarurumon come back stronger. Hell's Gate, Nail Bone and Death Claw handle the opposing board.",
 			"keyCards": ["P-027", "BT4-089", "BT4-112", "BT3-088"],
@@ -206,7 +189,7 @@
 			"slug": "green-leomon",
 			"name": "Green Leomon",
 			"colors": ["Green"],
-			"tier": 2,
+			"tier": 3,
 			"style": "Midrange",
 			"summary": "Shishiko Sakigake and the Liollmon, Leomon and GrapLeomon line power up into BanchoLeomon. Bancho's Pride and BanchoStingmon protect the board, and the Chaosmon cards provide the finishing blow.",
 			"keyCards": ["BD04-06", "BD04-08", "BT4-057", "BD04-09"],

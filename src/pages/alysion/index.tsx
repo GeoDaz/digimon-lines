@@ -54,9 +54,9 @@ const PageAlysion: React.FC<Props> = ({ decks, restricted, tournaments, updated 
 			<TcgNav />
 			<p className="alysion-intro">
 				The best decks of the Digimon Alysion app, with full decklists to build
-				your own. This tier list follows player guides like Game8 and the first
-				community tournaments: Alysion just launched, so expect it to move. Last
-				update: {formatAlysionDate(updated)}.
+				your own. This tier list follows the Game8 ranking, and the latest
+				tournament results are listed below: Alysion just launched, so expect it
+				to move. Last update: {formatAlysionDate(updated)}.
 			</p>
 			<div className="alysion-links">
 				<Button
