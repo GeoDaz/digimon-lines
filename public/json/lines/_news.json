@@ -1,5 +1,12 @@
 [
-	"gemmon",
+	{
+		"name": "gemmon",
+		"grid": ["liskmon", "reptilimon", "rubeusdramon"]
+	},
+	{
+		"name": "renamon",
+		"grid": ["tenkomon", "sekkamon", "yukinamon"]
+	},
 	{
 		"name": "mametchimon",
 		"grid": ["nyoromon", "nanimon", "kuchipamon"]
@@ -23,25 +30,5 @@
 	{
 		"name": "rootmon",
 		"grid": ["ficusmon"]
-	},
-	{
-		"name": "gekkomon",
-		"grid": ["atratusmon", "volvemon", "albatusmon"]
-	},
-	{
-		"name": "chiropmon",
-		"grid": ["nosferamon"]
-	},
-	{
-		"name": "pristimon",
-		"grid": ["artiomon"]
-	},
-	{
-		"name": "snakemon",
-		"grid": ["vipermon", "ambromon"]
-	},
-	{
-		"name": "gargamon",
-		"grid": ["corvumon", "panoptemon"]
 	}
 ]
