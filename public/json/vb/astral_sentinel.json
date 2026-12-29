@@ -15,7 +15,10 @@
 			null,
 			{
 				"name": "sirenmon",
-				"from": [[0, -1.5], [1, -1.5]],
+				"from": [
+					[0, -1.5],
+					[1, -1.5]
+				],
 				"color": ["slide", "fusion"]
 			},
 			{
@@ -36,12 +39,12 @@
 			null,
 			null,
 			{
-				"name": "gargamon",
+				"name": "cawcamon",
 				"from": [[2, -1.5]],
 				"color": ["x"]
 			},
 			{
-				"name": "corvumon",
+				"name": "corvusmon",
 				"from": [[0, -1.5]],
 				"color": ["fusion"],
 				"ySize": 2
@@ -49,12 +52,20 @@
 			null,
 			{
 				"name": "panoptemon",
-				"from": [[0, -1.5], [-1, -1.5], [3, -1.5]],
+				"from": [
+					[0, -1.5],
+					[-1, -1.5],
+					[3, -1.5]
+				],
 				"color": ["fusion", "slide"]
 			},
 			{
 				"name": "junomon",
-				"from": [[0, -1.5], [3, -1.5], [-1, -1.5]],
+				"from": [
+					[0, -1.5],
+					[3, -1.5],
+					[-1, -1.5]
+				],
 				"color": ["fusion", "dark", "x"],
 				"ySize": 2
 			},
@@ -72,19 +83,29 @@
 			null,
 			{
 				"name": "darcmon",
-				"from": [[-1, -1.5], [1, -1.5]],
+				"from": [
+					[-1, -1.5],
+					[1, -1.5]
+				],
 				"color": ["fusion"],
 				"ySize": 2
 			},
 			null,
 			{
 				"name": "luminamon",
-				"from": [[0, -1.5], [1, -1.5], [2, -1.5]],
+				"from": [
+					[0, -1.5],
+					[1, -1.5],
+					[2, -1.5]
+				],
 				"color": ["gold"]
 			},
 			{
 				"name": "venusmon",
-				"from": [[0, -1.5], [-2, -1.5]],
+				"from": [
+					[0, -1.5],
+					[-2, -1.5]
+				],
 				"color": ["gold", "x"],
 				"ySize": 2
 			},
@@ -140,19 +161,28 @@
 			null,
 			{
 				"name": "coatlmon",
-				"from": [[-1, -1.5], [-3, -1.5]],
+				"from": [
+					[-1, -1.5],
+					[-3, -1.5]
+				],
 				"color": ["grass"],
 				"ySize": 2
 			},
 			null,
 			{
 				"name": "lamiamon",
-				"from": [[0, -1.5], [-2, -1.5]],
+				"from": [
+					[0, -1.5],
+					[-2, -1.5]
+				],
 				"color": ["x"]
 			},
 			{
 				"name": "minervamon",
-				"from": [[0, -1.5], [-4, -1.5]],
+				"from": [
+					[0, -1.5],
+					[-4, -1.5]
+				],
 				"color": ["dark", "x"],
 				"ySize": 2
 			},
@@ -186,7 +216,10 @@
 			},
 			{
 				"name": "marsmon",
-				"from": [[0, -1.5], [2, -1.5]],
+				"from": [
+					[0, -1.5],
+					[2, -1.5]
+				],
 				"color": ["fire"],
 				"ySize": 2
 			},
@@ -211,7 +244,10 @@
 			},
 			{
 				"name": "dullahamon",
-				"from": [[0, -1.5], [1, -1.5]],
+				"from": [
+					[0, -1.5],
+					[1, -1.5]
+				],
 				"color": ["grass", "mode"],
 				"ySize": 2
 			},

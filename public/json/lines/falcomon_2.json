@@ -1,277 +1,170 @@
 {
-    "columns": [
-        [
-            null,
-            null,
-            {
-                "name": "falcomon_2",
-                "from": [
-                    [
-                        1.5,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "wind"
-                ]
-            },
-            {
-                "name": "peckmon"
-            },
-            {
-                "name": "yatagaramon_2"
-            },
-            {
-                "name": "ravemon",
-                "from": [
-                    [
-                        0,
-                        -3
-                    ]
-                ],
-                "color": [
-                    "wind"
-                ]
-            },
-            {
-                "name": "ravemon_burst_mode",
-                "color": [
-                    "mode"
-                ],
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ]
-            }
-        ],
-        [
-            {
-                "name": "puwamon",
-                "from": null,
-                "xSize": 2
-            },
-            {
-                "name": "pinamon",
-                "from": null,
-                "xSize": 2
-            },
-            null,
-            null,
-            {
-                "name": "karatenmon",
-                "color": [
-                    "dark"
-                ],
-                "from": [
-                    [
-                        -1,
-                        -1
-                    ]
-                ]
-            },
-            {
-                "name": "tengumon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "dark"
-                ]
-            },
-            {
-                "name": "enmamon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "fusion"
-                ]
-            }
-        ],
-        [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-                "name": "ornismon",
-                "from": [
-                    [
-                        -1,
-                        -1
-                    ],
-                    [
-                        1,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "dark",
-                    "dark"
-                ]
-            },
-            null
-        ],
-        [
-            null,
-            null,
-            {
-                "name": "falcomon",
-                "from": [
-                    [
-                        -1.5,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "wind"
-                ]
-            },
-            {
-                "name": "diatrymon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "wind"
-                ]
-            },
-            {
-                "name": "yatagaramon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "wind"
-                ]
-            },
-            {
-                "name": "valdurmon",
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "light"
-                ]
-            },
-            {
-                "name": "chaosmon_valdur_arm",
-                "color": [
-                    "fusion"
-                ],
-                "from": [
-                    [
-                        0,
-                        -1
-                    ]
-                ]
-            }
-        ],
-        [
-            null,
-            null,
-            null,
-            {
-                "name": "owlmon",
-                "from": [
-                    [
-                        -1,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "wind"
-                ]
-            },
-            null,
-            {
-                "name": "zhuqiaomon",
-                "from": [
-                    [
-                        -1,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "fire"
-                ]
-            },
-            null
-        ],
-        [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-                "name": "xiangpengmon",
-                "from": [
-                    [
-                        -2,
-                        -1
-                    ]
-                ],
-                "color": [
-                    "marine"
-                ]
-            },
-            null
-        ]
-    ],
-    "related": [
-        "gargamon",
-        {
-            "name": "pteromon",
-            "from": "diatrymon"
-        },
-        {
-            "name": "penmon",
-            "for": "xiquemon"
-        },
-        {
-            "name": "fujamon",
-            "for": "xiangpengmon"
-        },
-        {
-            "name": "biyomon",
-            "for": "saberdramon"
-        },
-        {
-            "name": "ogremon",
-            "for": "tengumon"
-        },
-        "ultimatechaosmon",
-        {
-            "name": "leomon",
-            "for": "chaosmon_valdur_arm"
-        },
-        {
-            "name": "hawkmon",
-            "for": "shurimon"
-        },
-        {
-            "name": "hyokomon",
-            "for": "butenmon"
-        }
-    ],
-    "size": 7
+	"columns": [
+		[
+			null,
+			null,
+			{
+				"name": "falcomon_2",
+				"from": [[1.5, -1]],
+				"color": ["wind"]
+			},
+			{
+				"name": "peckmon"
+			},
+			{
+				"name": "yatagaramon_2"
+			},
+			{
+				"name": "ravemon",
+				"from": [[0, -3]],
+				"color": ["wind"]
+			},
+			{
+				"name": "ravemon_burst_mode",
+				"color": ["mode"],
+				"from": [[0, -1]]
+			}
+		],
+		[
+			{
+				"name": "puwamon",
+				"from": null,
+				"xSize": 2
+			},
+			{
+				"name": "pinamon",
+				"from": null,
+				"xSize": 2
+			},
+			null,
+			null,
+			{
+				"name": "karatenmon",
+				"color": ["dark"],
+				"from": [[-1, -1]]
+			},
+			{
+				"name": "tengumon",
+				"from": [[0, -1]],
+				"color": ["dark"]
+			},
+			{
+				"name": "enmamon",
+				"from": [[0, -1]],
+				"color": ["fusion"]
+			}
+		],
+		[
+			null,
+			null,
+			null,
+			null,
+			null,
+			{
+				"name": "ornismon",
+				"from": [
+					[-1, -1],
+					[1, -1]
+				],
+				"color": ["dark", "dark"]
+			},
+			null
+		],
+		[
+			null,
+			null,
+			{
+				"name": "falcomon",
+				"from": [[-1.5, -1]],
+				"color": ["wind"]
+			},
+			{
+				"name": "diatrymon",
+				"from": [[0, -1]],
+				"color": ["wind"]
+			},
+			{
+				"name": "yatagaramon",
+				"from": [[0, -1]],
+				"color": ["wind"]
+			},
+			{
+				"name": "valdurmon",
+				"from": [[0, -1]],
+				"color": ["light"]
+			},
+			{
+				"name": "chaosmon_valdur_arm",
+				"color": ["fusion"],
+				"from": [[0, -1]]
+			}
+		],
+		[
+			null,
+			null,
+			null,
+			{
+				"name": "owlmon",
+				"from": [[-1, -1]],
+				"color": ["wind"]
+			},
+			null,
+			{
+				"name": "zhuqiaomon",
+				"from": [[-1, -1]],
+				"color": ["fire"]
+			},
+			null
+		],
+		[
+			null,
+			null,
+			null,
+			null,
+			null,
+			{
+				"name": "xiangpengmon",
+				"from": [[-2, -1]],
+				"color": ["marine"]
+			},
+			null
+		]
+	],
+	"related": [
+		"cawcamon",
+		{
+			"name": "pteromon",
+			"from": "diatrymon"
+		},
+		{
+			"name": "penmon",
+			"for": "xiquemon"
+		},
+		{
+			"name": "fujamon",
+			"for": "xiangpengmon"
+		},
+		{
+			"name": "biyomon",
+			"for": "saberdramon"
+		},
+		{
+			"name": "ogremon",
+			"for": "tengumon"
+		},
+		"ultimatechaosmon",
+		{
+			"name": "leomon",
+			"for": "chaosmon_valdur_arm"
+		},
+		{
+			"name": "hawkmon",
+			"for": "shurimon"
+		},
+		{
+			"name": "hyokomon",
+			"for": "butenmon"
+		}
+	],
+	"size": 7
 }
